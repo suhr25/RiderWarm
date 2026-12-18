@@ -1,0 +1,5 @@
+{
+  "name": "riderwarm", "private": true, "version": "1.0.0",
+  "workspaces": ["apps/web", "services/api", "infra/cdk"],
+  "scripts": {"dev": "npm run dev -w @riderwarm/web", "build": "npm run build -w @riderwarm/web", "typecheck": "npm run typecheck --workspaces --if-present", "test": "npm run test -w @riderwarm/api", "synth": "npm run synth -w @riderwarm/infra"}
+}
