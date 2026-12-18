@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0E1A2B"><title>RiderWarm</title><style>body{background:#0E1A2B;color:#F5F1EA;font:18px system-ui;max-width:420px;margin:15vh auto;padding:24px}a{display:inline-block;background:#FF7A1A;color:#0E1A2B;padding:16px 24px;border-radius:12px;font-weight:700}p{line-height:1.7;color:#c3b8a7}</style><h1>RiderWarm</h1><div id="copy"></div><script>const hi=localStorage.getItem('riderwarm-locale')==='hi';document.documentElement.lang=hi?'hi':'en';document.getElementById('copy').innerHTML=hi?'<h2>आप ऑफ़लाइन हैं</h2><p>जगहों की ताज़ा जानकारी के लिए इंटरनेट ज़रूरी है। कनेक्शन आने पर फिर कोशिश करें।</p><a href="/">फिर कोशिश करें</a>':'<h2>A pause in the connection.</h2><p>Live shelter information needs an internet connection. Please reconnect and try again.</p><a href="/">Try again</a>';</script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    name="theme-color"
+    content="#0E1A2B"
+  /><title>RiderWarm</title
+  ><style>
+    body {
+      background: #0e1a2b;
+      color: #f5f1ea;
+      font: 18px system-ui;
+      max-width: 420px;
+      margin: 15vh auto;
+      padding: 24px;
+    }
+    a {
+      display: inline-block;
+      background: #ff7a1a;
+      color: #0e1a2b;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    p {
+      line-height: 1.7;
+      color: #c3b8a7;
+    }
+  </style>
+  <h1>RiderWarm</h1>
+  <div id="copy"></div>
+  <script>
+    const hi = localStorage.getItem('riderwarm-locale') === 'hi';
+    document.documentElement.lang = hi ? 'hi' : 'en';
+    document.getElementById('copy').innerHTML = hi
+      ? '<h2>आप ऑफ़लाइन हैं</h2><p>जगहों की ताज़ा जानकारी के लिए इंटरनेट ज़रूरी है। कनेक्शन आने पर फिर कोशिश करें।</p><a href="/">फिर कोशिश करें</a>'
+      : '<h2>A pause in the connection.</h2><p>Live shelter information needs an internet connection. Please reconnect and try again.</p><a href="/">Try again</a>';
+  </script>
+</html>

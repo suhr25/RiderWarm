@@ -12,3 +12,7 @@ __pycache__/
 .tools/
 infra/seed/ingestion_report.json
 .aws/
+outputs.json
+test-results/
+playwright-report/
+artifacts/

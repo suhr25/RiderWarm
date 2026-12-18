@@ -1,5 +1,24 @@
 {
-  "name": "riderwarm", "private": true, "version": "1.0.0",
-  "workspaces": ["apps/web", "services/api", "infra/cdk"],
-  "scripts": {"dev": "npm run dev -w @riderwarm/web", "build": "npm run build -w @riderwarm/web", "typecheck": "npm run typecheck --workspaces --if-present", "test": "npm run test -w @riderwarm/api", "synth": "npm run synth -w @riderwarm/infra"}
+  "name": "riderwarm",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/web",
+    "services/api",
+    "infra/cdk"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @riderwarm/web",
+    "build": "npm run build -w @riderwarm/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @riderwarm/api",
+    "synth": "npm run synth -w @riderwarm/infra",
+    "test:web": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
 }

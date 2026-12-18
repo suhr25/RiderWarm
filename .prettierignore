@@ -1,0 +1,9 @@
+node_modules
+.next
+cdk.out
+.npm-cache
+.tools
+infra/seed/raw
+infra/seed/india_osm_shelters.json
+infra/seed/ingestion_report.json
+package-lock.json
