@@ -7,3 +7,4 @@ infra/seed/raw
 infra/seed/india_osm_shelters.json
 infra/seed/ingestion_report.json
 package-lock.json
+**/next-env.d.ts

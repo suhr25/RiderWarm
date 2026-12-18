@@ -180,6 +180,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
   const [photo, setPhoto] = useState<File | null>(null),
     [preview, setPreview] = useState(''),
     [spotType, setSpotType] = useState<string>('tea_stall');
+  const [detailFailure, setDetailFailure] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null),
     form = useRef<HTMLFormElement>(null),
     results = useRef<HTMLDivElement>(null);
@@ -283,13 +284,14 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
   }
   const openDetail = useCallback((s: Shelter) => {
     setSelected(s);
+    setDetailFailure(null);
     setScreen('detail');
     if (API)
       request<Shelter>(`/shelters/${encodeURIComponent(s.id)}`)
         .then((fresh) =>
           setSelected((current) => (current?.id === s.id ? { ...current, ...fresh } : current)),
         )
-        .catch(() => {});
+        .catch(() => setDetailFailure(s.id));
   }, []);
   function close() {
     if (!saving) setScreen(null);
@@ -785,7 +787,11 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                   <p className="attribution">{t('communitySource')}</p>
                 )}
                 <h3 className="comments-title">{t('comments')}</h3>
-                {selected.comments?.length ? (
+                {detailFailure === selected.id ? (
+                  <p className="error-text">{t('error')}</p>
+                ) : selected.comments === undefined ? (
+                  <p className="small-note">{t('loading')}</p>
+                ) : selected.comments.length ? (
                   selected.comments.map((c, i) => (
                     <blockquote key={i}>
                       <span>{t(c.rating)}</span>

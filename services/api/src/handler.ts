@@ -284,7 +284,7 @@ async function rate(id: string, body: Item, token: string) {
             TableName,
             Key: { PK, SK: 'META' },
             UpdateExpression:
-              'SET rating_sum = if_not_exists(rating_sum, :zero) + :score, rating_count = if_not_exists(rating_count, :zero) + :one',
+              'SET rating_sum = if_not_exists(rating_sum, :zero) + :score, rating_count = if_not_exists(rating_count, :zero) + :one REMOVE rating_avg',
             ConditionExpression: 'attribute_exists(PK)',
             ExpressionAttributeValues: { ':zero': 0, ':score': values[body.rating], ':one': 1 },
           },

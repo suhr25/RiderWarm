@@ -25,6 +25,7 @@ test('Hindi persists and contribution requires a location and photo', async ({ p
   await expect(page.getByRole('button', { name: 'यह जगह जोड़ें', exact: true })).toBeDisabled();
   await expect(page.locator('input[capture="environment"]')).toHaveCount(1);
   await expect(page.getByRole('dialog')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('add-spot-hi.png'), fullPage: true });
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
 });
