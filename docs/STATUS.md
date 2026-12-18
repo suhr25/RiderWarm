@@ -16,7 +16,7 @@ Recorded December 18, 2026. AWS deployment is intentionally on hold at the owner
 
 - Production Next.js build passed locally.
 - Workspace TypeScript checks passed.
-- Eight API/domain tests passed, including geohash-neighbor union, Haversine distance, invalid request rejection, anonymous field filtering, atomic rating behavior, paginated coverage, and browser-compatible photo signing.
+- Nine API/domain tests passed, including geohash-neighbor union, Haversine distance, invalid request rejection, anonymous field filtering, atomic rating behavior, paginated coverage, browser-compatible photo signing, and category filtering before nearest-result limits.
 - Three Python ingestion tests passed. The real dataset loader's dry run validates source records without needing AWS credentials.
 - Six browser checks passed across desktop and mobile viewports: map initialization, honest disconnected states, attribution, no horizontal overflow, persistent Hindi, contribution photo gating, modal behavior, and no fabricated coverage totals.
 - Dependency installation/audit reported zero vulnerabilities after the approved framework upgrades.

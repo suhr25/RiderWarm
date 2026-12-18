@@ -1,4 +1,11 @@
 export const en = {
+  setupEyebrow: 'A warmer stop starts here',
+  sourceExplainer: 'Where our places come from',
+  setupFootnote: 'Live search is still being set up',
+  filterPlaces: 'Filter nearby places',
+  filterUnavailable: 'Categories become available when live search is connected.',
+  filterReady: 'Find nearby places to start filtering.',
+  searchReady: 'Sort: nearest first',
   gpsAccuracy:
     'Your location is not accurate enough yet. Move outdoors and refresh it before adding a spot.',
   alreadyRated: 'This device has already rated this spot. Thank you for sharing your experience.',
@@ -28,9 +35,9 @@ export const en = {
   denied: 'Location is unavailable. Enable it in your browser settings and try again.',
   ready: 'Ready when you are',
   readyText: 'Share your location to find real rest spots nearby.',
-  disconnected: 'Live data is not connected yet',
+  disconnected: 'Nearby places are on their way.',
   disconnectedText:
-    'No shelter listings or counts are available until the AWS API is configured and real locations are loaded.',
+    'Live search isn’t available yet. Explore the map while we connect real places to pause and warm up.',
   error: 'We couldn’t load live data. Check your connection and try again.',
   empty: 'No spots found nearby',
   emptyText:
@@ -138,6 +145,13 @@ export const en = {
   zoomOut: 'Zoom out',
 };
 export const hi: Record<keyof typeof en, string> = {
+  setupEyebrow: 'गर्माहट भरा अगला पड़ाव',
+  sourceExplainer: 'जगहों की जानकारी कहाँ से आती है',
+  setupFootnote: 'लाइव खोज अभी तैयार हो रही है',
+  filterPlaces: 'आसपास की जगहें छाँटें',
+  filterUnavailable: 'लाइव खोज जुड़ने पर जगह का प्रकार चुन सकेंगे।',
+  filterReady: 'पहले आसपास की जगहें ढूँढ़ें, फिर प्रकार चुनें।',
+  searchReady: 'क्रम: सबसे पास पहले',
   gpsAccuracy: 'लोकेशन अभी सटीक नहीं है। खुली जगह पर जाकर लोकेशन फिर लें, फिर जगह जोड़ें।',
   alreadyRated: 'इस डिवाइस से इस जगह की रेटिंग पहले ही दी जा चुकी है। अनुभव साझा करने के लिए शुक्रिया।',
   unassigned: 'राज्य दर्ज नहीं है',
@@ -166,8 +180,9 @@ export const hi: Record<keyof typeof en, string> = {
   denied: 'लोकेशन उपलब्ध नहीं है। ब्राउज़र सेटिंग में अनुमति देकर फिर कोशिश करें।',
   ready: 'जब आप तैयार हों',
   readyText: 'आसपास की असली आराम की जगहें ढूँढ़ने के लिए लोकेशन साझा करें।',
-  disconnected: 'लाइव डेटा अभी जुड़ा नहीं है',
-  disconnectedText: 'AWS API जुड़ने और असली जगहों का डेटा आने के बाद ही सूची और गिनती उपलब्ध होगी।',
+  disconnected: 'आसपास की जगहें जल्द जुड़ेंगी।',
+  disconnectedText:
+    'लाइव खोज अभी उपलब्ध नहीं है। असली जगहों की जानकारी जुड़ने तक नक्शा देखें और अगले पड़ाव के बारे में जानें।',
   error: 'लाइव डेटा लोड नहीं हुआ। इंटरनेट जाँचें और फिर कोशिश करें।',
   empty: 'आसपास कोई जगह नहीं मिली',
   emptyText: 'लाइव डेटाबेस में आसपास की जगह नहीं मिली। कोई असली जगह जोड़कर मदद करें।',

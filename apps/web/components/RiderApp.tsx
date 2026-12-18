@@ -32,6 +32,7 @@ import {
   Map as MapIcon,
 } from 'lucide-react';
 import { en, hi } from './messages';
+import NearbySetup from './NearbySetup';
 import { API, ApiError, request, Shelter, Position, types } from './api';
 const MapView = dynamic(() => import('./Map'), {
   ssr: false,
@@ -262,25 +263,35 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
     setPreview(url);
     return () => URL.revokeObjectURL(url);
   }, [photo]);
-  async function find() {
+  function exploreMap() {
+    const map = document.getElementById('rider-map');
+    map?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    map?.focus({ preventScroll: true });
+  }
+  async function loadNearby(p: Position, category: string) {
     setBusy(true);
     setError(false);
     setSearched(true);
+    setFilter(category);
     try {
-      const p = await locate();
-      if (!p) return;
-      if (!API) return;
       const data = await request<{ shelters: Shelter[] }>(
-        `/shelters/nearby?lat=${p.lat}&lng=${p.lng}&limit=3`,
+        `/shelters/nearby?lat=${p.lat}&lng=${p.lng}&limit=3&category=${category}`,
       );
       setSpots(data.shelters);
-      setFilter('all');
     } catch {
       setError(true);
     } finally {
       setBusy(false);
       results.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  }
+  async function find() {
+    if (!API) {
+      exploreMap();
+      return;
+    }
+    const p = await locate();
+    if (p) await loadNearby(p, 'all');
   }
   const openDetail = useCallback((s: Shelter) => {
     setSelected(s);
@@ -339,7 +350,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
       setToast(t('thanks'));
       if (position && API) {
         const data = await request<{ shelters: Shelter[] }>(
-          `/shelters/nearby?lat=${position.lat}&lng=${position.lng}&limit=3`,
+          `/shelters/nearby?lat=${position.lat}&lng=${position.lng}&limit=3&category=${filter}`,
         );
         setSpots(data.shelters);
       }
@@ -476,11 +487,17 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
               <p>{t('intro')}</p>
               <button
                 className="button primary find-button"
-                disabled={busy || gpsBusy}
+                disabled={busy || (!!API && gpsBusy)}
                 onClick={find}
               >
-                {busy ? <LoaderCircle className="spin" /> : <Flame size={21} />}
-                <span>{busy ? t('finding') : t('find')}</span>
+                {busy ? (
+                  <LoaderCircle className="spin" />
+                ) : API ? (
+                  <Flame size={21} />
+                ) : (
+                  <MapIcon size={21} />
+                )}
+                <span>{busy ? t('finding') : API ? t('find') : t('map')}</span>
                 <ArrowRight size={20} />
               </button>
               <div className="location-line">
@@ -506,95 +523,130 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                   <Coffee size={22} />
                 </span>
               </div>
-              <div className="filters">
+              <p className="nearby-subtitle">{t('nearbyIntro')}</p>
+              <div
+                className="filters"
+                role="group"
+                aria-label={t('filterPlaces')}
+                aria-describedby="filter-guidance"
+              >
                 {(['all', 'tea', 'fuel', 'worship', 'shelter'] as const).map((f) => (
                   <button
                     key={f}
-                    onClick={() => setFilter(f)}
+                    onClick={() => position && void loadNearby(position, f)}
+                    disabled={!API || !searched || !position || busy}
+                    aria-pressed={filter === f}
                     className={filter === f ? 'selected' : ''}
                   >
-                    {t(f)}
+                    {f === 'all' ? (
+                      <MapPin size={15} />
+                    ) : f === 'tea' ? (
+                      <Coffee size={15} />
+                    ) : f === 'fuel' ? (
+                      <Fuel size={15} />
+                    ) : f === 'worship' ? (
+                      <Church size={15} />
+                    ) : (
+                      <ShieldCheck size={15} />
+                    )}
+                    <span>{t(f)}</span>
                   </button>
                 ))}
               </div>
-              {busy ? (
-                <div className="skeletons" aria-label={t('loading')}>
-                  {[0, 1, 2].map((n) => (
-                    <div key={n} className="skeleton" />
-                  ))}
-                </div>
-              ) : error ? (
-                <Empty
-                  icon={<WifiOff />}
-                  title={t('error')}
-                  action={
-                    <button className="text-button" onClick={find}>
-                      {t('retry')}
-                      <ArrowRight size={16} />
-                    </button>
-                  }
-                />
-              ) : !API ? (
-                <Empty icon={<MapPin />} title={t('disconnected')} text={t('disconnectedText')} />
-              ) : !searched ? (
-                <Empty icon={<LocateFixed />} title={t('ready')} text={t('readyText')} />
-              ) : !spots.length ? (
-                <Empty
-                  icon={<Coffee />}
-                  title={t('empty')}
-                  text={t('emptyText')}
-                  action={
-                    <button className="text-button" onClick={openAdd}>
-                      {t('add')}
-                      <Plus size={16} />
-                    </button>
-                  }
-                />
-              ) : !shown.length ? (
-                <Empty
-                  icon={<MapPin />}
-                  title={t('noResultsFilter')}
-                  action={
-                    <button className="text-button" onClick={() => setFilter('all')}>
-                      {t('clearFilter')}
-                    </button>
-                  }
-                />
-              ) : (
-                <div className="spot-list">
-                  {shown.map((s) => (
-                    <button key={s.id} className="spot-card" onClick={() => openDetail(s)}>
-                      <span className="spot-icon">
-                        <TypeIcon type={s.type} />
-                      </span>
-                      <span className="spot-copy">
-                        <strong>{name(s)}</strong>
-                        <span>
-                          {typeName(s.type)}
-                          <span className="source-badge">
-                            {s.source === 'osm' ? 'OSM' : t('communitySource')}
-                          </span>
+              <p className="filter-guidance" id="filter-guidance">
+                {!API ? t('filterUnavailable') : !searched ? t('filterReady') : t('searchReady')}
+              </p>
+              <div aria-live="polite" aria-busy={busy}>
+                {busy ? (
+                  <div className="skeletons" aria-label={t('loading')}>
+                    {[0, 1, 2].map((n) => (
+                      <div key={n} className="skeleton" />
+                    ))}
+                  </div>
+                ) : error ? (
+                  <Empty
+                    icon={<WifiOff />}
+                    title={t('error')}
+                    action={
+                      <button className="text-button" onClick={find}>
+                        {t('retry')}
+                        <ArrowRight size={16} />
+                      </button>
+                    }
+                  />
+                ) : !API ? (
+                  <NearbySetup onExplore={exploreMap} onAbout={() => setScreen('about')} />
+                ) : gpsError && !position ? (
+                  <Empty
+                    icon={<LocateFixed />}
+                    title={t('locationNeeded')}
+                    text={t('denied')}
+                    action={
+                      <button className="button secondary full" onClick={find}>
+                        {t('locate')}
+                      </button>
+                    }
+                  />
+                ) : !searched ? (
+                  <Empty icon={<LocateFixed />} title={t('ready')} text={t('readyText')} />
+                ) : !spots.length ? (
+                  <Empty
+                    icon={<Coffee />}
+                    title={t('empty')}
+                    text={t('emptyText')}
+                    action={
+                      <button className="text-button" onClick={openAdd}>
+                        {t('add')}
+                        <Plus size={16} />
+                      </button>
+                    }
+                  />
+                ) : !shown.length ? (
+                  <Empty
+                    icon={<MapPin />}
+                    title={t('noResultsFilter')}
+                    action={
+                      <button className="text-button" onClick={() => setFilter('all')}>
+                        {t('clearFilter')}
+                      </button>
+                    }
+                  />
+                ) : (
+                  <div className="spot-list">
+                    {shown.map((s) => (
+                      <button key={s.id} className="spot-card" onClick={() => openDetail(s)}>
+                        <span className="spot-icon">
+                          <TypeIcon type={s.type} />
                         </span>
-                        <small>
-                          {s.distance_m !== undefined
-                            ? t('distance', { value: s.distance_m })
-                            : t('gps')}
-                          {s.walking_seconds !== undefined
-                            ? ` · ${t('minutes', { value: Math.max(1, Math.ceil(s.walking_seconds / 60)) })}`
-                            : ''}
-                        </small>
-                        {s.rating_count > 0 && (
-                          <small className="rating-inline">
-                            <Star size={12} />
-                            {s.rating_avg.toFixed(1)} · {t('ratings', { count: s.rating_count })}
+                        <span className="spot-copy">
+                          <strong>{name(s)}</strong>
+                          <span>
+                            {typeName(s.type)}
+                            <span className="source-badge">
+                              {s.source === 'osm' ? 'OSM' : t('communitySource')}
+                            </span>
+                          </span>
+                          <small>
+                            {s.distance_m !== undefined
+                              ? t('distance', { value: s.distance_m })
+                              : t('gps')}
+                            {s.walking_seconds !== undefined
+                              ? ` · ${t('minutes', { value: Math.max(1, Math.ceil(s.walking_seconds / 60)) })}`
+                              : ''}
                           </small>
-                        )}
-                      </span>
-                      <ChevronRight size={18} />
-                    </button>
-                  ))}
-                </div>
-              )}
+                          {s.rating_count > 0 && (
+                            <small className="rating-inline">
+                              <Star size={12} />
+                              {s.rating_avg.toFixed(1)} · {t('ratings', { count: s.rating_count })}
+                            </small>
+                          )}
+                        </span>
+                        <ChevronRight size={18} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
             <div className="finder-bottom">
               <ShieldCheck size={15} />
@@ -609,7 +661,13 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
               </a>
             </div>
           </div>
-          <div className="map-frame">
+          <div
+            className="map-frame"
+            id="rider-map"
+            tabIndex={-1}
+            role="region"
+            aria-label={t('map')}
+          >
             <MapView position={position} spots={spots} onSelect={openDetail} locale={locale} />
             <div className="map-label">
               <span className="live-dot" />
