@@ -60,7 +60,7 @@ role.addToPolicy(
 );
 role.addToPolicy(
   new iam.PolicyStatement({
-    actions: ['amplify:StartJob', 'amplify:GetJob'],
+    actions: ['amplify:CreateDeployment', 'amplify:StartDeployment', 'amplify:GetJob'],
     resources: [`arn:${stack.partition}:amplify:${stack.region}:${stack.account}:apps/*`],
   }),
 );

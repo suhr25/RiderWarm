@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       AWS_REGION: ${{ vars.AWS_REGION || 'ap-south-1' }}
-      TOKEN_SECRET_NAME: ${{ vars.AMPLIFY_GITHUB_TOKEN_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,15 +26,10 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
       - name: Deploy infrastructure
         working-directory: infra/cdk
-        env:
-          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
-          test -n "$TOKEN_SECRET_NAME"
-          npx cdk deploy --require-approval never -c repository="$REPOSITORY_URL" -c githubTokenSecretName="$TOKEN_SECRET_NAME" --outputs-file ../../outputs.json
-      - name: Start Amplify release
-        run: |
-          APP_ID=$(node -p "require('./outputs.json').RiderWarm.AmplifyAppId")
-          aws amplify start-job --app-id "$APP_ID" --branch-name main --job-type RELEASE
+          npx cdk deploy --require-approval never --outputs-file ../../outputs.json
+      - name: Build and upload static PWA to Amplify
+        run: node scripts/deploy-web.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: deployment-outputs

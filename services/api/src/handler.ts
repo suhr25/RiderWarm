@@ -142,6 +142,11 @@ async function coverage() {
 }
 async function presign(body: Item, token: string) {
   assert(
+    process.env.PHOTO_BUCKET && process.env.PHOTO_DOMAIN,
+    'Photo contributions are temporarily unavailable',
+    503,
+  );
+  assert(
     ['image/jpeg', 'image/png', 'image/webp'].includes(body.content_type),
     'Unsupported image type',
   );
@@ -162,6 +167,11 @@ async function presign(body: Item, token: string) {
   return { photo_key: key, url: await getSignedUrl(s3, command, { expiresIn: 300 }) };
 }
 async function createShelter(body: Item, token: string) {
+  assert(
+    process.env.PHOTO_BUCKET && process.env.PHOTO_DOMAIN,
+    'Photo contributions are temporarily unavailable',
+    503,
+  );
   const p = coordinates(body.lat, body.lng);
   const name = text(body.name, 'name', 120, true),
     name_hi = text(body.name_hi, 'name_hi', 120),
@@ -314,6 +324,11 @@ export async function handler(
     const method = event.requestContext.http.method,
       path = event.rawPath;
     if (method === 'GET' && path === '/shelters/nearby') result = await nearby(event);
+    else if (method === 'GET' && path === '/status')
+      result = {
+        photo_uploads: Boolean(process.env.PHOTO_BUCKET && process.env.PHOTO_DOMAIN),
+        data_source: 'dynamodb',
+      };
     else if (method === 'GET' && path === '/coverage') result = await coverage();
     else if (method === 'GET' && /^\/shelters\/[^/]+$/.test(path)) {
       const item = await getSpot(path.split('/')[2]);

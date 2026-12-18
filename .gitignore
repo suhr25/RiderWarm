@@ -13,6 +13,8 @@ __pycache__/
 infra/seed/ingestion_report.json
 .aws/
 outputs.json
+backend-outputs.json
+riderwarm-web.zip
 test-results/
 playwright-report/
 artifacts/

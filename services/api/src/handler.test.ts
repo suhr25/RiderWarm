@@ -17,10 +17,12 @@ test('photo presign requires no unsent cache header or empty-body checksum', asy
     key: process.env.AWS_ACCESS_KEY_ID,
     secret: process.env.AWS_SECRET_ACCESS_KEY,
     region: process.env.AWS_REGION,
+    domain: process.env.PHOTO_DOMAIN,
   };
   process.env.AWS_ACCESS_KEY_ID = 'test-only';
   process.env.AWS_SECRET_ACCESS_KEY = 'test-only';
   process.env.AWS_REGION = 'ap-south-1';
+  process.env.PHOTO_DOMAIN = 'photos.test-only.invalid';
   try {
     const result = await handler(
       event('POST', '/uploads/presign', { content_type: 'image/jpeg', size: 123 }),
@@ -35,6 +37,7 @@ test('photo presign requires no unsent cache header or empty-body checksum', asy
       AWS_ACCESS_KEY_ID: original.key,
       AWS_SECRET_ACCESS_KEY: original.secret,
       AWS_REGION: original.region,
+      PHOTO_DOMAIN: original.domain,
     })) {
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
@@ -42,6 +45,23 @@ test('photo presign requires no unsent cache header or empty-body checksum', asy
   }
 });
 const token = '12345678-1234-4123-8123-123456789abc';
+test('unavailable photo delivery is exposed and rejects contributions before writing', async () => {
+  const original = process.env.PHOTO_DOMAIN;
+  delete process.env.PHOTO_DOMAIN;
+  try {
+    const response = await handler(event('GET', '/status'));
+    assert.equal(parsed(response).photo_uploads, false);
+    assert.equal(
+      (await handler(event('POST', '/uploads/presign', { content_type: 'image/jpeg', size: 123 })))
+        .statusCode,
+      503,
+    );
+    assert.equal((await handler(event('POST', '/shelters', {}))).statusCode, 503);
+  } finally {
+    if (original === undefined) delete process.env.PHOTO_DOMAIN;
+    else process.env.PHOTO_DOMAIN = original;
+  }
+});
 function event(
   method: string,
   path: string,

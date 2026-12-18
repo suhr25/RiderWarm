@@ -16,63 +16,67 @@ import * as path from 'node:path';
 class RiderWarm extends cdk.Stack {
   constructor(scope: Construct, id: string, props: cdk.StackProps) {
     super(scope, id, props);
-    const table = new dynamodb.Table(this, 'Shelters', {
-      tableName: 'riderwarm',
-      partitionKey: { name: 'PK', type: dynamodb.AttributeType.STRING },
-      sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING },
-      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
-      pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
-      removalPolicy: cdk.RemovalPolicy.RETAIN,
-    });
-    table.addGlobalSecondaryIndex({
-      indexName: 'GSI1',
-      partitionKey: { name: 'GSI1PK', type: dynamodb.AttributeType.STRING },
-      sortKey: { name: 'GSI1SK', type: dynamodb.AttributeType.STRING },
-      projectionType: dynamodb.ProjectionType.INCLUDE,
-      nonKeyAttributes: [
-        'source',
-        'osm_id',
-        'lat',
-        'lng',
-        'name_en',
-        'name_hi',
-        'type',
-        'verified',
-        'rating_sum',
-        'rating_count',
-        'photo_url',
-        'created_at',
-        'opening_hours',
-        'address',
-        'state',
-        'description',
-      ],
-    });
+    const table = this.node.tryGetContext('existingTableName')
+      ? dynamodb.Table.fromTableAttributes(this, 'RetainedTable', {
+          tableName: this.node.tryGetContext('existingTableName'),
+          globalIndexes: ['GSI1'],
+        })
+      : new dynamodb.Table(this, 'Shelters', {
+          tableName: 'riderwarm',
+          partitionKey: { name: 'PK', type: dynamodb.AttributeType.STRING },
+          sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING },
+          billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+          pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
+          removalPolicy: cdk.RemovalPolicy.RETAIN,
+        });
+    if (table instanceof dynamodb.Table)
+      table.addGlobalSecondaryIndex({
+        indexName: 'GSI1',
+        partitionKey: { name: 'GSI1PK', type: dynamodb.AttributeType.STRING },
+        sortKey: { name: 'GSI1SK', type: dynamodb.AttributeType.STRING },
+        projectionType: dynamodb.ProjectionType.INCLUDE,
+        nonKeyAttributes: [
+          'source',
+          'osm_id',
+          'lat',
+          'lng',
+          'name_en',
+          'name_hi',
+          'type',
+          'verified',
+          'rating_sum',
+          'rating_count',
+          'photo_url',
+          'created_at',
+          'opening_hours',
+          'address',
+          'state',
+          'description',
+        ],
+      });
     const frontend = new amplify.CfnApp(this, 'Web', {
       name: 'RiderWarm',
-      platform: 'WEB_COMPUTE',
-      repository: this.node.tryGetContext('repository'),
-      accessToken: this.node.tryGetContext('githubTokenSecretName')
-        ? cdk.SecretValue.secretsManager(
-            this.node.tryGetContext('githubTokenSecretName'),
-          ).toString()
-        : undefined,
+      platform: 'WEB',
+      customHeaders:
+        'customHeaders:\n  - pattern: "**/*"\n    headers:\n      - key: X-Content-Type-Options\n        value: nosniff\n      - key: Referrer-Policy\n        value: strict-origin-when-cross-origin\n      - key: Permissions-Policy\n        value: "geolocation=(self), camera=(self), microphone=()"\n  - pattern: /sw.js\n    headers:\n      - key: Cache-Control\n        value: no-cache\n',
       buildSpec:
-        'version: 1\napplications:\n  - appRoot: apps/web\n    frontend:\n      buildPath: /\n      phases:\n        preBuild:\n          commands:\n            - npm ci\n        build:\n          commands:\n            - npm run build\n      artifacts:\n        baseDirectory: apps/web/.next\n        files:\n          - "**/*"\n      cache:\n        paths:\n          - node_modules/**/*\n          - apps/web/.next/cache/**/*\n',
+        'version: 1\napplications:\n  - appRoot: apps/web\n    frontend:\n      buildPath: /\n      phases:\n        preBuild:\n          commands:\n            - npm ci\n        build:\n          commands:\n            - npm run build\n      artifacts:\n        baseDirectory: apps/web/out\n        files:\n          - "**/*"\n      cache:\n        paths:\n          - node_modules/**/*\n          - apps/web/.next/cache/**/*\n',
       environmentVariables: [{ name: 'AMPLIFY_MONOREPO_APP_ROOT', value: 'apps/web' }],
     });
     const branch = new amplify.CfnBranch(this, 'Main', {
       appId: frontend.attrAppId,
       branchName: 'main',
       stage: 'PRODUCTION',
-      framework: 'Next.js - SSR',
+      framework: 'Next.js - SSG',
       enableAutoBuild: false,
     });
     const webOrigin = `https://main.${frontend.attrDefaultDomain}`;
     const originsAllowed = [
       webOrigin,
       ...(this.node.tryGetContext('webOrigin') ? [this.node.tryGetContext('webOrigin')] : []),
-      ...(this.node.tryGetContext('localDev') ? ['http://localhost:3000'] : []),
+      ...(this.node.tryGetContext('localDev')
+        ? ['http://localhost:3000', 'http://localhost:3107', 'http://127.0.0.1:3107']
+        : []),
     ];
     const bucket = new s3.Bucket(this, 'Photos', {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
