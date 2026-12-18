@@ -24,6 +24,8 @@ flowchart LR
 
 ## Read path
 
+The optional nearby `category` query parameter accepts `all`, `tea`, `fuel`, `worship`, or `shelter`. Matching categories are selected before nearest-result limits are applied, so a category search is not restricted to the initial unfiltered cards. Invalid categories are rejected before querying DynamoDB.
+
 The browser asks for current geolocation. Denial leaves an India-wide map centered on Delhi and a retry prompt. The map has no fabricated markers. `GET /shelters/nearby` validates Indian bounding coordinates and a bounded limit, computes a five-character geohash with ngeohash, queries its cell and eight neighbors with pagination, deduplicates by PK, computes Haversine distances, filters to three kilometres, sorts, and returns nearest records. Derived walking time assumes 1.4 metres/second along a straight line and is labeled as an estimate. The client opens a Google Maps driving destination for actual navigation.
 
 `GET /shelters/{id}` returns public metadata and recent comments without device hashes or raw location stamps. OSM source links retain the exact node ID. An unnamed OSM location displays its translated category, not an invented name. Coverage scans all META items with pagination at request time, grouping actual state values. Strong consistency applies per page, not to the entire multi-page result. A future transactional counter design should reconcile with scans.

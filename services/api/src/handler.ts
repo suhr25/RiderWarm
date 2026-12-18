@@ -68,6 +68,14 @@ async function nearby(event: APIGatewayProxyEventV2) {
   const p = coordinates(Number(q.lat), Number(q.lng));
   const limit = Number(q.limit || 3);
   assert(Number.isInteger(limit) && limit >= 1 && limit <= 20, 'limit must be between 1 and 20');
+  const categories: Record<string, string[]> = {
+    tea: ['tea_stall', 'dhaba', 'restaurant', 'cafe', 'fast_food'],
+    fuel: ['petrol_pump'],
+    worship: ['gurudwara'],
+    shelter: ['rest_point', 'railway', 'other'],
+  };
+  const category = q.category || 'all';
+  assert(category === 'all' || Object.hasOwn(categories, category), 'Invalid category');
   const groups = await Promise.all(
     nearbyCells(p.lat, p.lng).map(async (cell) => {
       const items: Item[] = [];
@@ -92,6 +100,7 @@ async function nearby(event: APIGatewayProxyEventV2) {
   const shelters = [...unique.values()]
     .map((item) => ({ item, distance: haversine(p, { lat: item.lat, lng: item.lng }) }))
     .filter((s) => s.distance <= 3000)
+    .filter((s) => category === 'all' || categories[category].includes(s.item.type))
     .sort((a, b) => a.distance - b.distance)
     .slice(0, limit)
     .map(({ item, distance }) => ({

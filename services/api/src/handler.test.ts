@@ -73,6 +73,53 @@ function event(
 }
 const parsed = (r: any) => JSON.parse(r.body);
 afterEach(() => mock.restoreAll());
+test('category search finds matching places beyond the first unfiltered results', async () => {
+  mock.method(DynamoDBDocumentClient.prototype, 'send', async () => ({
+    Items: [
+      ...[1, 2, 3].map((n) => ({
+        PK: `SHELTER#test-fuel-${n}`,
+        SK: 'META',
+        lat: 28.6139 + n / 10000,
+        lng: 77.209,
+        type: 'petrol_pump',
+        rating_count: 0,
+      })),
+      {
+        PK: 'SHELTER#test-tea',
+        SK: 'META',
+        lat: 28.615,
+        lng: 77.209,
+        type: 'tea_stall',
+        rating_count: 0,
+      },
+    ],
+  }));
+  const response = await handler(
+    event('GET', '/shelters/nearby', undefined, {
+      lat: '28.6139',
+      lng: '77.209',
+      limit: '3',
+      category: 'tea',
+    }),
+  );
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(
+    parsed(response).shelters.map((s: any) => s.id),
+    ['test-tea'],
+  );
+  assert.equal(
+    (
+      await handler(
+        event('GET', '/shelters/nearby', undefined, {
+          lat: '28.6139',
+          lng: '77.209',
+          category: 'invalid',
+        }),
+      )
+    ).statusCode,
+    400,
+  );
+});
 test('nearby deduplicates cells, excludes distant results, computes real distance, and hides tokens', async () => {
   mock.method(DynamoDBDocumentClient.prototype, 'send', async (command: any) => {
     assert.ok(command instanceof QueryCommand);
