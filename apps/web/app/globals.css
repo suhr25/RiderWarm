@@ -611,7 +611,7 @@ h2 {
 }
 .locate-button {
   position: absolute;
-  bottom: 65px;
+  bottom: 86px;
   right: 25px;
   z-index: 1;
   height: 48px;
@@ -1467,7 +1467,7 @@ blockquote p {
   }
   .locate-button {
     right: 14px;
-    bottom: 60px;
+    bottom: 86px;
   }
   .map-bottom {
     font-size: 8px;
