@@ -1,69 +1,74 @@
-# Setup and operations
+﻿# Setup and operations
 
-AWS deployment is paused at the owner's request. These steps are prepared for the later AWS phase. Do not describe the application as deployed until the URL is tested on a real phone.
+Live app: https://main.d2d7anductdaye.amplifyapp.com
 
-## Real OSM ingestion
+Live API: https://o4ocw49wne.execute-api.ap-south-1.amazonaws.com
 
-The fetch script needs only Python's standard library. It runs four separate category queries per state, one at a time, with at least two seconds between requests, exponential backoff, and Retry-After handling. It supports all 36 states/UTs. Missing state boundaries are errors rather than a silently successful empty dataset.
+Regional services run in ap-south-1. RiderWarmBackend is the deployed recovery stack, reusing the populated riderwarm table retained from the initial full-stack attempt. All 4,655 verified seed records have been loaded. Live coverage currently has qualifying records in 31 of the 36 queried states/UTs.
 
-```sh
-python infra/seed/ingest_osm.py --states Delhi Haryana Maharashtra
-python -m unittest discover -s infra/seed -p "test_*.py"
-# Inspect raw responses, original OSM node links, and ingestion_report.json first.
-python infra/seed/ingest_osm.py
-# Re-filter cached raw data without calling Overpass:
-python infra/seed/ingest_osm.py --cached-only
-```
+The first RiderWarm stack rolled back when AWS required account verification before creating the photo CloudFront distribution. Retained data resources were preserved. Do not delete or recreate the populated table. AWS_VERIFICATION.md contains the exact error and prepared Support request. The owner asked to leave that request prepared rather than send it.
 
-Results are written to `infra/seed/india_osm_shelters.json`. `raw/<state>.json` contains every complete original response and the exact query. Interrupted runs resume from category checkpoints. The report identifies failed queries and fully queried states. No target count is enforced. Empty categories can be genuine; inspect them. Food locations need explicit late hours, railway stations need an explicit shelter/covered tag, and missing names remain missing instead of receiving invented business names. No opening-hours interpreter attempts to infer ambiguous syntax.
+Photo contributions and presigns return HTTP 503 while photo delivery is unavailable. GET /status reports photo_uploads: false, and the form explains the limitation and disables submission. Discovery, map-area search, details, OSM source links, live coverage and navigation remain available.
 
-## AWS prerequisites, later phase
+## Local app
 
-Configure an AWS profile, choose a deployment account and region, and agree to resource costs before deployment. No credentials belong in the repository. Use an existing SSO profile locally and GitHub OIDC in CI. The GitHub Actions deployment is `workflow_dispatch` only and is not triggered by pushes.
-
-Amplify needs a repository connection credential for first provisioning. Store a narrowly scoped repository token in a pre-existing Secrets Manager secret. Pass only the secret name to CDK. Do not pass a token through a command argument or commit it. Confirm that the chosen Next.js version is supported by Amplify's build image and Hosting compute before proceeding; the local build is not evidence of Amplify compatibility.
+Use Node.js 22 or newer and Python 3.10 or newer. Copy apps/web/.env.example to apps/web/.env.local and set NEXT_PUBLIC_API_URL to the deployed API. The environment file is ignored by Git.
 
 ```sh
 npm ci
-aws sts get-caller-identity --profile YOUR_PROFILE
-# Set AWS_PROFILE and AWS_REGION in your shell; ap-south-1 is the stack default.
-npx cdk bootstrap aws://ACCOUNT_ID/ap-south-1 --app "npx tsx infra/cdk/app.ts"
-cd infra/cdk
-npm run synth
-npm run deploy -- --require-approval broadening -c repository=https://github.com/suhr25/RiderWarm -c githubTokenSecretName=YOUR_SECRET_NAME --outputs-file ../../outputs.json
+npm run dev
+# Production static preview:
+npm run build
+npm run start -w @riderwarm/web -- --port 3107
 ```
 
-The stack provisions the Amplify app and main branch, HTTP API, Lambda, retained DynamoDB table and GSI, retained private S3 bucket, CloudFront OAC, seven-day logs, and an empty Cognito pool. It does not provision SNS. Run an Amplify release job after repository connection. The branch receives `NEXT_PUBLIC_API_URL` from CDK. CORS derives from the created Amplify domain; optional `-c localDev=true` also permits localhost. A custom domain requires `-c webOrigin=https://YOUR_DOMAIN` and a deliberate domain setup.
+Next.js exports static files to apps/web/out. Amplify and scripts/serve-local.mjs set security headers; the service worker uses no-cache. Riders can use GPS or pan the map and Search this area. Map-area distances are labeled from the selected center. Manual searches never supply a contribution's device geolocation stamp.
+
+## Source data
 
 ```sh
-aws amplify start-job --app-id APP_ID_FROM_OUTPUTS --branch-name main --job-type RELEASE
+python infra/seed/ingest_osm.py --states Delhi Haryana Maharashtra
+python -m unittest discover -s infra/seed -p 'test_*.py'
+python infra/seed/ingest_osm.py
+python infra/seed/ingest_osm.py --cached-only
+```
+
+The standard-library fetcher runs categories serially with pauses, backoff and per-state checkpoints. All 36 raw state responses, the seed JSON and ingestion report are checked in. Missing boundaries are errors. There is no minimum count or generated fallback. The default Asia mirror refreshes from regional extracts; inspect source timestamps when refreshing.
+
+## AWS updates
+
+Sign in using the AWS CLI browser flow. Do not commit credentials or pass long-lived secrets in command arguments.
+
+```sh
+aws login --profile riderwarm --region ap-south-1
+aws sts get-caller-identity --profile riderwarm
+# Set AWS_PROFILE=riderwarm and AWS_REGION=ap-south-1 in your shell.
+cd infra/cdk
+npx cdk --app "npx tsx backend.ts" --output ../../.tools/cdk-backend deploy RiderWarmBackend -c hosting=true --profile riderwarm --outputs-file ../../backend-outputs.json --require-approval broadening
+```
+
+From the repository root set OUTPUTS_FILE=backend-outputs.json, AWS_PROFILE=riderwarm and AWS_REGION=ap-south-1, then run:
+
+```sh
+node scripts/deploy-web.mjs
+```
+
+The helper builds with the real API endpoint, packages the contents of apps/web/out, calls Amplify CreateDeployment, uploads the ZIP to its presigned URL, and starts deployment. Output files and the ZIP are ignored by Git. No GitHub credential is transferred to AWS.
+
+```sh
 python -m pip install -r infra/seed/requirements.txt
 python infra/seed/load_dynamo.py --dry-run
-python infra/seed/load_dynamo.py --profile YOUR_PROFILE --region ap-south-1
+python infra/seed/load_dynamo.py --profile riderwarm --region ap-south-1
 ```
 
-The loader validates the seed and uses batch writes in groups of at most 25, with unprocessed-key/write backoff. Existing shelter records are skipped, preserving their ratings. Run one loader at a time; batch writes are not conditional. Seed refresh does not overwrite changed existing metadata. Plan a separate reviewed metadata update job for that purpose.
+The SDK CRT extra supports AWS CLI login sessions. The loader skips existing records, preserving ratings. Run one loader at a time. Batches contain at most 25 writes and retry unprocessed operations.
 
-## Verification before release
+## Completing photo delivery
 
-Check type safety, API tests, Python tests, production build, template synthesis, and dependency audit. On AWS, verify HTTP CORS, a real nearby query across cell edges, S3 PUT from the Amplify origin, source links, rating duplicate handling, and counts against the table. On an actual phone over HTTPS, verify permission denial, fresh GPS, camera capture, installability, offline messaging, Hindi display, navigation, and a complete contribution/visit/rating journey. Confirm image upload headers against the actual S3 presign response.
+Obtain CloudFront account verification through AWS Support first. The full target stack remains infra/cdk/app.ts. Pass -c existingTableName=riderwarm to reuse the populated table. Resolve the failed original CloudFormation stack's metadata before retrying, preserving retained data resources. Review its changeset. After the full stack succeeds, build against its API outputs and verify a genuine camera/GPS contribution before describing photo contributions as working.
 
-The final release tag is intentionally deferred until live AWS and phone verification. Use conventional commits with no co-author trailer. After successful release checks, create and push the annotated `v1.0` tag.
+## CI and release
 
-## CI configuration
+Verification runs on pushes and pull requests. The deployment workflow is manual-only and targets the full stack; keep it unused while CloudFront account verification is blocked. Its repository variables are AWS_REGION and AWS_DEPLOY_ROLE_ARN. Optional GitHub OIDC access is defined in infra/cdk/github-oidc.ts but has not been deployed. Its trust is restricted to this repository's main branch. No repository connection token is needed for static artifact deployment.
 
-GitHub repository variables: `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AMPLIFY_GITHUB_TOKEN_SECRET`. The OIDC role trusts only this repository's main branch. Its infrastructure is in `infra/cdk/github-oidc.ts`; the workflow does not create it automatically. After CDK bootstrapping, deploy the access stack locally with the owner's AWS profile:
-
-```sh
-cd infra/cdk
-npx cdk --app "npx tsx github-oidc.ts" deploy RiderWarmGitHubAccess
-# If this account already has the GitHub OIDC provider, add -c oidcProviderArn=ITS_ARN.
-```
-
-Set `AWS_DEPLOY_ROLE_ARN` to the stack output. The role can assume only the standard bootstrap roles in the chosen account/region and start/read Amplify release jobs. CDK's bootstrap execution role defines the eventual infrastructure privileges. Review those bootstrap privileges before AWS deployment. Keep the repository connection secret in AWS Secrets Manager. The automated deployment assumes bootstrapping and this trust role already exist.
-
-## Operational limits
-
-S3 public access is blocked. Uploads are token-scoped with short-lived presigns, maximum content size, freshness checks, image signature validation, and one-use claims. The browser's `capture` hint does not enforce camera provenance on every browser. Raw photos may retain EXIF; add stripping and moderation before broad public launch. Orphan uploads have no automatic deletion because an indiscriminate lifecycle rule could delete legitimate community photos. Add a reconciliation job before scaling.
-
-Logs omit request bodies, bearer tokens, and rider coordinates. Device token hashes in DynamoDB remain pseudonymous data. Define a deletion/retention policy and a report flow before public launch. The current implementation is a hackathon foundation, not a certified safety service.
+Run type checks, API tests, Python tests, production build and formatting checks before release. Browser CI explicitly uses an unconfigured API to avoid production writes. Live checks must remain read-only unless an actual rider is recording a real visit or contribution. The phone checks, independent Hindi review, install/offline checks, real video and final v1.0 release tag remain pending.

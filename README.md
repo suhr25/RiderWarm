@@ -4,10 +4,10 @@ A little warmth. A longer way.
 
 A free, platform-agnostic PWA to help delivery riders in India find real places to pause during winter: tea and food stops, 24-hour petrol pumps, gurudwaras, tagged railway shelters, and rider-contributed rest points.
 
-**Current stage: GitHub implementation and local verification. AWS deployment is intentionally on hold at the owner's request.** No live URL, recorded demo, populated DynamoDB table, or phone verification is claimed yet.
+**Live on AWS Amplify with a Lambda/API Gateway backend and 4,655 verified OSM records in DynamoDB.** Photo contributions are temporarily disabled because AWS requires account verification before the photo CloudFront distribution can be created. A real-phone demo and independent Hindi review remain pending.
 
 - Repository: https://github.com/suhr25/RiderWarm
-- Live Amplify URL: pending AWS deployment
+- Live Amplify URL: https://main.d2d7anductdaye.amplifyapp.com
 - Public demo video: pending real-phone recording
 - Detailed setup: [docs/README.md](docs/README.md)
 - Data flow: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-Open http://localhost:3000. With no API configured, the interface honestly displays that live data is not connected. It never loads sample shelters. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_API_URL` after deploying AWS.
+Open http://localhost:3000. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_API_URL=https://o4ocw49wne.execute-api.ap-south-1.amazonaws.com` to use the deployed API. With no API configured, the interface displays an unavailable state and never loads sample shelters. To preview the production static export, build and run `npm run start -w @riderwarm/web -- --port 3107`. The current local preview is at http://localhost:3107.
 
 ## Problem and solution
 
@@ -38,29 +38,28 @@ A three-minute detour is a design goal, not a routing guarantee. Search is withi
 
 ![RiderWarm architecture](docs/architecture.svg)
 
-The editable diagram is [architecture.drawio](docs/architecture.drawio). Infrastructure is defined in TypeScript under `infra/cdk`. Deployment is manual until the owner configures AWS access.
+The editable diagram is [architecture.drawio](docs/architecture.drawio). Infrastructure is defined in TypeScript under `infra/cdk`. The deployed recovery stack is `RiderWarmBackend` in `ap-south-1`; it reuses the table retained from the first stack attempt. The diagram shows the full target architecture. Photo delivery remains pending AWS account verification.
 
 | AWS service          | Specific responsibility                                                        |
 | -------------------- | ------------------------------------------------------------------------------ |
-| Amplify Hosting      | Builds and hosts the Next.js PWA from the GitHub main branch                   |
+| Amplify Hosting      | Hosts the prebuilt Next.js static PWA; artifacts deploy through its API        |
 | API Gateway HTTP API | JSON routing, origin-restricted CORS, access logs, request throttling          |
 | Lambda, Node.js 22   | Proximity queries, upload validation, contributions, visits, ratings, coverage |
 | DynamoDB             | Single-table shelter, visit, and rating records, geohash GSI                   |
-| S3                   | Private rider-uploaded photo objects                                           |
-| CloudFront           | HTTPS cached delivery of photos through S3 origin access control               |
+| S3                   | Planned private photo storage; uploads currently disabled                      |
+| CloudFront           | Planned photo delivery; blocked by AWS account verification                    |
 | CloudWatch Logs      | Structured API/access logs retained for seven days                             |
-| Cognito              | Empty shopkeeper user pool, verification flow remains a stretch goal           |
-| Secrets Manager      | Optional pre-existing GitHub connection token used during Amplify provisioning |
+| Cognito              | Retained empty pool; shopkeeper verification remains a stretch goal            |
 
 ## Real data only
 
-Seed data is sourced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the ODbL. Every seed entry retains its node ID, state, coordinates, source tags, and available OSM version/timestamp. Each OSM detail screen links to its original node. The checked-in seed snapshot contains **4,655 real nodes** from completed category queries for all **36 states/UTs**, generated on December 18, 2026. This is a source-data snapshot, not a live app coverage claim: DynamoDB has not been populated yet. Raw responses and the ingestion report are included for auditing, with no fabricated fallback dataset or padding to meet a target.
+Seed data is sourced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the ODbL. Every seed entry retains its node ID, state, coordinates, source tags, and available OSM version/timestamp. Each OSM detail screen links to its original node. All **4,655 real seed nodes** were loaded into DynamoDB. All **36 states/UTs** were queried; **31** have qualifying records in this snapshot. The live coverage screen queries DynamoDB rather than displaying documentation snapshot counts. Raw responses and the ingestion report are included for auditing, with no fabricated fallback dataset or padding.
 
 Coverage totals are computed by a live paginated DynamoDB scan. Ratings are computed from saved rating sums and counts. Test fixtures are explicitly isolated in test files and never served to riders or loaded into the database.
 
 ## Hackathon work
 
-The code and documentation in this repository were created in this working session for the Winter Hacks submission. Commit history records the implementation. Eligibility dates and the event deadline must be independently confirmed by the owner before submission. Full-country seed ingestion has completed. AWS deployment, human Hindi review, phone testing, final release tagging, and filming remain unfinished. See [project status](docs/STATUS.md) for the verification record.
+The code and documentation in this repository were created for the Winter Hacks submission. Commit history records the implementation. Eligibility dates and the event deadline must be independently confirmed by the owner before submission. Seed ingestion, DynamoDB loading, and core AWS deployment are complete. Photo delivery, human Hindi review, phone testing, final release tagging, and filming remain unfinished. See [project status](docs/STATUS.md) for the verification record.
 
 ## Scaling plan
 

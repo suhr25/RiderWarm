@@ -1,12 +1,12 @@
 # Project status
 
-Recorded December 18, 2026. AWS deployment is intentionally on hold at the owner's request.
+Core AWS deployment completed. Live app: https://main.d2d7anductdaye.amplifyapp.com. Live API: https://o4ocw49wne.execute-api.ap-south-1.amazonaws.com. Photo delivery remains blocked by AWS CloudFront account verification.
 
 ## Completed GitHub phase
 
 - English/Hindi PWA with Leaflet/OSM map, geolocation handling, nearby listings, detail/source screen, photo contribution form, visit/rating flow, and live-query coverage UI.
 - Lambda API with geohash proximity search, token-scoped photo presigns, image/type/size checks, fresh location-stamp validation, atomic photo claims, atomic ratings, visit markers, and paginated live coverage counts.
-- CDK application stack and separate main-branch GitHub OIDC access stack. No resources have been deployed.
+- Deployed `RiderWarmBackend`: Amplify static hosting, Lambda, HTTP API, seven-day logs, and the retained DynamoDB table. The full-stack CloudFront attempt rolled back; optional GitHub OIDC access remains undeployed.
 - Manual-only AWS deployment workflow and automatic verification workflow.
 - Resumable real OSM ingestion, original per-state raw responses, seven-character geohashes, node-ID deduplication, source links, data license, and a database loader with a no-AWS dry run.
 - A completed seed snapshot with 4,655 real nodes, 36 fully queried states/UTs, and zero failed queries. The original 20,000 to 80,000 estimate was not enforced. Query categories require explicit tags; this dataset does not imply comprehensive real-world availability.
@@ -16,7 +16,7 @@ Recorded December 18, 2026. AWS deployment is intentionally on hold at the owner
 
 - Production Next.js build passed locally.
 - Workspace TypeScript checks passed.
-- Nine API/domain tests passed, including geohash-neighbor union, Haversine distance, invalid request rejection, anonymous field filtering, atomic rating behavior, paginated coverage, browser-compatible photo signing, and category filtering before nearest-result limits.
+- Ten API/domain tests passed, including unavailable-photo safeguards, proximity/cell logic, category filtering, rating transactions, pagination and browser-compatible photo signing.
 - Three Python ingestion tests passed. The real dataset loader's dry run validates source records without needing AWS credentials.
 - Six browser checks passed across desktop and mobile viewports: map initialization, honest disconnected states, attribution, no horizontal overflow, persistent Hindi, contribution photo gating, modal behavior, and no fabricated coverage totals.
 - Dependency installation/audit reported zero vulnerabilities after the approved framework upgrades.
@@ -26,6 +26,8 @@ Tests use clearly labeled, isolated fixtures. They never create application list
 
 ## Pending AWS and release phase
 
-Owner-configured AWS access and budget; CDK bootstrap and deployment; repository connection for Amplify; actual seed loading into DynamoDB; live API and cross-origin photo-upload verification; HTTPS/PWA testing on a real phone; independent human Hindi review; camera/location checks on the target phone; app install/offline checks; public demo recording and upload; completed submission links; and the final v1.0 release tag.
+AWS access, CDK bootstrap, core deployment and loading all 4,655 real OSM records are complete. The live coverage query returned 4,655 records across 31 states with qualifying data. Read-only nearby queries returned real node-linked places; public hosting returned HTTP 200 and API CORS accepted the exact Amplify origin. No synthetic visits, ratings, photos or community places were created during verification.
+
+Pending: AWS CloudFront account verification and working photo delivery; camera/photo contribution verification; real-phone checks; independent Hindi review; install/offline checks; public demo recording and upload; completed submission links; final v1.0 release tag. The browser helper failed during live inspection, so HTTP/API checks do not establish full live-browser or real-phone verification. The prepared Support request remains unsent at the owner's request.
 
 Shopkeeper claims, content moderation, photo EXIF stripping, reporting/deletion workflows, stronger abuse controls, notifications, and guaranteed route-based short detours remain limitations or future work. The app does not claim them as completed features.

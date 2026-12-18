@@ -1,6 +1,6 @@
 # RiderWarm submission draft
 
-**Not ready to submit.** AWS deployment is paused at the owner's request. The live URL, real-phone verification, populated table, human translation review, public video, and final v1.0 release remain pending. Complete-country ingestion has produced 4,655 real OSM nodes across completed queries for all 36 states/UTs, but those records have not been loaded into DynamoDB. This document contains the required final wording, including claims that must become true before it is pasted into a form. Do not submit this draft as completed work.
+**Not ready to submit.** The core PWA is live on Amplify and all 4,655 verified OSM nodes are loaded in DynamoDB. Photo contributions are disabled pending AWS CloudFront account verification. Real-phone verification, independent Hindi review, a public demo video, and the final v1.0 release remain pending. Required final wording below includes claims that must become true before submission. Do not paste this draft as a completed submission.
 
 ## Project
 
@@ -26,11 +26,11 @@ The demo video shows the live deployed application. No frames are mockups.
 
 ## Links and evidence to complete
 
-- Live Amplify PWA: pending deployment and real-phone verification
+- Live Amplify PWA: https://main.d2d7anductdaye.amplifyapp.com (HTTP/API checks passed; real-phone verification pending)
 - Public GitHub repository: https://github.com/suhr25/RiderWarm
 - Public demo video: pending filming and upload
-- Populated DynamoDB table: pending AWS phase and verified real seed
-- Real current coverage: pending successful ingestion and database query; do not insert a target number
+- Populated DynamoDB table: riderwarm, ap-south-1, with all 4,655 real seed records loaded
+- Real coverage at deployment verification: live query returned 4,655 places in 31 states with qualifying records; all 36 states/UTs were queried during ingestion
 - Tagged v1.0 commit: pending release verification
 - Hackathon build-window eligibility and submission deadline: owner must verify against official event rules
 

@@ -1,5 +1,9 @@
 # RiderWarm data flow
 
+The current deployment is the core `RiderWarmBackend` stack: Amplify static export, API Gateway HTTP API, Node.js 22 Lambda, DynamoDB and CloudWatch. The full target diagram includes photo delivery that is currently disabled. AWS rejected the direct photo CloudFront distribution pending account verification. The owner asked to leave the Support request prepared and unsent.
+
+Amplify receives a ZIP of the contents of `apps/web/out` through CreateDeployment and StartDeployment. This requires no GitHub token transfer. `GET /status` exposes the actual photo capability; presigns and contributions fail with HTTP 503 while photo delivery is unavailable. Map-area search uses an explicitly selected center for read-only queries, independent of real GPS stamps required for contributions.
+
 ![System data flow](architecture.svg)
 
 Editable source: [architecture.drawio](architecture.drawio).
