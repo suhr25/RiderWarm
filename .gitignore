@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+cdk.out/
+.env*
+!.env.example
+infra/seed/raw/*.json
+infra/seed/india_osm_shelters.json
+__pycache__/
+*.tsbuildinfo
+.npm-cache/
+.tools/
+infra/seed/ingestion_report.json
+.aws/
