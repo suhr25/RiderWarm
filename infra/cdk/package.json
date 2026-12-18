@@ -1,1 +1,20 @@
-{"name":"@riderwarm/infra","private":true,"version":"1.0.0","scripts":{"synth":"cdk synth","deploy":"cdk deploy","typecheck":"tsc --noEmit"},"dependencies":{"aws-cdk-lib":"^2.177.0","constructs":"^10.4.2"},"devDependencies":{"aws-cdk":"^2.177.0","esbuild":"^0.25.0","tsx":"^4.19.2","typescript":"^5.7.3"}}
+{
+  "name": "@riderwarm/infra",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.177.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.177.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,1 +1,1 @@
-{"app":"npx tsx app.ts","context":{"@aws-cdk/aws-lambda:useCdkManagedLogGroup":false}}
+{ "app": "npx tsx app.ts", "context": { "@aws-cdk/aws-lambda:useCdkManagedLogGroup": false } }
