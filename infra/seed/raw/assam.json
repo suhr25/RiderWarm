@@ -1,0 +1,867 @@
+{
+  "state": "Assam",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AS)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:28:54.414399+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025886,
+            "tags": {
+              "ISO3166-2": "IN-AS",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Assam",
+              "name:as": "অসম",
+              "name:bn": "অসম",
+              "name:cs": "Ásám",
+              "name:de": "Assam",
+              "name:en": "Assam",
+              "name:eo": "Asamo",
+              "name:es": "Assam",
+              "name:fr": "Assam",
+              "name:hi": "असम",
+              "name:ja": "アッサム州",
+              "name:kn": "ಅಸಂ",
+              "name:ko": "아삼주",
+              "name:ku": "Assam",
+              "name:pa": "ਅਸਾਮ",
+              "name:ru": "Ассам",
+              "name:ta": "அசாம்",
+              "name:uk": "Ассам",
+              "name:ur": "آسام",
+              "name:zh": "阿萨姆邦",
+              "ref": "AS",
+              "ref:LGD:state": "18",
+              "type": "boundary",
+              "wikidata": "Q1164",
+              "wikipedia": "en:Assam"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AS)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:28:58.584826+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025886,
+            "tags": {
+              "ISO3166-2": "IN-AS",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Assam",
+              "name:as": "অসম",
+              "name:bn": "অসম",
+              "name:cs": "Ásám",
+              "name:de": "Assam",
+              "name:en": "Assam",
+              "name:eo": "Asamo",
+              "name:es": "Assam",
+              "name:fr": "Assam",
+              "name:hi": "असम",
+              "name:ja": "アッサム州",
+              "name:kn": "ಅಸಂ",
+              "name:ko": "아삼주",
+              "name:ku": "Assam",
+              "name:pa": "ਅਸਾਮ",
+              "name:ru": "Ассам",
+              "name:ta": "அசாம்",
+              "name:uk": "Ассам",
+              "name:ur": "آسام",
+              "name:zh": "阿萨姆邦",
+              "ref": "AS",
+              "ref:LGD:state": "18",
+              "type": "boundary",
+              "wikidata": "Q1164",
+              "wikipedia": "en:Assam"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3547379055,
+            "lat": 26.6993007,
+            "lon": 92.8327671,
+            "timestamp": "2015-05-26T13:54:42Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "capacity": "150",
+              "cuisine": "regional,pizza,burger",
+              "delivery": "yes",
+              "internet_access": "wlan",
+              "name": "Di Cafeteria",
+              "opening_hours": "0900-0900",
+              "smoking": "no"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3547454065,
+            "lat": 26.7028092,
+            "lon": 92.8269637,
+            "timestamp": "2015-05-26T14:37:00Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "capacity": "150",
+              "name": "KF-Donaz Hut",
+              "opening_hours": "0900-2100",
+              "smoking": "no",
+              "takeaway": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3637659868,
+            "lat": 26.758914,
+            "lon": 94.2037234,
+            "timestamp": "2015-07-06T18:11:45Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "cuisine": "regional",
+              "internet_access": "no",
+              "microbrewery": "no",
+              "name": "Aahar",
+              "opening_hours": "08:30-12:30,15:30-20:00",
+              "operator": "Private",
+              "smoking": "no"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3637659875,
+            "lat": 26.7539162,
+            "lon": 94.2126637,
+            "timestamp": "2022-02-20T02:28:22Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fast_food",
+              "brand": "Domino's",
+              "brand:ks": "ڈومینوز",
+              "brand:pa": "ਡੋਮੀਨੋਜ਼",
+              "brand:ur": "ڈومینوز",
+              "brand:wikidata": "Q839466",
+              "brand:wikipedia": "en:Domino's Pizza",
+              "cuisine": "italian",
+              "name": "Domino's",
+              "name:ks": "ڈومینوز",
+              "name:pa": "ਡੋਮੀਨੋਜ਼",
+              "name:ur": "ڈومینوز",
+              "opening_hours": "08:30-23:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3678154110,
+            "lat": 26.192402,
+            "lon": 91.6993253,
+            "timestamp": "2019-09-03T04:26:37Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fast_food",
+              "cuisine": "ice_cream",
+              "name": "Baskin Robbins",
+              "opening_hours": "10:00-23:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3678183618,
+            "lat": 26.19258,
+            "lon": 91.6992923,
+            "timestamp": "2022-02-06T20:48:17Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fast_food",
+              "brand": "Subway",
+              "brand:pa": "ਸਬਵੇਅ",
+              "brand:ur": "سب وے",
+              "brand:wikidata": "Q244457",
+              "brand:wikipedia": "en:Subway (restaurant)",
+              "cuisine": "burger",
+              "name": "Subway",
+              "name:pa": "ਸਬਵੇਅ",
+              "name:ur": "سب وے",
+              "opening_hours": "10:00-23:00",
+              "takeaway": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 7466222816,
+            "lat": 24.813088,
+            "lon": 93.1940757,
+            "timestamp": "2020-04-30T08:29:58Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Akhaur, Brahmanbaria",
+              "amenity": "cafe",
+              "cuisine": "pizza;burger;coffee_shop;sandwich",
+              "internet_access": "yes",
+              "internet_access:fee": "yes",
+              "name": "vooter ghor",
+              "opening_hours": "10:00-22:00",
+              "opening_hours:covid19": "off",
+              "outdoor_seating": "no"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9659096653,
+            "lat": 26.3424303,
+            "lon": 92.7271085,
+            "timestamp": "2023-08-20T14:07:06Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "nagaon",
+              "addr:housenumber": "chakarigaon",
+              "addr:postcode": "782003",
+              "addr:street": "Nagaon Bypass",
+              "amenity": "fast_food",
+              "cuisine": "chinese;indian",
+              "name": "smoky bae",
+              "opening_hours": "24/7",
+              "phone": "+918638296414"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9760182213,
+            "lat": 26.1651483,
+            "lon": 91.7795834,
+            "timestamp": "2022-05-21T19:50:40Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Guwahati",
+              "addr:postcode": "781005",
+              "addr:street": "6th Floor, Block A, 191 Exotica Greens, RG Baruah Rd",
+              "amenity": "restaurant",
+              "cuisine": "indian;chinese;seafood;italian;asian",
+              "diet:fish": "yes",
+              "diet:healthy": "yes",
+              "diet:meat": "yes",
+              "diet:non-vegetarian": "yes",
+              "diet:vegan": "yes",
+              "diet:vegetarian": "yes",
+              "name": "The VIEW Restaurant And Lounge",
+              "opening_hours": "Mo-Su 11:00-23:00",
+              "phone": "+916900631456",
+              "website": "https://theviewlounge.business.site/"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9812549786,
+            "lat": 26.1375806,
+            "lon": 91.6285128,
+            "timestamp": "2022-06-12T15:20:54Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Guwahati",
+              "addr:postcode": "781017",
+              "addr:street": "Dharapur Chariali",
+              "amenity": "restaurant",
+              "delivery": "yes",
+              "name": "Aroma Delicacy Restaurant",
+              "opening_hours": "Mo-Su 10:00-21:00",
+              "phone": "09085087140",
+              "reservation": "yes",
+              "takeaway": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11763100397,
+            "lat": 26.1937545,
+            "lon": 91.7539101,
+            "timestamp": "2024-03-26T07:23:07Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:housenumber": "HN 47",
+              "addr:street": "M.G. Road",
+              "amenity": "restaurant",
+              "name": "Café Bellevue",
+              "opening_hours": "from 11AM to 11 PM",
+              "phone": "9535350637"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11955604994,
+            "lat": 26.1603619,
+            "lon": 91.7735249,
+            "timestamp": "2026-05-06T07:35:33Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fast_food",
+              "cuisine": "burger;chicken;indian;kebab;noodle;pasta",
+              "name": "J14",
+              "opening_hours": "Mo-Su,PH 10:00+"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11955657074,
+            "lat": 26.1601306,
+            "lon": 91.773792,
+            "timestamp": "2026-05-06T07:34:53Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "name": "Kadak Chai",
+              "opening_hours": "Mo-Su,PH 10:30-18:00+"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12421171128,
+            "lat": 26.4482273,
+            "lon": 91.446547,
+            "timestamp": "2024-12-26T10:45:37Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Nalbari",
+              "addr:district": "Nalbari",
+              "addr:housenumber": "Feenix Mall",
+              "addr:postcode": "781335",
+              "addr:street": "Khatabari Bhakatpara Road",
+              "amenity": "cafe",
+              "contact:facebook": "https://www.facebook.com/CHITCHAATCAFFE/",
+              "cuisine": "coffee_shop;pizza;burger;chinese;sandwich;indian;mexican;ice_cream;fries;noodle;bubble_tea;breakfast;juice;pastry;tea",
+              "delivery": "yes",
+              "drive_through": "yes",
+              "email": "hello@chitchaatcaffe.in",
+              "highchair": "yes",
+              "image": "https://ibb.co/b30zVKZ",
+              "internet_access": "wlan",
+              "internet_access:fee": "no",
+              "name": "CHIT CHAAT CAFFE",
+              "opening_hours": "Mo-Su 09:00-23:00",
+              "outdoor_seating": "yes",
+              "phone": "9864000133",
+              "takeaway": "yes",
+              "toilets": "yes",
+              "website": "https://www.chitchaatcaffe.in/",
+              "wheelchair": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12814909364,
+            "lat": 26.6277256,
+            "lon": 92.7921149,
+            "timestamp": "2025-05-06T16:45:15Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "name": "Khai Sang খাই চাং",
+              "opening_hours": "10:00-22:30"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13016748211,
+            "lat": 26.1650874,
+            "lon": 91.8320646,
+            "timestamp": "2026-02-13T06:19:46Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "name": "alberts kitchen",
+              "opening_hours": "09:00-23:00",
+              "operator": "syed shahanawaz ahmed",
+              "payment:app": "yes",
+              "payment:cash": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13152617501,
+            "lat": 25.9156147,
+            "lon": 92.9563174,
+            "timestamp": "2026-10-11T11:43:02Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:postcode": "782446",
+              "addr:street": "Railway Station Rd",
+              "amenity": "restaurant",
+              "contact:instagram": "pizzalite_",
+              "cuisine": "pizza",
+              "name": "পিজ্জা লাইট",
+              "name:en": "Pizza Lite Lanka",
+              "opening_hours": "Mo-Su 10:00-23:30",
+              "phone": "+91 93654 10465",
+              "website": "https://www.instagram.com/pizzalite_",
+              "website:menu": "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODY4NDcyODUxMDkyNzAx?story_media_id=3666905295533387596_67206894601&igsh=MWswaTZsbGxoNndjMA=="
+            }
+          },
+          {
+            "type": "node",
+            "id": 13290336008,
+            "lat": 24.7983381,
+            "lon": 92.792181,
+            "timestamp": "2025-11-09T08:53:17Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Silchar",
+              "addr:district": "Cachar",
+              "addr:housenumber": "Opp Prime Health Care",
+              "addr:postcode": "788015",
+              "addr:street": "Meherpur",
+              "air_conditioning": "yes",
+              "amenity": "restaurant",
+              "cuisine": "indian;chinese;tandoori;momo",
+              "delivery": "yes",
+              "diet:non-vegetarian": "yes",
+              "diet:vegetarian": "yes",
+              "name": "Take Eat Easy",
+              "opening_hours": "Mo-Su 11:00-22:00",
+              "phone": "+91-7099949729",
+              "takeaway": "yes",
+              "website": "https://takeeateasy.co.in"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13483896093,
+            "lat": 26.1398863,
+            "lon": 91.7542809,
+            "timestamp": "2026-01-25T15:03:31Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Guwahati",
+              "addr:district": "Kamrup Metro",
+              "addr:postcode": "781034",
+              "addr:street": "Purbanchal Path",
+              "amenity": "restaurant",
+              "cuisine": "regional;chinese;indian;noodle;fish;breakfast;ukrainian;pizza",
+              "delivery": "yes",
+              "diet:fish": "yes",
+              "diet:non-vegetarian": "yes",
+              "diet:vegetarian": "yes",
+              "name": "The Bongs Kitchen",
+              "opening_hours": "08:00-22:00",
+              "phone": "7002517497",
+              "takeaway": "only"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13568990576,
+            "lat": 26.7257238,
+            "lon": 94.2120221,
+            "timestamp": "2026-07-13T07:16:37Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "check_date": "2026-07-13",
+              "check_date:opening_hours": "2026-02-21",
+              "name": "Jupuri",
+              "opening_hours": "Mo-Sa 09:00-20:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13594723501,
+            "lat": 26.7244125,
+            "lon": 94.1936924,
+            "timestamp": "2026-07-28T06:50:42Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "check_date": "2026-07-28",
+              "check_date:opening_hours": "2026-07-28",
+              "name": "T.D Mech Hotel",
+              "opening_hours": "Mo-Su 11:00-21:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13882619484,
+            "lat": 26.7223346,
+            "lon": 94.194832,
+            "timestamp": "2026-06-30T09:51:31Z",
+            "version": 5,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fast_food",
+              "check_date:opening_hours": "2026-06-02",
+              "fast_food": "cafeteria",
+              "name": "Varsity",
+              "opening_hours": "Mo-Sa 09:00-18:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13928600455,
+            "lat": 26.722155,
+            "lon": 94.1947486,
+            "timestamp": "2026-07-03T08:14:19Z",
+            "version": 6,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "cafe",
+              "name": "Scholarz Kaffee",
+              "opening_hours": "Mo-Sa 09:00-17:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13949775301,
+            "lat": 26.140644,
+            "lon": 91.7979437,
+            "timestamp": "2026-06-18T12:35:33Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:postcode": "781006",
+              "addr:street": "Sapta Sahid Path",
+              "amenity": "restaurant",
+              "cuisine": "indian",
+              "name": "Gogoi Pork",
+              "opening_hours": "Mo-Su 10:00-22:00",
+              "phone": "7005205511",
+              "self_service": "no",
+              "website:menu": "https://maps.app.goo.gl/TrqjbNBqfPoq5QjJ8?g_st=ac"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14051849381,
+            "lat": 26.5112804,
+            "lon": 93.9775944,
+            "timestamp": "2026-07-26T15:48:45Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Golaghat",
+              "addr:district": "Golaghat",
+              "addr:housenumber": "kushal",
+              "addr:postcode": "785621",
+              "addr:street": "Konwar (K.K.) road",
+              "amenity": "fast_food",
+              "cuisine": "regional",
+              "diet:non-vegetarian": "yes",
+              "diet:vegetarian": "yes",
+              "name": "Tea and food shop",
+              "opening_hours": "Mo-Su 09:00-21:00",
+              "operator": "not sure"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14085244228,
+            "lat": 26.174114,
+            "lon": 91.7332267,
+            "timestamp": "2026-08-10T10:51:27Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Guwahati",
+              "addr:district": "Kamrup Metropolitan",
+              "addr:housenumber": "1st Floor",
+              "addr:postcode": "781001",
+              "addr:street": "BSNL Sohani BajajCompound, Swarnalaya, Bharalamukh",
+              "amenity": "cafe",
+              "cuisine": "indian;chinese;pizza;burger;coffee_shop;italian;mexican;ice_cream;korean;noodle",
+              "internet_access": "wlan",
+              "internet_access:fee": "customers",
+              "name": "Burnout",
+              "opening_hours": "Mo-Su 11:00-00:00",
+              "outdoor_seating": "no",
+              "phone": "+919181162539"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14453695001,
+            "lat": 26.444654,
+            "lon": 92.894735,
+            "timestamp": "2026-12-04T17:24:03Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "name": "Amoni",
+              "opening_hours": "Mo-Sa 09:30-16:00"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AS)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:29:01.992313+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025886,
+            "tags": {
+              "ISO3166-2": "IN-AS",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Assam",
+              "name:as": "অসম",
+              "name:bn": "অসম",
+              "name:cs": "Ásám",
+              "name:de": "Assam",
+              "name:en": "Assam",
+              "name:eo": "Asamo",
+              "name:es": "Assam",
+              "name:fr": "Assam",
+              "name:hi": "असम",
+              "name:ja": "アッサム州",
+              "name:kn": "ಅಸಂ",
+              "name:ko": "아삼주",
+              "name:ku": "Assam",
+              "name:pa": "ਅਸਾਮ",
+              "name:ru": "Ассам",
+              "name:ta": "அசாம்",
+              "name:uk": "Ассам",
+              "name:ur": "آسام",
+              "name:zh": "阿萨姆邦",
+              "ref": "AS",
+              "ref:LGD:state": "18",
+              "type": "boundary",
+              "wikidata": "Q1164",
+              "wikipedia": "en:Assam"
+            }
+          },
+          {
+            "type": "node",
+            "id": 7007177996,
+            "lat": 26.5039706,
+            "lon": 93.9727057,
+            "timestamp": "2019-11-25T01:50:30Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Golaghat",
+              "addr:postcode": "785702",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Sahib",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12353846749,
+            "lat": 27.4852187,
+            "lon": 95.3508836,
+            "timestamp": "2026-02-15T13:16:58Z",
+            "version": 4,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "check_date": "2026-02-15",
+              "name": "Gurudwara",
+              "name:en": "Gurudwara",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13523382582,
+            "lat": 26.1671217,
+            "lon": 91.749797,
+            "timestamp": "2026-02-04T05:15:05Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Gopinath Nagar",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14251493779,
+            "lat": 26.115359,
+            "lon": 91.7814516,
+            "timestamp": "2026-10-05T09:21:42Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Saheedan Singha Lalmati",
+              "religion": "sikh"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AS)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:29:05.050365+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025886,
+            "tags": {
+              "ISO3166-2": "IN-AS",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Assam",
+              "name:as": "অসম",
+              "name:bn": "অসম",
+              "name:cs": "Ásám",
+              "name:de": "Assam",
+              "name:en": "Assam",
+              "name:eo": "Asamo",
+              "name:es": "Assam",
+              "name:fr": "Assam",
+              "name:hi": "असम",
+              "name:ja": "アッサム州",
+              "name:kn": "ಅಸಂ",
+              "name:ko": "아삼주",
+              "name:ku": "Assam",
+              "name:pa": "ਅਸਾਮ",
+              "name:ru": "Ассам",
+              "name:ta": "அசாம்",
+              "name:uk": "Ассам",
+              "name:ur": "آسام",
+              "name:zh": "阿萨姆邦",
+              "ref": "AS",
+              "ref:LGD:state": "18",
+              "type": "boundary",
+              "wikidata": "Q1164",
+              "wikipedia": "en:Assam"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "state": "Nagaland",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-NL)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:34:00.971840+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027973,
+            "tags": {
+              "ISO3166-2": "IN-NL",
+              "admin_level": "4",
+              "alt_name:hi": "नागालैंड",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Nagaland",
+              "name:as": "নাগালেণ্ড",
+              "name:bn": "নাগাল্যান্ড",
+              "name:cs": "Nágáland",
+              "name:en": "Nagaland",
+              "name:eo": "Nagalando",
+              "name:hi": "नागालैण्ड",
+              "name:ja": "ナガランド州",
+              "name:kn": "ನಾಗಲಾಂಡ್",
+              "name:ko": "나갈란드주",
+              "name:ku": "Nagaland",
+              "name:pa": "ਨਾਗਾਲੈਂਡ",
+              "name:ru": "Нагаленд",
+              "name:ta": "நாகாலாந்து",
+              "name:uk": "Наґаленд",
+              "name:zh": "那加兰邦",
+              "ref": "NL",
+              "ref:LGD:state": "13",
+              "type": "boundary",
+              "wikidata": "Q1599",
+              "wikipedia": "en:Nagaland"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-NL)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:34:04.398562+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027973,
+            "tags": {
+              "ISO3166-2": "IN-NL",
+              "admin_level": "4",
+              "alt_name:hi": "नागालैंड",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Nagaland",
+              "name:as": "নাগালেণ্ড",
+              "name:bn": "নাগাল্যান্ড",
+              "name:cs": "Nágáland",
+              "name:en": "Nagaland",
+              "name:eo": "Nagalando",
+              "name:hi": "नागालैण्ड",
+              "name:ja": "ナガランド州",
+              "name:kn": "ನಾಗಲಾಂಡ್",
+              "name:ko": "나갈란드주",
+              "name:ku": "Nagaland",
+              "name:pa": "ਨਾਗਾਲੈਂਡ",
+              "name:ru": "Нагаленд",
+              "name:ta": "நாகாலாந்து",
+              "name:uk": "Наґаленд",
+              "name:zh": "那加兰邦",
+              "ref": "NL",
+              "ref:LGD:state": "13",
+              "type": "boundary",
+              "wikidata": "Q1599",
+              "wikipedia": "en:Nagaland"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5294974221,
+            "lat": 25.666482,
+            "lon": 94.1023167,
+            "timestamp": "2020-12-11T16:57:12Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "diet:vegetarian": "only",
+              "name": "Yaotzu Veggie Table",
+              "opening_hours": "Mo-Sa 06:00-20:00; Su 14:00-20:00"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-NL)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:34:07.272667+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027973,
+            "tags": {
+              "ISO3166-2": "IN-NL",
+              "admin_level": "4",
+              "alt_name:hi": "नागालैंड",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Nagaland",
+              "name:as": "নাগালেণ্ড",
+              "name:bn": "নাগাল্যান্ড",
+              "name:cs": "Nágáland",
+              "name:en": "Nagaland",
+              "name:eo": "Nagalando",
+              "name:hi": "नागालैण्ड",
+              "name:ja": "ナガランド州",
+              "name:kn": "ನಾಗಲಾಂಡ್",
+              "name:ko": "나갈란드주",
+              "name:ku": "Nagaland",
+              "name:pa": "ਨਾਗਾਲੈਂਡ",
+              "name:ru": "Нагаленд",
+              "name:ta": "நாகாலாந்து",
+              "name:uk": "Наґаленд",
+              "name:zh": "那加兰邦",
+              "ref": "NL",
+              "ref:LGD:state": "13",
+              "type": "boundary",
+              "wikidata": "Q1599",
+              "wikipedia": "en:Nagaland"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-NL)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:34:10.091143+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027973,
+            "tags": {
+              "ISO3166-2": "IN-NL",
+              "admin_level": "4",
+              "alt_name:hi": "नागालैंड",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Nagaland",
+              "name:as": "নাগালেণ্ড",
+              "name:bn": "নাগাল্যান্ড",
+              "name:cs": "Nágáland",
+              "name:en": "Nagaland",
+              "name:eo": "Nagalando",
+              "name:hi": "नागालैण्ड",
+              "name:ja": "ナガランド州",
+              "name:kn": "ನಾಗಲಾಂಡ್",
+              "name:ko": "나갈란드주",
+              "name:ku": "Nagaland",
+              "name:pa": "ਨਾਗਾਲੈਂਡ",
+              "name:ru": "Нагаленд",
+              "name:ta": "நாகாலாந்து",
+              "name:uk": "Наґаленд",
+              "name:zh": "那加兰邦",
+              "ref": "NL",
+              "ref:LGD:state": "13",
+              "type": "boundary",
+              "wikidata": "Q1599",
+              "wikipedia": "en:Nagaland"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

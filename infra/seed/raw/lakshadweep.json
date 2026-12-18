@@ -1,0 +1,213 @@
+{
+  "state": "Lakshadweep",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-LD)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:32:51.559590+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027460,
+            "tags": {
+              "ISO3166-2": "IN-LD",
+              "admin_level": "4",
+              "alt_name:cs": "Lakšadvíp",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Lakshadweep",
+              "name:ar": "لكشديب",
+              "name:cs": "Lakadivy",
+              "name:de": "Lakshadweep",
+              "name:en": "Lakshadweep",
+              "name:hi": "लक्षद्वीप",
+              "name:hr": "Lakshadweep",
+              "name:id": "Lakshadwip",
+              "name:ja": "ラクシャディープ",
+              "name:kn": "ಲಕ್ಷದ್ವೀಪ",
+              "name:ko": "락샤드위프",
+              "name:ku": "Lakşadvîp",
+              "name:ml": "ലക്ഷദ്വീപ്",
+              "name:ms": "Lakshadweep",
+              "name:ms-Arab": "لاکشادويڤ",
+              "name:pa": "ਲਕਸ਼ਦੀਪ",
+              "name:ru": "Лакшадвип",
+              "name:uk": "Лакшадвіп",
+              "name:ur": "لکشادیپ",
+              "name:zh": "拉克沙群岛中央直辖区",
+              "ref": "LD",
+              "ref:LGD:state": "31",
+              "type": "boundary",
+              "wikidata": "Q26927",
+              "wikipedia": "en:Lakshadweep"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-LD)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:32:54.885906+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027460,
+            "tags": {
+              "ISO3166-2": "IN-LD",
+              "admin_level": "4",
+              "alt_name:cs": "Lakšadvíp",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Lakshadweep",
+              "name:ar": "لكشديب",
+              "name:cs": "Lakadivy",
+              "name:de": "Lakshadweep",
+              "name:en": "Lakshadweep",
+              "name:hi": "लक्षद्वीप",
+              "name:hr": "Lakshadweep",
+              "name:id": "Lakshadwip",
+              "name:ja": "ラクシャディープ",
+              "name:kn": "ಲಕ್ಷದ್ವೀಪ",
+              "name:ko": "락샤드위프",
+              "name:ku": "Lakşadvîp",
+              "name:ml": "ലക്ഷദ്വീപ്",
+              "name:ms": "Lakshadweep",
+              "name:ms-Arab": "لاکشادويڤ",
+              "name:pa": "ਲਕਸ਼ਦੀਪ",
+              "name:ru": "Лакшадвип",
+              "name:uk": "Лакшадвіп",
+              "name:ur": "لکشادیپ",
+              "name:zh": "拉克沙群岛中央直辖区",
+              "ref": "LD",
+              "ref:LGD:state": "31",
+              "type": "boundary",
+              "wikidata": "Q26927",
+              "wikipedia": "en:Lakshadweep"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-LD)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:32:57.707467+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027460,
+            "tags": {
+              "ISO3166-2": "IN-LD",
+              "admin_level": "4",
+              "alt_name:cs": "Lakšadvíp",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Lakshadweep",
+              "name:ar": "لكشديب",
+              "name:cs": "Lakadivy",
+              "name:de": "Lakshadweep",
+              "name:en": "Lakshadweep",
+              "name:hi": "लक्षद्वीप",
+              "name:hr": "Lakshadweep",
+              "name:id": "Lakshadwip",
+              "name:ja": "ラクシャディープ",
+              "name:kn": "ಲಕ್ಷದ್ವೀಪ",
+              "name:ko": "락샤드위프",
+              "name:ku": "Lakşadvîp",
+              "name:ml": "ലക്ഷദ്വീപ്",
+              "name:ms": "Lakshadweep",
+              "name:ms-Arab": "لاکشادويڤ",
+              "name:pa": "ਲਕਸ਼ਦੀਪ",
+              "name:ru": "Лакшадвип",
+              "name:uk": "Лакшадвіп",
+              "name:ur": "لکشادیپ",
+              "name:zh": "拉克沙群岛中央直辖区",
+              "ref": "LD",
+              "ref:LGD:state": "31",
+              "type": "boundary",
+              "wikidata": "Q26927",
+              "wikipedia": "en:Lakshadweep"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-LD)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:00.460233+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027460,
+            "tags": {
+              "ISO3166-2": "IN-LD",
+              "admin_level": "4",
+              "alt_name:cs": "Lakšadvíp",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Lakshadweep",
+              "name:ar": "لكشديب",
+              "name:cs": "Lakadivy",
+              "name:de": "Lakshadweep",
+              "name:en": "Lakshadweep",
+              "name:hi": "लक्षद्वीप",
+              "name:hr": "Lakshadweep",
+              "name:id": "Lakshadwip",
+              "name:ja": "ラクシャディープ",
+              "name:kn": "ಲಕ್ಷದ್ವೀಪ",
+              "name:ko": "락샤드위프",
+              "name:ku": "Lakşadvîp",
+              "name:ml": "ലക്ഷദ്വീപ്",
+              "name:ms": "Lakshadweep",
+              "name:ms-Arab": "لاکشادويڤ",
+              "name:pa": "ਲਕਸ਼ਦੀਪ",
+              "name:ru": "Лакшадвип",
+              "name:uk": "Лакшадвіп",
+              "name:ur": "لکشادیپ",
+              "name:zh": "拉克沙群岛中央直辖区",
+              "ref": "LD",
+              "ref:LGD:state": "31",
+              "type": "boundary",
+              "wikidata": "Q26927",
+              "wikipedia": "en:Lakshadweep"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

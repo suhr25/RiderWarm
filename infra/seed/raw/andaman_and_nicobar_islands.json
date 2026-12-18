@@ -1,0 +1,371 @@
+{
+  "state": "Andaman and Nicobar Islands",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "fetched_at": "2026-12-18T09:10:39.833328+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-18T09:09:34Z",
+          "timestamp_areas_base": "2026-12-18T03:35:33Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025855,
+            "tags": {
+              "ISO3166-2": "IN-AN",
+              "admin_level": "4",
+              "alt_name:hi": "अंडमान और निकोबार द्वीपसमूह",
+              "boundary": "administrative",
+              "name": "Andaman and Nicobar Islands",
+              "name:ar": "جزر أندمان ونيكوبار",
+              "name:az-Arab": "آندامان و نیکوبار آدالاری",
+              "name:azb": "آندامان و نیکوبار آدالاری",
+              "name:bn": "আন্দামান ও নিকোবর দ্বীপপুঞ্জ",
+              "name:br": "Inizi Andaman ha Nikobar",
+              "name:cs": "Andamany a Nikobary",
+              "name:de": "Andamanen und Nikobaren",
+              "name:en": "Andaman and Nicobar Islands",
+              "name:es": "Islas Andamán y Nicobar",
+              "name:fr": "Îles Andaman-et-Nicobar",
+              "name:he": "איי אנדמן וניקובר",
+              "name:hi": "अण्डमान और निकोबार द्वीपसमूह",
+              "name:ja": "アンダマン・ニコバル諸島",
+              "name:kn": "ಅಂಡಮಾನ್ ಮತ್ತು ನಿಕೊಬಾರ್",
+              "name:ko": "안다만 니코바르 제도",
+              "name:ks": "انڈمان تہٕ نِکوبار",
+              "name:ku": "Giravên Andaman û Nîkobar",
+              "name:mr": "अंदमान व निकोबार द्विप समुह",
+              "name:ms": "Kepulauan Andaman dan Nicobar",
+              "name:nl": "Andamanen en Nicobaren",
+              "name:pa": "ਅੰਡੇਮਾਨ ਅਤੇ ਨਿਕੋਬਾਰ ਟਾਪੂ",
+              "name:ru": "Андаманские и Никобарские острова",
+              "name:ta": "அந்தமான் நிக்கோபார் தீவுகள்",
+              "name:uk": "Андаманські та Нікобарські острови",
+              "name:ur": "جزائر انڈمان و نکوبار",
+              "name:zh": "安达曼-尼科巴群岛中央直辖区",
+              "official_name": "Union Territory of Andaman and Nicobar Islands",
+              "population": "356152",
+              "ref": "AN",
+              "ref:LGD:state": "35",
+              "type": "boundary",
+              "wikidata": "Q40888",
+              "wikipedia": "en:Andaman and Nicobar Islands",
+              "wikipedia:ur": "جزائر انڈمان و نکوبار"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "fetched_at": "2026-12-18T09:11:46.939071+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-18T09:10:34Z",
+          "timestamp_areas_base": "2026-12-18T03:35:33Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025855,
+            "tags": {
+              "ISO3166-2": "IN-AN",
+              "admin_level": "4",
+              "alt_name:hi": "अंडमान और निकोबार द्वीपसमूह",
+              "boundary": "administrative",
+              "name": "Andaman and Nicobar Islands",
+              "name:ar": "جزر أندمان ونيكوبار",
+              "name:az-Arab": "آندامان و نیکوبار آدالاری",
+              "name:azb": "آندامان و نیکوبار آدالاری",
+              "name:bn": "আন্দামান ও নিকোবর দ্বীপপুঞ্জ",
+              "name:br": "Inizi Andaman ha Nikobar",
+              "name:cs": "Andamany a Nikobary",
+              "name:de": "Andamanen und Nikobaren",
+              "name:en": "Andaman and Nicobar Islands",
+              "name:es": "Islas Andamán y Nicobar",
+              "name:fr": "Îles Andaman-et-Nicobar",
+              "name:he": "איי אנדמן וניקובר",
+              "name:hi": "अण्डमान और निकोबार द्वीपसमूह",
+              "name:ja": "アンダマン・ニコバル諸島",
+              "name:kn": "ಅಂಡಮಾನ್ ಮತ್ತು ನಿಕೊಬಾರ್",
+              "name:ko": "안다만 니코바르 제도",
+              "name:ks": "انڈمان تہٕ نِکوبار",
+              "name:ku": "Giravên Andaman û Nîkobar",
+              "name:mr": "अंदमान व निकोबार द्विप समुह",
+              "name:ms": "Kepulauan Andaman dan Nicobar",
+              "name:nl": "Andamanen en Nicobaren",
+              "name:pa": "ਅੰਡੇਮਾਨ ਅਤੇ ਨਿਕੋਬਾਰ ਟਾਪੂ",
+              "name:ru": "Андаманские и Никобарские острова",
+              "name:ta": "அந்தமான் நிக்கோபார் தீவுகள்",
+              "name:uk": "Андаманські та Нікобарські острови",
+              "name:ur": "جزائر انڈمان و نکوبار",
+              "name:zh": "安达曼-尼科巴群岛中央直辖区",
+              "official_name": "Union Territory of Andaman and Nicobar Islands",
+              "population": "356152",
+              "ref": "AN",
+              "ref:LGD:state": "35",
+              "type": "boundary",
+              "wikidata": "Q40888",
+              "wikipedia": "en:Andaman and Nicobar Islands",
+              "wikipedia:ur": "جزائر انڈمان و نکوبار"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4440854689,
+            "lat": 12.0304286,
+            "lon": 92.9999472,
+            "timestamp": "2017-04-14T05:47:06Z",
+            "version": 4,
+            "changeset": 47766385,
+            "user": "DemoLogin",
+            "uid": 1709753,
+            "tags": {
+              "amenity": "restaurant",
+              "cuisine": "indian;international",
+              "name": "Cafe Del Mar",
+              "name:en": "Cafe Del Mar",
+              "opening_hours": "06:30-21:30; 06:30-09:30 \"breakfast\", 12:00-15:30 \"lunch\", 18:30-21:30 \"dinner\"",
+              "smoking": "yes",
+              "takeaway": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5808350653,
+            "lat": 12.0168086,
+            "lon": 93.0078437,
+            "timestamp": "2018-08-04T05:37:36Z",
+            "version": 1,
+            "changeset": 61346409,
+            "user": "Bader Ouldham",
+            "uid": 7949800,
+            "tags": {
+              "addr:street": "Havelock, South Andaman",
+              "amenity": "restaurant",
+              "cuisine": "grill;indian;international;local;curry;seafood;fish_and_chips;steak_house;breakfast;fish;tea",
+              "internet_access": "wlan",
+              "name": "Roy restaurant",
+              "opening_hours": "Mo-Su 07:00-23:00",
+              "phone": "9531812100"
+            }
+          },
+          {
+            "type": "node",
+            "id": 6483925689,
+            "lat": 11.8203412,
+            "lon": 93.0391505,
+            "timestamp": "2019-05-19T14:24:40Z",
+            "version": 1,
+            "changeset": 70412022,
+            "user": "dcpetit",
+            "uid": 10007529,
+            "tags": {
+              "amenity": "restaurant",
+              "cuisine": "indian",
+              "name": "Halder's",
+              "opening_hours": "Mo-Su 07:00-20:00",
+              "operator": "\"Dream\" in Bengali",
+              "phone": "+919933225382"
+            }
+          },
+          {
+            "type": "node",
+            "id": 6760863324,
+            "lat": 12.3662667,
+            "lon": 92.9188884,
+            "timestamp": "2019-08-31T02:27:29Z",
+            "version": 1,
+            "changeset": 73941175,
+            "user": "Veeramba",
+            "uid": 10247821,
+            "tags": {
+              "amenity": "restaurant",
+              "name": "Disha Fast food",
+              "opening_hours": "Mo-Fr 08:00-18:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11159467615,
+            "lat": 11.6435493,
+            "lon": 92.7304036,
+            "timestamp": "2023-08-31T17:37:58Z",
+            "version": 1,
+            "changeset": 140646433,
+            "user": "lucomsky",
+            "uid": 146058,
+            "tags": {
+              "amenity": "restaurant",
+              "name": "Tandoor",
+              "opening_hours": "Mo-Su 10:30-21:30",
+              "phone": "03192232940"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11612113469,
+            "lat": 12.0165555,
+            "lon": 92.9860701,
+            "timestamp": "2026-11-21T12:34:50Z",
+            "version": 2,
+            "changeset": 192266948,
+            "user": "Island Quest",
+            "uid": 24789862,
+            "tags": {
+              "addr:city": "Swaraj Dweep",
+              "addr:district": "Andaman",
+              "addr:housenumber": "4",
+              "addr:postcode": "744211",
+              "addr:street": "Shyam Nagar, Havelock No.4,",
+              "air_conditioning": "yes",
+              "amenity": "restaurant",
+              "cuisine": "pizza;burger;sandwich;chinese;indian;seafood;ice_cream;fish_and_chips;breakfast;brunch;chicken;coffee_shop;noodle;fish;pasta;tea;juice;soup;salad;fries;dessert;curry",
+              "diet:chicken": "yes",
+              "diet:fish": "yes",
+              "diet:halal": "yes",
+              "diet:local": "yes",
+              "diet:non-vegetarian": "yes",
+              "diet:organic": "yes",
+              "diet:seafood": "yes",
+              "diet:vegetarian": "yes",
+              "internet_access:fee": "no",
+              "name": "Café 4",
+              "opening_hours": "Mo-Sun-11-09",
+              "outdoor_seating": "yes",
+              "website": "https://www.cafe4.in/"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "fetched_at": "2026-12-18T09:12:45.211028+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-18T09:11:35Z",
+          "timestamp_areas_base": "2026-12-18T03:35:33Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025855,
+            "tags": {
+              "ISO3166-2": "IN-AN",
+              "admin_level": "4",
+              "alt_name:hi": "अंडमान और निकोबार द्वीपसमूह",
+              "boundary": "administrative",
+              "name": "Andaman and Nicobar Islands",
+              "name:ar": "جزر أندمان ونيكوبار",
+              "name:az-Arab": "آندامان و نیکوبار آدالاری",
+              "name:azb": "آندامان و نیکوبار آدالاری",
+              "name:bn": "আন্দামান ও নিকোবর দ্বীপপুঞ্জ",
+              "name:br": "Inizi Andaman ha Nikobar",
+              "name:cs": "Andamany a Nikobary",
+              "name:de": "Andamanen und Nikobaren",
+              "name:en": "Andaman and Nicobar Islands",
+              "name:es": "Islas Andamán y Nicobar",
+              "name:fr": "Îles Andaman-et-Nicobar",
+              "name:he": "איי אנדמן וניקובר",
+              "name:hi": "अण्डमान और निकोबार द्वीपसमूह",
+              "name:ja": "アンダマン・ニコバル諸島",
+              "name:kn": "ಅಂಡಮಾನ್ ಮತ್ತು ನಿಕೊಬಾರ್",
+              "name:ko": "안다만 니코바르 제도",
+              "name:ks": "انڈمان تہٕ نِکوبار",
+              "name:ku": "Giravên Andaman û Nîkobar",
+              "name:mr": "अंदमान व निकोबार द्विप समुह",
+              "name:ms": "Kepulauan Andaman dan Nicobar",
+              "name:nl": "Andamanen en Nicobaren",
+              "name:pa": "ਅੰਡੇਮਾਨ ਅਤੇ ਨਿਕੋਬਾਰ ਟਾਪੂ",
+              "name:ru": "Андаманские и Никобарские острова",
+              "name:ta": "அந்தமான் நிக்கோபார் தீவுகள்",
+              "name:uk": "Андаманські та Нікобарські острови",
+              "name:ur": "جزائر انڈمان و نکوبار",
+              "name:zh": "安达曼-尼科巴群岛中央直辖区",
+              "official_name": "Union Territory of Andaman and Nicobar Islands",
+              "population": "356152",
+              "ref": "AN",
+              "ref:LGD:state": "35",
+              "type": "boundary",
+              "wikidata": "Q40888",
+              "wikipedia": "en:Andaman and Nicobar Islands",
+              "wikipedia:ur": "جزائر انڈمان و نکوبار"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "fetched_at": "2026-12-18T09:13:29.206943+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-18T09:12:35Z",
+          "timestamp_areas_base": "2026-12-18T03:35:33Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602025855,
+            "tags": {
+              "ISO3166-2": "IN-AN",
+              "admin_level": "4",
+              "alt_name:hi": "अंडमान और निकोबार द्वीपसमूह",
+              "boundary": "administrative",
+              "name": "Andaman and Nicobar Islands",
+              "name:ar": "جزر أندمان ونيكوبار",
+              "name:az-Arab": "آندامان و نیکوبار آدالاری",
+              "name:azb": "آندامان و نیکوبار آدالاری",
+              "name:bn": "আন্দামান ও নিকোবর দ্বীপপুঞ্জ",
+              "name:br": "Inizi Andaman ha Nikobar",
+              "name:cs": "Andamany a Nikobary",
+              "name:de": "Andamanen und Nikobaren",
+              "name:en": "Andaman and Nicobar Islands",
+              "name:es": "Islas Andamán y Nicobar",
+              "name:fr": "Îles Andaman-et-Nicobar",
+              "name:he": "איי אנדמן וניקובר",
+              "name:hi": "अण्डमान और निकोबार द्वीपसमूह",
+              "name:ja": "アンダマン・ニコバル諸島",
+              "name:kn": "ಅಂಡಮಾನ್ ಮತ್ತು ನಿಕೊಬಾರ್",
+              "name:ko": "안다만 니코바르 제도",
+              "name:ks": "انڈمان تہٕ نِکوبار",
+              "name:ku": "Giravên Andaman û Nîkobar",
+              "name:mr": "अंदमान व निकोबार द्विप समुह",
+              "name:ms": "Kepulauan Andaman dan Nicobar",
+              "name:nl": "Andamanen en Nicobaren",
+              "name:pa": "ਅੰਡੇਮਾਨ ਅਤੇ ਨਿਕੋਬਾਰ ਟਾਪੂ",
+              "name:ru": "Андаманские и Никобарские острова",
+              "name:ta": "அந்தமான் நிக்கோபார் தீவுகள்",
+              "name:uk": "Андаманські та Нікобарські острови",
+              "name:ur": "جزائر انڈمان و نکوبار",
+              "name:zh": "安达曼-尼科巴群岛中央直辖区",
+              "official_name": "Union Territory of Andaman and Nicobar Islands",
+              "population": "356152",
+              "ref": "AN",
+              "ref:LGD:state": "35",
+              "type": "boundary",
+              "wikidata": "Q40888",
+              "wikipedia": "en:Andaman and Nicobar Islands",
+              "wikipedia:ur": "جزائر انڈمان و نکوبار"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

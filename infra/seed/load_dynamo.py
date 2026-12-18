@@ -7,8 +7,6 @@ import json
 import pathlib
 import random
 import time
-import boto3
-from boto3.dynamodb.types import TypeSerializer
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -21,9 +19,6 @@ def main():
     nodes = json.loads(args.file.read_text(encoding='utf-8'), parse_float=Decimal)
     if not isinstance(nodes, list):
         raise ValueError('Expected a list of genuine OSM nodes')
-    serializer = TypeSerializer()
-    session = boto3.Session(profile_name=args.profile, region_name=args.region)
-    client = session.client('dynamodb')
     now = dt.datetime.now(dt.timezone.utc).isoformat()
     items, seen = [], set()
     for node in nodes:
@@ -38,6 +33,11 @@ def main():
     print(f'Validated {len(items)} genuine OSM nodes.')
     if args.dry_run:
         return
+    import boto3
+    from boto3.dynamodb.types import TypeSerializer
+    serializer = TypeSerializer()
+    session = boto3.Session(profile_name=args.profile, region_name=args.region)
+    client = session.client('dynamodb')
     written = 0
     for start in range(0, len(items), 25):
         chunk = items[start:start+25]

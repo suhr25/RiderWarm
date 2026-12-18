@@ -47,7 +47,7 @@ The browser creates an anonymous random UUID in localStorage. Write requests use
 | Visited marker      | Shelter PK                               | `VISITED#<token-hash>`      |
 | One-use photo claim | `PHOTO#<s3-key>`                         | `CLAIM`                     |
 
-The GSI is sparse: only META items have `GSI1PK` (five-character prefix) and `GSI1SK` (seven-character hash). Public listing fields are projected; token hashes and location stamps are excluded. GSI reads are eventually consistent, so a newly contributed spot can take a short time to appear in nearby queries. The contribution response immediately returns the saved spot.
+The GSI is sparse: only META items have `GSI1PK` (five-character prefix) and `GSI1SK` (seven-character hash). Public listing fields are projected; token hashes and location stamps are excluded. `rating_avg` is derived from the stored sum and count on each public read. Initial zero-average fields are removed on the first rating so an outdated stored average cannot mislead database inspection. GSI reads are eventually consistent, so a newly contributed spot can take a short time to appear in nearby queries. The contribution response immediately returns the saved spot.
 
 ## Deployment and observability
 

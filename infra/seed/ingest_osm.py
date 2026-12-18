@@ -83,7 +83,7 @@ def query(endpoint, query_text, user_agent):
             if 'elements' not in result:
                 raise RuntimeError('Overpass response has no elements')
             return result
-        except (urllib.error.URLError, TimeoutError, RuntimeError) as exc:
+        except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError) as exc:
             if attempt == 4:
                 raise
             retry = getattr(exc, 'headers', {}).get('Retry-After', '0')
@@ -118,7 +118,7 @@ def normalize(node, state):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--states', nargs='+', choices=list(STATES), default=list(STATES))
-    parser.add_argument('--endpoint', default='https://overpass-api.de/api/interpreter')
+    parser.add_argument('--endpoint', default='https://ovp.dresel.systems/api-as/interpreter')
     parser.add_argument('--user-agent', default='RiderWarm/1.0 (OSM shelter ingestion; manual hackathon run)')
     parser.add_argument('--cached-only', action='store_true', help='Re-filter saved responses without network access')
     parser.add_argument('--refresh', action='store_true')
@@ -132,13 +132,13 @@ def main():
             if category in cached['queries'] or args.cached_only:
                 continue
             print(f'Fetching {state}: {category}', flush=True)
-            codes = {'IN-CT':'IN-CT|IN-CG','IN-OR':'IN-OR|IN-OD','IN-UT':'IN-UT|IN-UK'}.get(STATES[state], STATES[state])
+            codes = {'IN-CT':'IN-CT|IN-CG','IN-OR':'IN-OR|IN-OD','IN-UT':'IN-UT|IN-UK','IN-TG':'IN-TG|IN-TS'}.get(STATES[state], STATES[state])
             query_text = f'[out:json][timeout:180];area["ISO3166-2"~"^({codes})$"]["admin_level"="4"]->.state;.state out tags;{selector};out meta;'
             try:
                 response = query(args.endpoint, query_text, args.user_agent)
                 if not any(element.get('type') == 'area' for element in response['elements']):
                     raise RuntimeError('State boundary not found. Inspect current OSM boundary tags before retrying.')
-                cached['queries'][category] = {'query': query_text, 'fetched_at': dt.datetime.now(dt.timezone.utc).isoformat(), 'response': response}
+                cached['queries'][category] = {'query': query_text, 'endpoint': args.endpoint, 'fetched_at': dt.datetime.now(dt.timezone.utc).isoformat(), 'response': response}
                 atomic_json(raw_path, cached)
             except Exception as exc:
                 print(f'FAILED {state}/{category}: {exc}', file=sys.stderr, flush=True)

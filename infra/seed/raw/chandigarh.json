@@ -1,0 +1,550 @@
+{
+  "state": "Chandigarh",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-CH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:29:47.851791+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601942809,
+            "tags": {
+              "ISO3166-2": "IN-CH",
+              "admin_level": "4",
+              "alt_name": "चंडीगढ़",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Chandigarh",
+              "name:ar": "شانديغار",
+              "name:cs": "Čandígarh",
+              "name:de": "Chandigarh",
+              "name:en": "Chandigarh",
+              "name:eo": "Ĉandigaro",
+              "name:es": "Chandigarh",
+              "name:fr": "Chandigarh",
+              "name:hi": "चण्डीगढ़",
+              "name:ja": "チャンディーガル",
+              "name:ko": "찬디가르",
+              "name:ku": "Çandîgar",
+              "name:ml": "ചണ്ഡീഗഢ്",
+              "name:pa": "ਚੰਡੀਗੜ੍ਹ",
+              "name:ru": "Чандигарх",
+              "name:ta": "சண்டிகர்",
+              "name:uk": "Чандіґарг",
+              "name:ur": "چندی گڑھ",
+              "name:zh": "昌迪加尔中央直辖区",
+              "place": "state",
+              "ref": "CH",
+              "ref:LGD:state": "4",
+              "type": "boundary",
+              "wikidata": "Q120971341",
+              "wikipedia": "en:Union Territory of Chandigarh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 1428213662,
+            "lat": 30.7057016,
+            "lon": 76.7873933,
+            "timestamp": "2022-09-25T17:00:06Z",
+            "version": 5,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fuel",
+              "compressed_air": "yes",
+              "name": "Vishal Service Station",
+              "opening_hours": "24/7"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-CH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:29:51.510570+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601942809,
+            "tags": {
+              "ISO3166-2": "IN-CH",
+              "admin_level": "4",
+              "alt_name": "चंडीगढ़",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Chandigarh",
+              "name:ar": "شانديغار",
+              "name:cs": "Čandígarh",
+              "name:de": "Chandigarh",
+              "name:en": "Chandigarh",
+              "name:eo": "Ĉandigaro",
+              "name:es": "Chandigarh",
+              "name:fr": "Chandigarh",
+              "name:hi": "चण्डीगढ़",
+              "name:ja": "チャンディーガル",
+              "name:ko": "찬디가르",
+              "name:ku": "Çandîgar",
+              "name:ml": "ചണ്ഡീഗഢ്",
+              "name:pa": "ਚੰਡੀਗੜ੍ਹ",
+              "name:ru": "Чандигарх",
+              "name:ta": "சண்டிகர்",
+              "name:uk": "Чандіґарг",
+              "name:ur": "چندی گڑھ",
+              "name:zh": "昌迪加尔中央直辖区",
+              "place": "state",
+              "ref": "CH",
+              "ref:LGD:state": "4",
+              "type": "boundary",
+              "wikidata": "Q120971341",
+              "wikipedia": "en:Union Territory of Chandigarh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4214695189,
+            "lat": 30.7195068,
+            "lon": 76.8016043,
+            "timestamp": "2024-05-14T02:12:52Z",
+            "version": 4,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "check_date": "2023-04-19",
+              "name": "Old Pal Dhaba",
+              "opening_hours": "Mo-Su 07:00-22:30",
+              "phone": "0 1725078614"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4214699191,
+            "lat": 30.7347573,
+            "lon": 76.7974349,
+            "timestamp": "2016-05-30T02:23:19Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:postcode": "160007",
+              "addr:street": "Madhya Marg",
+              "amenity": "restaurant",
+              "name": "Virgin Courtyard",
+              "opening_hours": "Mo-Su 11:30-23:30",
+              "phone": "08699000999"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4214699590,
+            "lat": 30.760893,
+            "lon": 76.782019,
+            "timestamp": "2022-12-01T15:33:56Z",
+            "version": 4,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "name": "Aja Fresh, Grilled & Healthy",
+              "opening_hours": "Mo-Su 11:00-23:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4656651496,
+            "lat": 30.7316939,
+            "lon": 76.7648378,
+            "timestamp": "2018-11-29T19:32:45Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:housenumber": "3025-D",
+              "addr:postcode": "160022",
+              "addr:street": "Dakshin Marg",
+              "amenity": "restaurant",
+              "cuisine": "indian",
+              "email": "gurbaxdhaba79@gmail.com",
+              "name": "Gurbax Dhaba",
+              "name:en": "Gurbax Dhaba",
+              "name:hi": "गुर्बाक्ष ढाबा",
+              "opening_hours": "Mo-Su 08:00-23:00",
+              "operator": "Gurbax Singh",
+              "phone": "+919888869714"
+            }
+          },
+          {
+            "type": "node",
+            "id": 7271721544,
+            "lat": 30.7402243,
+            "lon": 76.780603,
+            "timestamp": "2025-07-25T12:57:41Z",
+            "version": 17,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:block": "17E",
+              "addr:district": "Chandigarh",
+              "amenity": "restaurant",
+              "brand": "Indian Coffee House",
+              "brand:wikidata": "Q3595301",
+              "check_date": "2025-06-18",
+              "cuisine": "coffee_shop;indian",
+              "image:menu": "45a6ec75-2c3a-4792-aa6d-ab5a4f471025",
+              "level": "0",
+              "name": "Indian Coffee House",
+              "opening_hours": "09:00-21:30",
+              "panoramax": "e04530d8-98dc-45e6-b71c-87c30c20fdc9",
+              "panoramax:0": "58659705-764f-4631-ba6e-b4447cbd0ede",
+              "panoramax:1": "065c11c0-a0ac-46e3-a526-df36ffd4fe79",
+              "panoramax:2": "8787dc0c-3ef6-4c1e-a134-eddf19df5203",
+              "panoramax:3": "1807428c-5aa3-4e48-892f-f447d1bcd5a7",
+              "panoramax:4": "6854ec15-4364-4775-a7f9-d3569d445a78",
+              "panoramax:5": "b7500372-2b7b-43be-b881-f74f042ff985",
+              "panoramax:6": "e44e57ec-6c2e-4a6f-92ae-a9a6f8d771df",
+              "panoramax:7": "7391ffd9-adad-4062-827d-e791d9821a58",
+              "panoramax:8": "c8f2b0fd-1ff2-4808-9d16-9f96cda3dfc0",
+              "panoramax:9": "3721eb14-d3ad-46ef-9dd2-dd5d0ae53b5d",
+              "website": "https://indiancoffeehouse.com/"
+            }
+          },
+          {
+            "type": "node",
+            "id": 7271726386,
+            "lat": 30.7435825,
+            "lon": 76.7873286,
+            "timestamp": "2025-07-25T21:11:01Z",
+            "version": 6,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "check_date": "2025-06-19",
+              "level": "0",
+              "name": "7ven 11ven",
+              "opening_hours": "09:00-22:30",
+              "phone": "+91 172 501 8711"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9983283503,
+            "lat": 30.7235381,
+            "lon": 76.7688377,
+            "timestamp": "2022-12-26T12:04:27Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Chandigarh",
+              "addr:housenumber": "sco no. 80-81-82  sector 34A",
+              "addr:postcode": "160022",
+              "addr:street": "Piccadily Backside Road",
+              "air_conditioning": "yes",
+              "amenity": "restaurant",
+              "cuisine": "italian;chinese;dosa",
+              "diet:vegetarian": "yes",
+              "name": "D-JAGG's choice",
+              "opening_hours": "Mo-Su 10:00-22:00",
+              "phone": "+91 98141 71003",
+              "takeaway": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12511928201,
+            "lat": 30.74305,
+            "lon": 76.7864234,
+            "timestamp": "2025-07-20T17:03:14Z",
+            "version": 6,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "check_date": "2025-06-18",
+              "cuisine": "indian",
+              "name": "Back To Source",
+              "opening_hours": "Mo 14:00-23:00; Tu-Su 09:30-23:00",
+              "panoramax": "0c4e1e9f-30fc-4dfc-ad1b-fc37e3633f74",
+              "panoramax:0": "f8667ca1-8646-4348-9fe9-0c28deca59c1",
+              "panoramax:1": "1eaa04e1-3576-482e-912e-407daecbde41",
+              "panoramax:2": "16c53104-218b-423e-9dad-f12284a01636",
+              "website": "https://backtosource.in"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12632106041,
+            "lat": 30.7325473,
+            "lon": 76.7994039,
+            "timestamp": "2025-03-13T14:50:07Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Chandigarh",
+              "addr:district": "Chandigarh",
+              "addr:housenumber": "SCO 16, sector 7C",
+              "addr:postcode": "160019",
+              "addr:street": "Madhya Marg",
+              "air_conditioning": "yes",
+              "amenity": "cafe",
+              "branch": "Beige cafe and bar panchkula",
+              "email": "admin@beigecafe.com",
+              "internet_access": "yes",
+              "internet_access:fee": "no",
+              "name": "Beige cafe & bakery",
+              "official_name": "Gourmet house India Pvt ltd",
+              "opening_hours": "Mo-Su 08:00-23:00",
+              "phone": "9875999500",
+              "reservation": "yes",
+              "toilets": "yes",
+              "website": "https://www.beigecafe.com/",
+              "website:menu": "https://beigecafe.com/menu"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-CH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:29:54.490501+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601942809,
+            "tags": {
+              "ISO3166-2": "IN-CH",
+              "admin_level": "4",
+              "alt_name": "चंडीगढ़",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Chandigarh",
+              "name:ar": "شانديغار",
+              "name:cs": "Čandígarh",
+              "name:de": "Chandigarh",
+              "name:en": "Chandigarh",
+              "name:eo": "Ĉandigaro",
+              "name:es": "Chandigarh",
+              "name:fr": "Chandigarh",
+              "name:hi": "चण्डीगढ़",
+              "name:ja": "チャンディーガル",
+              "name:ko": "찬디가르",
+              "name:ku": "Çandîgar",
+              "name:ml": "ചണ്ഡീഗഢ്",
+              "name:pa": "ਚੰਡੀਗੜ੍ਹ",
+              "name:ru": "Чандигарх",
+              "name:ta": "சண்டிகர்",
+              "name:uk": "Чандіґарг",
+              "name:ur": "چندی گڑھ",
+              "name:zh": "昌迪加尔中央直辖区",
+              "place": "state",
+              "ref": "CH",
+              "ref:LGD:state": "4",
+              "type": "boundary",
+              "wikidata": "Q120971341",
+              "wikipedia": "en:Union Territory of Chandigarh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 465815475,
+            "lat": 30.719436,
+            "lon": 76.7653265,
+            "timestamp": "2023-08-25T14:02:51Z",
+            "version": 5,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "Sector 34-A",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Shri Guru Teg Bahadur Sahib",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 1329314568,
+            "lat": 30.729058,
+            "lon": 76.7909872,
+            "timestamp": "2023-08-25T14:02:53Z",
+            "version": 4,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Sri Guru Singh Sabha",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9306783891,
+            "lat": 30.7751401,
+            "lon": 76.810461,
+            "timestamp": "2021-12-02T17:14:40Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Dukh Niwaran Sahib",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11143976892,
+            "lat": 30.7336827,
+            "lon": 76.7679227,
+            "timestamp": "2023-08-25T14:02:51Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "Sector 8B",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Sahib",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11143992565,
+            "lat": 30.7161867,
+            "lon": 76.7536436,
+            "timestamp": "2023-08-26T03:56:55Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurdwara Shri Bagh Shaheedan",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12597039125,
+            "lat": 30.7458218,
+            "lon": 76.7387587,
+            "timestamp": "2025-02-17T23:21:29Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "CHANDIGARH",
+              "addr:district": "Chandigarh",
+              "addr:housenumber": "1590, Paschim Marg, Sector 38 W Rd, Sector 38 West, Sector 38, Chandigarh, 160038",
+              "addr:postcode": "160014",
+              "addr:street": "Pashchim Marg",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Shri Santsar Sahib",
+              "religion": "sikh"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-CH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:29:57.506806+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601942809,
+            "tags": {
+              "ISO3166-2": "IN-CH",
+              "admin_level": "4",
+              "alt_name": "चंडीगढ़",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Chandigarh",
+              "name:ar": "شانديغار",
+              "name:cs": "Čandígarh",
+              "name:de": "Chandigarh",
+              "name:en": "Chandigarh",
+              "name:eo": "Ĉandigaro",
+              "name:es": "Chandigarh",
+              "name:fr": "Chandigarh",
+              "name:hi": "चण्डीगढ़",
+              "name:ja": "チャンディーガル",
+              "name:ko": "찬디가르",
+              "name:ku": "Çandîgar",
+              "name:ml": "ചണ്ഡീഗഢ്",
+              "name:pa": "ਚੰਡੀਗੜ੍ਹ",
+              "name:ru": "Чандигарх",
+              "name:ta": "சண்டிகர்",
+              "name:uk": "Чандіґарг",
+              "name:ur": "چندی گڑھ",
+              "name:zh": "昌迪加尔中央直辖区",
+              "place": "state",
+              "ref": "CH",
+              "ref:LGD:state": "4",
+              "type": "boundary",
+              "wikidata": "Q120971341",
+              "wikipedia": "en:Union Territory of Chandigarh"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

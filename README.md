@@ -54,13 +54,13 @@ The editable diagram is [architecture.drawio](docs/architecture.drawio). Infrast
 
 ## Real data only
 
-Seed data is sourced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the ODbL. Every seed entry retains its node ID, state, coordinates, source tags, and available OSM version/timestamp. Each OSM detail screen links to its original node. Raw Overpass responses are cached locally. No seed dataset is checked in until a real ingestion succeeds; there is no fabricated fallback dataset.
+Seed data is sourced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the ODbL. Every seed entry retains its node ID, state, coordinates, source tags, and available OSM version/timestamp. Each OSM detail screen links to its original node. The checked-in seed snapshot contains **4,655 real nodes** from completed category queries for all **36 states/UTs**, generated on December 18, 2026. This is a source-data snapshot, not a live app coverage claim: DynamoDB has not been populated yet. Raw responses and the ingestion report are included for auditing, with no fabricated fallback dataset or padding to meet a target.
 
 Coverage totals are computed by a live paginated DynamoDB scan. Ratings are computed from saved rating sums and counts. Test fixtures are explicitly isolated in test files and never served to riders or loaded into the database.
 
 ## Hackathon work
 
-The code and documentation in this repository were created in this working session for the Winter Hacks submission. Commit history records the implementation. Eligibility dates and the event deadline must be independently confirmed by the owner before submission. AWS deployment, full-country ingestion, human Hindi review, phone testing, final release tagging, and filming are unfinished until recorded as completed in the project status.
+The code and documentation in this repository were created in this working session for the Winter Hacks submission. Commit history records the implementation. Eligibility dates and the event deadline must be independently confirmed by the owner before submission. Full-country seed ingestion has completed. AWS deployment, human Hindi review, phone testing, final release tagging, and filming remain unfinished. See [project status](docs/STATUS.md) for the verification record.
 
 ## Scaling plan
 

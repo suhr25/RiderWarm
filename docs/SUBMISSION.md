@@ -1,6 +1,6 @@
 # RiderWarm submission draft
 
-**Not ready to submit.** AWS deployment is paused at the owner's request. The live URL, real-phone verification, complete-country seed results, populated table, human translation review, public video, and final v1.0 release remain pending. This document contains the required final wording, including claims that must become true before it is pasted into a form. Do not submit this draft as completed work.
+**Not ready to submit.** AWS deployment is paused at the owner's request. The live URL, real-phone verification, populated table, human translation review, public video, and final v1.0 release remain pending. Complete-country ingestion has produced 4,655 real OSM nodes across completed queries for all 36 states/UTs, but those records have not been loaded into DynamoDB. This document contains the required final wording, including claims that must become true before it is pasted into a form. Do not submit this draft as completed work.
 
 ## Project
 

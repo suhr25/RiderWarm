@@ -1,0 +1,458 @@
+{
+  "state": "Sikkim",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-SK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:35:15.331152+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601791324,
+            "tags": {
+              "ISO3166-2": "IN-SK",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Sikkim",
+              "name:ar": "سيكيم",
+              "name:bh": "सिक्किम",
+              "name:bn": "সিক্কিম",
+              "name:bo": "འབྲས་ལྗོངས་",
+              "name:cs": "Sikkim",
+              "name:de": "Sikkim",
+              "name:en": "Sikkim",
+              "name:es": "Sikkim",
+              "name:fa": "سیکیم",
+              "name:fr": "Sikkim",
+              "name:gu": "સિક્કિમ",
+              "name:hi": "सिक्किम",
+              "name:ja": "シッキム州",
+              "name:kn": "ಸಿಕ್ಕಿಂ",
+              "name:ko": "시킴",
+              "name:ku": "Sikkim",
+              "name:mr": "सिक्किम",
+              "name:ne": "सिक्किम",
+              "name:nl": "Sikkim",
+              "name:pa": "ਸਿੱਕਮ",
+              "name:ru": "Сикким",
+              "name:sa": "सिक्किम्",
+              "name:ta": "சிக்கிம்",
+              "name:uk": "Сіккім",
+              "name:ur": "سکم",
+              "name:zh": "锡金邦",
+              "official_name": "State of Sikkim",
+              "official_name:ar": "ولاية سيكيم",
+              "official_name:fa": "ایالت سیکیم",
+              "ref": "SK",
+              "ref:LGD:state": "11",
+              "type": "boundary",
+              "wikidata": "Q1505",
+              "wikipedia": "en:Sikkim"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-SK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:35:19.396804+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601791324,
+            "tags": {
+              "ISO3166-2": "IN-SK",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Sikkim",
+              "name:ar": "سيكيم",
+              "name:bh": "सिक्किम",
+              "name:bn": "সিক্কিম",
+              "name:bo": "འབྲས་ལྗོངས་",
+              "name:cs": "Sikkim",
+              "name:de": "Sikkim",
+              "name:en": "Sikkim",
+              "name:es": "Sikkim",
+              "name:fa": "سیکیم",
+              "name:fr": "Sikkim",
+              "name:gu": "સિક્કિમ",
+              "name:hi": "सिक्किम",
+              "name:ja": "シッキム州",
+              "name:kn": "ಸಿಕ್ಕಿಂ",
+              "name:ko": "시킴",
+              "name:ku": "Sikkim",
+              "name:mr": "सिक्किम",
+              "name:ne": "सिक्किम",
+              "name:nl": "Sikkim",
+              "name:pa": "ਸਿੱਕਮ",
+              "name:ru": "Сикким",
+              "name:sa": "सिक्किम्",
+              "name:ta": "சிக்கிம்",
+              "name:uk": "Сіккім",
+              "name:ur": "سکم",
+              "name:zh": "锡金邦",
+              "official_name": "State of Sikkim",
+              "official_name:ar": "ولاية سيكيم",
+              "official_name:fa": "ایالت سیکیم",
+              "ref": "SK",
+              "ref:LGD:state": "11",
+              "type": "boundary",
+              "wikidata": "Q1505",
+              "wikipedia": "en:Sikkim"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4848817422,
+            "lat": 27.132536,
+            "lon": 88.2819723,
+            "timestamp": "2017-05-12T04:57:11Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fast_food",
+              "email": "vicygurung@gmail.com",
+              "name": "Tamu restaurant",
+              "name:en": "Tamu restaurant",
+              "opening_hours": "Mo-Su 09:00-21:00",
+              "operator": "Vicky Gurung",
+              "phone": "+919735940567"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4878155422,
+            "lat": 27.3688511,
+            "lon": 88.2222208,
+            "timestamp": "2017-05-26T10:24:58Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "cuisine": "indian;curry;coffee_shop;breakfast;asian",
+              "name": "norling",
+              "name:en": "norling",
+              "opening_hours": "Mo-Su 06:00-20:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4878155423,
+            "lat": 27.3686646,
+            "lon": 88.2221813,
+            "timestamp": "2017-05-26T10:25:24Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "cuisine": "indian",
+              "name": "Gupta restaurant",
+              "name:en": "Gupta restaurant",
+              "opening_hours": "Mo-Su 06:00-20:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5222833786,
+            "lat": 27.3276388,
+            "lon": 88.6126213,
+            "timestamp": "2026-09-29T17:52:44Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Gangtok",
+              "amenity": "restaurant",
+              "cuisine": "tibetan",
+              "name": "Taste of Tibet",
+              "opening_hours": "Mo-Su 11:30-20:00",
+              "outdoor_seating": "no",
+              "self_service": "no",
+              "smoking": "no"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5265418921,
+            "lat": 27.3354435,
+            "lon": 88.6147375,
+            "timestamp": "2025-10-06T09:29:22Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "cafe",
+              "check_date": "2025-10-06",
+              "internet_access": "wlan",
+              "name": "Café Fiction",
+              "opening_hours": "Mo-Sa 10:00-19:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5265419022,
+            "lat": 27.3259664,
+            "lon": 88.6117955,
+            "timestamp": "2025-10-08T08:30:03Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "Mahatma Gandhi Marg",
+              "amenity": "restaurant",
+              "check_date": "2025-10-01",
+              "internet_access": "wlan",
+              "name": "The Coffee Shop",
+              "opening_hours": "Mo-Su 09:00-22:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5265420922,
+            "lat": 27.327698,
+            "lon": 88.6126017,
+            "timestamp": "2017-12-05T09:25:46Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "Mahatma Gandhi Marg",
+              "amenity": "restaurant",
+              "name": "Taste of Tibet",
+              "opening_hours": "Mo-Su 11:30-20:30"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5786043157,
+            "lat": 27.1660249,
+            "lon": 88.3622456,
+            "timestamp": "2024-03-16T16:44:22Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "fast_food",
+              "cuisine": "indian",
+              "email": "mukeshyadavgold@gmail.com",
+              "name": "Ayush Sweets",
+              "opening_hours": "Mo-Su 06:00-20:00",
+              "phone": "9735002121"
+            }
+          },
+          {
+            "type": "node",
+            "id": 6816751987,
+            "lat": 27.1869187,
+            "lon": 88.4976026,
+            "timestamp": "2019-09-23T06:57:58Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:postcode": "737132",
+              "amenity": "restaurant",
+              "cuisine": "tea;noodles;asian;breakfast;coffee_shop",
+              "name": "Maggi Point",
+              "opening_hours": "Mo-Su 07:50-20:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 10092288817,
+            "lat": 27.3302194,
+            "lon": 88.6129998,
+            "timestamp": "2022-10-14T18:50:05Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:postcode": "737101",
+              "addr:street": "Mahatma Gandhi Marg",
+              "amenity": "restaurant",
+              "cuisine": "indian",
+              "internet_access": "wlan",
+              "name": "shuffle momos",
+              "opening_hours": "Mo-Su 11:30-21:30",
+              "website": "https://shuffle-momos.business.site/"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-SK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:35:22.260733+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601791324,
+            "tags": {
+              "ISO3166-2": "IN-SK",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Sikkim",
+              "name:ar": "سيكيم",
+              "name:bh": "सिक्किम",
+              "name:bn": "সিক্কিম",
+              "name:bo": "འབྲས་ལྗོངས་",
+              "name:cs": "Sikkim",
+              "name:de": "Sikkim",
+              "name:en": "Sikkim",
+              "name:es": "Sikkim",
+              "name:fa": "سیکیم",
+              "name:fr": "Sikkim",
+              "name:gu": "સિક્કિમ",
+              "name:hi": "सिक्किम",
+              "name:ja": "シッキム州",
+              "name:kn": "ಸಿಕ್ಕಿಂ",
+              "name:ko": "시킴",
+              "name:ku": "Sikkim",
+              "name:mr": "सिक्किम",
+              "name:ne": "सिक्किम",
+              "name:nl": "Sikkim",
+              "name:pa": "ਸਿੱਕਮ",
+              "name:ru": "Сикким",
+              "name:sa": "सिक्किम्",
+              "name:ta": "சிக்கிம்",
+              "name:uk": "Сіккім",
+              "name:ur": "سکم",
+              "name:zh": "锡金邦",
+              "official_name": "State of Sikkim",
+              "official_name:ar": "ولاية سيكيم",
+              "official_name:fa": "ایالت سیکیم",
+              "ref": "SK",
+              "ref:LGD:state": "11",
+              "type": "boundary",
+              "wikidata": "Q1505",
+              "wikipedia": "en:Sikkim"
+            }
+          },
+          {
+            "type": "node",
+            "id": 10859700607,
+            "lat": 27.31847,
+            "lon": 88.604994,
+            "timestamp": "2025-05-30T17:40:22Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Sikh Gurudwara",
+              "religion": "sikh"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-SK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:35:25.076682+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601791324,
+            "tags": {
+              "ISO3166-2": "IN-SK",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Sikkim",
+              "name:ar": "سيكيم",
+              "name:bh": "सिक्किम",
+              "name:bn": "সিক্কিম",
+              "name:bo": "འབྲས་ལྗོངས་",
+              "name:cs": "Sikkim",
+              "name:de": "Sikkim",
+              "name:en": "Sikkim",
+              "name:es": "Sikkim",
+              "name:fa": "سیکیم",
+              "name:fr": "Sikkim",
+              "name:gu": "સિક્કિમ",
+              "name:hi": "सिक्किम",
+              "name:ja": "シッキム州",
+              "name:kn": "ಸಿಕ್ಕಿಂ",
+              "name:ko": "시킴",
+              "name:ku": "Sikkim",
+              "name:mr": "सिक्किम",
+              "name:ne": "सिक्किम",
+              "name:nl": "Sikkim",
+              "name:pa": "ਸਿੱਕਮ",
+              "name:ru": "Сикким",
+              "name:sa": "सिक्किम्",
+              "name:ta": "சிக்கிம்",
+              "name:uk": "Сіккім",
+              "name:ur": "سکم",
+              "name:zh": "锡金邦",
+              "official_name": "State of Sikkim",
+              "official_name:ar": "ولاية سيكيم",
+              "official_name:fa": "ایالت سیکیم",
+              "ref": "SK",
+              "ref:LGD:state": "11",
+              "type": "boundary",
+              "wikidata": "Q1505",
+              "wikipedia": "en:Sikkim"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

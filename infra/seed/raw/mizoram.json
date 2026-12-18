@@ -1,0 +1,213 @@
+{
+  "state": "Mizoram",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MZ)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:48.853840+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602029046,
+            "tags": {
+              "ISO3166-2": "IN-MZ",
+              "admin_level": "4",
+              "alt_name:hi": "मिजोरम",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Mizoram",
+              "name:ar": "ميزورام",
+              "name:cs": "Mizóram",
+              "name:de": "Mizoram",
+              "name:en": "Mizoram",
+              "name:eo": "Mizoramo",
+              "name:es": "Mizorán",
+              "name:fa": "میزورام",
+              "name:fr": "Mizoram",
+              "name:hi": "मिज़ोरम",
+              "name:ja": "ミゾラム州",
+              "name:ko": "미조람주",
+              "name:ku": "Mîzoram",
+              "name:pa": "ਮਿਜ਼ੋਰਮ",
+              "name:ru": "Мизорам",
+              "name:ta": "மிசோரம்",
+              "name:uk": "Мізорам",
+              "name:ur": "میزورم",
+              "name:zh": "米佐拉姆邦",
+              "ref": "MZ",
+              "ref:LGD:state": "15",
+              "type": "boundary",
+              "wikidata": "Q1502",
+              "wikipedia": "en:Mizoram"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MZ)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:52.195596+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602029046,
+            "tags": {
+              "ISO3166-2": "IN-MZ",
+              "admin_level": "4",
+              "alt_name:hi": "मिजोरम",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Mizoram",
+              "name:ar": "ميزورام",
+              "name:cs": "Mizóram",
+              "name:de": "Mizoram",
+              "name:en": "Mizoram",
+              "name:eo": "Mizoramo",
+              "name:es": "Mizorán",
+              "name:fa": "میزورام",
+              "name:fr": "Mizoram",
+              "name:hi": "मिज़ोरम",
+              "name:ja": "ミゾラム州",
+              "name:ko": "미조람주",
+              "name:ku": "Mîzoram",
+              "name:pa": "ਮਿਜ਼ੋਰਮ",
+              "name:ru": "Мизорам",
+              "name:ta": "மிசோரம்",
+              "name:uk": "Мізорам",
+              "name:ur": "میزورم",
+              "name:zh": "米佐拉姆邦",
+              "ref": "MZ",
+              "ref:LGD:state": "15",
+              "type": "boundary",
+              "wikidata": "Q1502",
+              "wikipedia": "en:Mizoram"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MZ)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:55.017110+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602029046,
+            "tags": {
+              "ISO3166-2": "IN-MZ",
+              "admin_level": "4",
+              "alt_name:hi": "मिजोरम",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Mizoram",
+              "name:ar": "ميزورام",
+              "name:cs": "Mizóram",
+              "name:de": "Mizoram",
+              "name:en": "Mizoram",
+              "name:eo": "Mizoramo",
+              "name:es": "Mizorán",
+              "name:fa": "میزورام",
+              "name:fr": "Mizoram",
+              "name:hi": "मिज़ोरम",
+              "name:ja": "ミゾラム州",
+              "name:ko": "미조람주",
+              "name:ku": "Mîzoram",
+              "name:pa": "ਮਿਜ਼ੋਰਮ",
+              "name:ru": "Мизорам",
+              "name:ta": "மிசோரம்",
+              "name:uk": "Мізорам",
+              "name:ur": "میزورم",
+              "name:zh": "米佐拉姆邦",
+              "ref": "MZ",
+              "ref:LGD:state": "15",
+              "type": "boundary",
+              "wikidata": "Q1502",
+              "wikipedia": "en:Mizoram"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MZ)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:57.949041+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602029046,
+            "tags": {
+              "ISO3166-2": "IN-MZ",
+              "admin_level": "4",
+              "alt_name:hi": "मिजोरम",
+              "boundary": "administrative",
+              "is_in:country": "India",
+              "is_in:country_code": "IN",
+              "name": "Mizoram",
+              "name:ar": "ميزورام",
+              "name:cs": "Mizóram",
+              "name:de": "Mizoram",
+              "name:en": "Mizoram",
+              "name:eo": "Mizoramo",
+              "name:es": "Mizorán",
+              "name:fa": "میزورام",
+              "name:fr": "Mizoram",
+              "name:hi": "मिज़ोरम",
+              "name:ja": "ミゾラム州",
+              "name:ko": "미조람주",
+              "name:ku": "Mîzoram",
+              "name:pa": "ਮਿਜ਼ੋਰਮ",
+              "name:ru": "Мизорам",
+              "name:ta": "மிசோரம்",
+              "name:uk": "Мізорам",
+              "name:ur": "میزورم",
+              "name:zh": "米佐拉姆邦",
+              "ref": "MZ",
+              "ref:LGD:state": "15",
+              "type": "boundary",
+              "wikidata": "Q1502",
+              "wikipedia": "en:Mizoram"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

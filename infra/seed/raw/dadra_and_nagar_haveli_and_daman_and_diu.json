@@ -1,0 +1,249 @@
+{
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-DH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:30:19.439824+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601952530,
+            "tags": {
+              "ISO3166-2": "IN-DH",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:cs": "Dádra a Nagar Havélí a Daman a Díu",
+              "name:de": "Dadra und Nagar Haveli und Daman und Diu",
+              "name:en": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:es": "Dadra y Nagar Haveli y Damán y Diu",
+              "name:fr": "Dadra et Nagar Haveli et Daman et Diu",
+              "name:gu": "દાદરા અને નગર હવેલી અને દમણ અને દીવ",
+              "name:hi": "दादरा एवं नगर हवेली एवं दमन और दीव",
+              "name:ko": "다드라 나가르하벨리 다만 디우",
+              "name:nl": "Dadra en Nagar Haveli en Daman en Diu",
+              "name:pt": "Dadrá e Nagar Aveli e Damão e Diu",
+              "name:ru": "Дадра и Нагар-Хавели и Даман и Диу",
+              "name:uk": "Дадра та Наґар-Гавелі",
+              "ref:LGD:state": "38",
+              "type": "boundary",
+              "wikidata": "Q77997266",
+              "wikipedia": "en:Dadra and Nagar Haveli and Daman and Diu"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-DH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:30:25.474622+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601952530,
+            "tags": {
+              "ISO3166-2": "IN-DH",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:cs": "Dádra a Nagar Havélí a Daman a Díu",
+              "name:de": "Dadra und Nagar Haveli und Daman und Diu",
+              "name:en": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:es": "Dadra y Nagar Haveli y Damán y Diu",
+              "name:fr": "Dadra et Nagar Haveli et Daman et Diu",
+              "name:gu": "દાદરા અને નગર હવેલી અને દમણ અને દીવ",
+              "name:hi": "दादरा एवं नगर हवेली एवं दमन और दीव",
+              "name:ko": "다드라 나가르하벨리 다만 디우",
+              "name:nl": "Dadra en Nagar Haveli en Daman en Diu",
+              "name:pt": "Dadrá e Nagar Aveli e Damão e Diu",
+              "name:ru": "Дадра и Нагар-Хавели и Даман и Диу",
+              "name:uk": "Дадра та Наґар-Гавелі",
+              "ref:LGD:state": "38",
+              "type": "boundary",
+              "wikidata": "Q77997266",
+              "wikipedia": "en:Dadra and Nagar Haveli and Daman and Diu"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3296349199,
+            "lat": 20.7157135,
+            "lon": 70.9850344,
+            "timestamp": "2015-01-18T11:34:11Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "cafe",
+              "name": "A TO Z Cyber Cafe",
+              "opening_hours": "Mo-Su 09:00-21:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 3296349210,
+            "lat": 20.7158726,
+            "lon": 70.9887693,
+            "timestamp": "2021-12-08T06:15:29Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Diu",
+              "addr:postcode": "362520",
+              "addr:street": "firangiwada road",
+              "amenity": "restaurant",
+              "capacity": "30",
+              "cuisine": "portuguese_food",
+              "delivery": "no",
+              "name": "O'Coqueiro",
+              "opening_hours": "08:00-21:00",
+              "outdoor_seating": "yes",
+              "smoking": "outside",
+              "takeaway": "yes",
+              "wheelchair": "limited"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9790435122,
+            "lat": 20.4039378,
+            "lon": 72.8331621,
+            "timestamp": "2022-06-14T09:42:57Z",
+            "version": 5,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Moti Daman",
+              "addr:postcode": "396220",
+              "addr:street": "Main Road,Moti Daman",
+              "air_conditioning": "yes",
+              "amenity": "cafe",
+              "cuisine": "coffee_shop;pizza;burger;sandwich;indian;regional;misal_pav;tea",
+              "delivery": "yes",
+              "highchair": "yes",
+              "internet_access": "wlan",
+              "internet_access:fee": "customers",
+              "internet_access:ssid": "Fusion Chaskaa",
+              "name": "Fusion Chaskaa",
+              "opening_hours": "Mo-Su 09:00-21:00",
+              "outdoor_seating": "yes",
+              "phone": "+91 98243 84270",
+              "takeaway": "yes",
+              "website": "https://fusion-chaskaa.business.site/"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-DH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:30:28.978488+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601952530,
+            "tags": {
+              "ISO3166-2": "IN-DH",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:cs": "Dádra a Nagar Havélí a Daman a Díu",
+              "name:de": "Dadra und Nagar Haveli und Daman und Diu",
+              "name:en": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:es": "Dadra y Nagar Haveli y Damán y Diu",
+              "name:fr": "Dadra et Nagar Haveli et Daman et Diu",
+              "name:gu": "દાદરા અને નગર હવેલી અને દમણ અને દીવ",
+              "name:hi": "दादरा एवं नगर हवेली एवं दमन और दीव",
+              "name:ko": "다드라 나가르하벨리 다만 디우",
+              "name:nl": "Dadra en Nagar Haveli en Daman en Diu",
+              "name:pt": "Dadrá e Nagar Aveli e Damão e Diu",
+              "name:ru": "Дадра и Нагар-Хавели и Даман и Диу",
+              "name:uk": "Дадра та Наґар-Гавелі",
+              "ref:LGD:state": "38",
+              "type": "boundary",
+              "wikidata": "Q77997266",
+              "wikipedia": "en:Dadra and Nagar Haveli and Daman and Diu"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-DH)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:30:32.000830+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601952530,
+            "tags": {
+              "ISO3166-2": "IN-DH",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:cs": "Dádra a Nagar Havélí a Daman a Díu",
+              "name:de": "Dadra und Nagar Haveli und Daman und Diu",
+              "name:en": "Dadra and Nagar Haveli and Daman and Diu",
+              "name:es": "Dadra y Nagar Haveli y Damán y Diu",
+              "name:fr": "Dadra et Nagar Haveli et Daman et Diu",
+              "name:gu": "દાદરા અને નગર હવેલી અને દમણ અને દીવ",
+              "name:hi": "दादरा एवं नगर हवेली एवं दमन और दीव",
+              "name:ko": "다드라 나가르하벨리 다만 디우",
+              "name:nl": "Dadra en Nagar Haveli en Daman en Diu",
+              "name:pt": "Dadrá e Nagar Aveli e Damão e Diu",
+              "name:ru": "Дадра и Нагар-Хавели и Даман и Диу",
+              "name:uk": "Дадра та Наґар-Гавелі",
+              "ref:LGD:state": "38",
+              "type": "boundary",
+              "wikidata": "Q77997266",
+              "wikipedia": "en:Dadra and Nagar Haveli and Daman and Diu"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

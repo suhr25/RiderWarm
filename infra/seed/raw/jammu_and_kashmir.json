@@ -1,0 +1,749 @@
+{
+  "state": "Jammu and Kashmir",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-JK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:31:27.056303+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601943188,
+            "tags": {
+              "ISO3166-2": "IN-JK",
+              "admin_level": "4",
+              "alt_name:ar": "جامو وكشمير",
+              "boundary": "administrative",
+              "name": "Jammu and Kashmir",
+              "name:ar": "جمو وكشمير",
+              "name:bn": "জম্মু ও কাশ্মীর",
+              "name:br": "Jammu ha Kachmir",
+              "name:cs": "Džammú a Kašmír",
+              "name:de": "Jammu und Kaschmir",
+              "name:el": "Τζαμού και Κασμίρ",
+              "name:en": "Jammu and Kashmir",
+              "name:eo": "Ĝamuo kaj Kaŝmiro",
+              "name:es": "Jammu y Cachemira",
+              "name:fr": "Jammu-et-Cachemire",
+              "name:he": "ג'אמו וקשמיר",
+              "name:hi": "जम्मू और कश्मीर",
+              "name:ja": "ジャンムー・カシミール",
+              "name:kn": "ಜಮ್ಮು ಮತ್ತು ಕಾಶ್ಮೀರ",
+              "name:ko": "잠무 카슈미르",
+              "name:ks": "جۆم تہٕ کٔشیٖر",
+              "name:ku": "Cammu Kaşmîr",
+              "name:lt": "Džamu ir Kašmyras",
+              "name:ml": "ജമ്മു-കശ്മീർ",
+              "name:nl": "Jammu en Kasjmir",
+              "name:pa": "ਜੰਮੂ ਅਤੇ ਕਸ਼ਮੀਰ",
+              "name:pl": "Dżammu i Kaszmir",
+              "name:pnb": "جموں تے کشمیر",
+              "name:pt": "Jammu e Caxemira",
+              "name:ru": "Джамму и Кашмир",
+              "name:sk": "Džammú a Kašmír",
+              "name:uk": "Джамму й Кашмір",
+              "name:ur": "جموں و کشمیر",
+              "name:zh": "查谟—克什米尔中央直辖区",
+              "name:zh-Hans": "查谟—克什米尔中央直辖区",
+              "name:zh-Hant": "查謨—喀什米爾聯邦屬地",
+              "note": "Capital: Jammu (winter) and Srinagar (summer)",
+              "ref": "JK",
+              "ref:LGD:state": "1",
+              "type": "boundary",
+              "wikidata": "Q66278313",
+              "wikipedia": "en:Jammu and Kashmir (union territory)",
+              "wikipedia:ur": "جموں و کشمیر (یونین علاقہ)"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-JK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:31:31.681975+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601943188,
+            "tags": {
+              "ISO3166-2": "IN-JK",
+              "admin_level": "4",
+              "alt_name:ar": "جامو وكشمير",
+              "boundary": "administrative",
+              "name": "Jammu and Kashmir",
+              "name:ar": "جمو وكشمير",
+              "name:bn": "জম্মু ও কাশ্মীর",
+              "name:br": "Jammu ha Kachmir",
+              "name:cs": "Džammú a Kašmír",
+              "name:de": "Jammu und Kaschmir",
+              "name:el": "Τζαμού και Κασμίρ",
+              "name:en": "Jammu and Kashmir",
+              "name:eo": "Ĝamuo kaj Kaŝmiro",
+              "name:es": "Jammu y Cachemira",
+              "name:fr": "Jammu-et-Cachemire",
+              "name:he": "ג'אמו וקשמיר",
+              "name:hi": "जम्मू और कश्मीर",
+              "name:ja": "ジャンムー・カシミール",
+              "name:kn": "ಜಮ್ಮು ಮತ್ತು ಕಾಶ್ಮೀರ",
+              "name:ko": "잠무 카슈미르",
+              "name:ks": "جۆم تہٕ کٔشیٖر",
+              "name:ku": "Cammu Kaşmîr",
+              "name:lt": "Džamu ir Kašmyras",
+              "name:ml": "ജമ്മു-കശ്മീർ",
+              "name:nl": "Jammu en Kasjmir",
+              "name:pa": "ਜੰਮੂ ਅਤੇ ਕਸ਼ਮੀਰ",
+              "name:pl": "Dżammu i Kaszmir",
+              "name:pnb": "جموں تے کشمیر",
+              "name:pt": "Jammu e Caxemira",
+              "name:ru": "Джамму и Кашмир",
+              "name:sk": "Džammú a Kašmír",
+              "name:uk": "Джамму й Кашмір",
+              "name:ur": "جموں و کشمیر",
+              "name:zh": "查谟—克什米尔中央直辖区",
+              "name:zh-Hans": "查谟—克什米尔中央直辖区",
+              "name:zh-Hant": "查謨—喀什米爾聯邦屬地",
+              "note": "Capital: Jammu (winter) and Srinagar (summer)",
+              "ref": "JK",
+              "ref:LGD:state": "1",
+              "type": "boundary",
+              "wikidata": "Q66278313",
+              "wikipedia": "en:Jammu and Kashmir (union territory)",
+              "wikipedia:ur": "جموں و کشمیر (یونین علاقہ)"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5276956703,
+            "lat": 32.7478844,
+            "lon": 74.8576311,
+            "timestamp": "2017-12-11T08:30:43Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "cafe",
+              "internet_access": "no",
+              "name": "Mahajan Provisional Store",
+              "opening_hours": "Mo-Su 09:00-21:00",
+              "outdoor_seating": "no",
+              "smoking": "no"
+            }
+          },
+          {
+            "type": "node",
+            "id": 8914808471,
+            "lat": 34.0714048,
+            "lon": 74.8103527,
+            "timestamp": "2021-07-12T21:33:15Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "srinagar",
+              "addr:street": "Lal Chowk",
+              "amenity": "restaurant",
+              "cuisine": "indian",
+              "email": "singhjasse8088@gmail.com",
+              "name": "Rattan's veg & non veg",
+              "opening_hours": "Mo-Su 10:00-22:00",
+              "phone": "9419150799"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9131878373,
+            "lat": 34.1410923,
+            "lon": 74.8086589,
+            "timestamp": "2026-10-16T13:57:49Z",
+            "version": 6,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "restaurant",
+              "diet:halal": "yes",
+              "name": "Grillz",
+              "opening_hours": "Mo-Sa 09:00+"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9852533058,
+            "lat": 33.0500484,
+            "lon": 74.5197399,
+            "timestamp": "2022-06-28T07:31:10Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "RAH SALYOTE, SUNDERBANI",
+              "addr:housenumber": "NH144 A",
+              "addr:postcode": "185153",
+              "addr:street": "JAMMU POONCH HIGHWAY",
+              "air_conditioning": "yes",
+              "amenity": "restaurant",
+              "cuisine": "pizza;indian;chinese;tandoor",
+              "delivery": "yes",
+              "diet:vegetarian": "yes",
+              "name": "Carnival",
+              "opening_hours": "Mo-Su 09:00-23:00",
+              "phone": "+91 7087798917",
+              "start_date": "2022-05-17",
+              "takeaway": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 10206770661,
+            "lat": 34.0186355,
+            "lon": 74.7239203,
+            "timestamp": "2022-11-21T07:53:43Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Budgam",
+              "addr:postcode": "191111",
+              "addr:street": "Al Ghadeer Complex",
+              "amenity": "cafe",
+              "cuisine": "ice_cream;coffee_shop;juice;tea",
+              "name": "Shehjar Softy Corner",
+              "opening_hours": "Mo-Su 10:00-21:00",
+              "phone": "7006307287"
+            }
+          },
+          {
+            "type": "node",
+            "id": 11516033646,
+            "lat": 32.9973545,
+            "lon": 75.9203025,
+            "timestamp": "2024-01-14T11:47:59Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Gandoh Bhalessa",
+              "addr:district": "Doda",
+              "addr:housenumber": "1",
+              "addr:postcode": "182203",
+              "addr:street": "Gowari",
+              "amenity": "fast_food",
+              "cuisine": "momos;noodle;tea;pizza;lemon_tea;burger;sandwich;coffee_shop;ice_cream",
+              "drive_through": "yes",
+              "name": "Heeposh Fast Food",
+              "opening_hours": "Mo-Su 09:00-21:00",
+              "operator": "Heeposh",
+              "phone": "9070359070"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12736324951,
+            "lat": 34.1066645,
+            "lon": 74.6390013,
+            "timestamp": "2025-04-07T10:04:37Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Kawoosa Khalisa",
+              "addr:district": "Budgam",
+              "addr:postcode": "193401",
+              "addr:street": "Gulmarg Road",
+              "amenity": "restaurant",
+              "name": "Hilllways Punjabi Dhaba",
+              "opening_hours": "24/7"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12736326389,
+            "lat": 34.1068133,
+            "lon": 74.639547,
+            "timestamp": "2025-04-16T13:58:25Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Kawoosa Khalisa",
+              "addr:district": "Budgam",
+              "addr:postcode": "193401",
+              "addr:street": "Gulmarg Road",
+              "amenity": "restaurant",
+              "cuisine": "pizza;coffee_shop;regional;burger;sandwich;kebab;indian;noodle;juice;chicken;ice_cream;tea;breakfast",
+              "name": "Heritage The Flavoured Kitchen",
+              "opening_hours": "24/7"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13786903401,
+            "lat": 34.0709361,
+            "lon": 74.8278383,
+            "timestamp": "2026-05-02T12:11:35Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "Abdullah Bridge",
+              "amenity": "cafe",
+              "contact:instagram": "woast_e_paend",
+              "cuisine": "indian",
+              "name": "Woaste Paend",
+              "opening_hours": "Mo-Su 10:00-22:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14319535461,
+            "lat": 32.8971501,
+            "lon": 75.0303484,
+            "timestamp": "2026-10-25T19:49:16Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Udhampur",
+              "addr:district": "Udhampur",
+              "addr:street": "NH44",
+              "amenity": "restaurant",
+              "cuisine": "indian;breakfast",
+              "diet:vegetarian": "yes",
+              "name": "Prince Food Junction",
+              "opening_hours": "Mo-Su 00:00-24:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14319553576,
+            "lat": 32.8970891,
+            "lon": 75.0300246,
+            "timestamp": "2026-10-25T19:55:50Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Udhampur",
+              "addr:district": "Udhampur",
+              "addr:street": "NH44",
+              "amenity": "restaurant",
+              "cuisine": "indian;breakfast",
+              "diet:vegetarian": "yes",
+              "name": "Mahajan Punjabi Vaishno Dhaba",
+              "opening_hours": "Mo-Su 00:00-24:00"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-JK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:31:34.930998+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601943188,
+            "tags": {
+              "ISO3166-2": "IN-JK",
+              "admin_level": "4",
+              "alt_name:ar": "جامو وكشمير",
+              "boundary": "administrative",
+              "name": "Jammu and Kashmir",
+              "name:ar": "جمو وكشمير",
+              "name:bn": "জম্মু ও কাশ্মীর",
+              "name:br": "Jammu ha Kachmir",
+              "name:cs": "Džammú a Kašmír",
+              "name:de": "Jammu und Kaschmir",
+              "name:el": "Τζαμού και Κασμίρ",
+              "name:en": "Jammu and Kashmir",
+              "name:eo": "Ĝamuo kaj Kaŝmiro",
+              "name:es": "Jammu y Cachemira",
+              "name:fr": "Jammu-et-Cachemire",
+              "name:he": "ג'אמו וקשמיר",
+              "name:hi": "जम्मू और कश्मीर",
+              "name:ja": "ジャンムー・カシミール",
+              "name:kn": "ಜಮ್ಮು ಮತ್ತು ಕಾಶ್ಮೀರ",
+              "name:ko": "잠무 카슈미르",
+              "name:ks": "جۆم تہٕ کٔشیٖر",
+              "name:ku": "Cammu Kaşmîr",
+              "name:lt": "Džamu ir Kašmyras",
+              "name:ml": "ജമ്മു-കശ്മീർ",
+              "name:nl": "Jammu en Kasjmir",
+              "name:pa": "ਜੰਮੂ ਅਤੇ ਕਸ਼ਮੀਰ",
+              "name:pl": "Dżammu i Kaszmir",
+              "name:pnb": "جموں تے کشمیر",
+              "name:pt": "Jammu e Caxemira",
+              "name:ru": "Джамму и Кашмир",
+              "name:sk": "Džammú a Kašmír",
+              "name:uk": "Джамму й Кашмір",
+              "name:ur": "جموں و کشمیر",
+              "name:zh": "查谟—克什米尔中央直辖区",
+              "name:zh-Hans": "查谟—克什米尔中央直辖区",
+              "name:zh-Hant": "查謨—喀什米爾聯邦屬地",
+              "note": "Capital: Jammu (winter) and Srinagar (summer)",
+              "ref": "JK",
+              "ref:LGD:state": "1",
+              "type": "boundary",
+              "wikidata": "Q66278313",
+              "wikipedia": "en:Jammu and Kashmir (union territory)",
+              "wikipedia:ur": "جموں و کشمیر (یونین علاقہ)"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5952955455,
+            "lat": 34.04198,
+            "lon": 74.8024064,
+            "timestamp": "2021-09-10T06:14:18Z",
+            "version": 4,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Shaheed Bungha  Baghat e Barzulla",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 7798371262,
+            "lat": 32.6868089,
+            "lon": 74.8617203,
+            "timestamp": "2026-08-02T08:50:29Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Sahib Rani Talab Digiana Jammu",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 7839034694,
+            "lat": 32.6906662,
+            "lon": 74.8603486,
+            "timestamp": "2020-08-24T07:19:27Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Sri Guru Ram Dass Ji Gurudwara",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 8597764863,
+            "lat": 34.0946044,
+            "lon": 74.0499249,
+            "timestamp": "2021-04-06T06:43:03Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurdwara Chhevin Patshahi",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9094199834,
+            "lat": 34.0044825,
+            "lon": 74.7948974,
+            "timestamp": "2023-09-28T17:29:36Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "Rangreth, Budgam",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Sahib",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9432823323,
+            "lat": 34.2107286,
+            "lon": 74.3320826,
+            "timestamp": "2022-01-20T07:25:44Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurdwara Sahib Patshahi",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9574977937,
+            "lat": 33.9352797,
+            "lon": 75.1015312,
+            "timestamp": "2022-05-02T05:12:10Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "Arigam Ullar, Tral",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Singh Sabha",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 9864056782,
+            "lat": 33.9127874,
+            "lon": 75.0172654,
+            "timestamp": "2022-07-03T15:36:02Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:street": "NH-44, Awantipora",
+              "amenity": "place_of_worship",
+              "name": "Guru Nanak Gurudawara",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12603359991,
+            "lat": 33.9450834,
+            "lon": 75.1116626,
+            "timestamp": "2025-02-20T07:42:57Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Tral",
+              "addr:district": "Pulwama",
+              "addr:postcode": "192123",
+              "addr:street": "Diwer Chatrugam Road, Diwer",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Singh Sabha, Diwer",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 12633143279,
+            "lat": 33.9532299,
+            "lon": 75.0807825,
+            "timestamp": "2025-03-03T11:27:27Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Tral",
+              "addr:district": "Pulwama",
+              "addr:postcode": "192123",
+              "addr:street": "Gulshanpora",
+              "amenity": "place_of_worship",
+              "name": "Gurdwara Sant Bhai Daya Singh Ji (Deri Sahib)",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13197695925,
+            "lat": 33.9715512,
+            "lon": 75.1545117,
+            "timestamp": "2025-10-06T11:40:02Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudawara Kangloora",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 13927724663,
+            "lat": 34.1055671,
+            "lon": 74.8161687,
+            "timestamp": "2026-06-11T02:43:49Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14067923820,
+            "lat": 32.703374,
+            "lon": 74.8580648,
+            "timestamp": "2026-08-02T10:04:25Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Gurudwara baba fateh singh",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14067923858,
+            "lat": 32.6849565,
+            "lon": 74.8695323,
+            "timestamp": "2026-08-02T10:04:25Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Tent wala Gurudwara",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14159284918,
+            "lat": 33.9326095,
+            "lon": 75.0767789,
+            "timestamp": "2026-09-07T10:16:16Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:district": "Pulwama",
+              "addr:street": "Batagund Midoora Road, Naner",
+              "amenity": "place_of_worship",
+              "name": "Gurudwara Sahib, Naner",
+              "religion": "sikh"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-JK)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:31:37.929996+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3601943188,
+            "tags": {
+              "ISO3166-2": "IN-JK",
+              "admin_level": "4",
+              "alt_name:ar": "جامو وكشمير",
+              "boundary": "administrative",
+              "name": "Jammu and Kashmir",
+              "name:ar": "جمو وكشمير",
+              "name:bn": "জম্মু ও কাশ্মীর",
+              "name:br": "Jammu ha Kachmir",
+              "name:cs": "Džammú a Kašmír",
+              "name:de": "Jammu und Kaschmir",
+              "name:el": "Τζαμού και Κασμίρ",
+              "name:en": "Jammu and Kashmir",
+              "name:eo": "Ĝamuo kaj Kaŝmiro",
+              "name:es": "Jammu y Cachemira",
+              "name:fr": "Jammu-et-Cachemire",
+              "name:he": "ג'אמו וקשמיר",
+              "name:hi": "जम्मू और कश्मीर",
+              "name:ja": "ジャンムー・カシミール",
+              "name:kn": "ಜಮ್ಮು ಮತ್ತು ಕಾಶ್ಮೀರ",
+              "name:ko": "잠무 카슈미르",
+              "name:ks": "جۆم تہٕ کٔشیٖر",
+              "name:ku": "Cammu Kaşmîr",
+              "name:lt": "Džamu ir Kašmyras",
+              "name:ml": "ജമ്മു-കശ്മീർ",
+              "name:nl": "Jammu en Kasjmir",
+              "name:pa": "ਜੰਮੂ ਅਤੇ ਕਸ਼ਮੀਰ",
+              "name:pl": "Dżammu i Kaszmir",
+              "name:pnb": "جموں تے کشمیر",
+              "name:pt": "Jammu e Caxemira",
+              "name:ru": "Джамму и Кашмир",
+              "name:sk": "Džammú a Kašmír",
+              "name:uk": "Джамму й Кашмір",
+              "name:ur": "جموں و کشمیر",
+              "name:zh": "查谟—克什米尔中央直辖区",
+              "name:zh-Hans": "查谟—克什米尔中央直辖区",
+              "name:zh-Hant": "查謨—喀什米爾聯邦屬地",
+              "note": "Capital: Jammu (winter) and Srinagar (summer)",
+              "ref": "JK",
+              "ref:LGD:state": "1",
+              "type": "boundary",
+              "wikidata": "Q66278313",
+              "wikipedia": "en:Jammu and Kashmir (union territory)",
+              "wikipedia:ur": "جموں و کشمیر (یونین علاقہ)"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

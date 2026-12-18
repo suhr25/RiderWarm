@@ -1,0 +1,350 @@
+{
+  "state": "Arunachal Pradesh",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AR)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "fetched_at": "2026-12-18T09:20:46.105734+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-18T09:19:33Z",
+          "timestamp_areas_base": "2026-12-18T03:35:33Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027346,
+            "tags": {
+              "ISO3166-2": "IN-AR",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "claimed_by": "IN",
+              "controlled_by": "IN",
+              "disputed_by": "CN",
+              "name": "Arunachal Pradesh",
+              "name:ar": "أروناجل برديش",
+              "name:as": "অৰুণাচল প্ৰদেশ",
+              "name:az-Arab": "آروناچال پرادش",
+              "name:azb": "آروناچال پرادش",
+              "name:be": "Аруначал-Прадэш",
+              "name:be-tarask": "Аруначал-Прадэш",
+              "name:cs": "Arunáčalpradéš",
+              "name:de": "Arunachal Pradesh",
+              "name:el": "Αρουνάτσαλ Πραντές",
+              "name:en": "Arunachal Pradesh",
+              "name:es": "Arunachal Pradesh",
+              "name:fr": "Arunachal Pradesh",
+              "name:hi": "अरुणाचल प्रदेश",
+              "name:ja": "アルナーチャル・プラデーシュ州",
+              "name:kn": "ಅರುಣಾಚಲ ಪ್ರದೇಶ",
+              "name:ko": "아루나찰프라데시주",
+              "name:ks": "ارُناچَل پرَدیش",
+              "name:ku": "Arunachal Pradeş",
+              "name:pa": "ਅਰੁਣਾਚਲ ਪ੍ਰਦੇਸ਼",
+              "name:ru": "Аруначал-Прадеш",
+              "name:sk": "Arunáčalpradéš",
+              "name:sr": "Аруначал Прадеш",
+              "name:ta": "அருணாசலப் பிரதேசம்",
+              "name:uk": "Аруначал-Прадеш",
+              "name:ur": "اروناچل پردیش",
+              "name:vi": "Arunachal Pradesh",
+              "name:zh": "阿鲁纳恰尔邦",
+              "name:zh-Hans": "阿鲁纳恰尔邦",
+              "name:zh-Hant": "阿魯納查邦",
+              "note": "Control by India but claim by China. Arunachal Pradesh is not equivalent to South Tibet. Arunachal Pradesh includes South Tibet and other parts. See https://www.openstreetmap.org/relation/3202329",
+              "note:zh": "中国与印度对该地区存在着领土纠纷。阿鲁纳恰尔邦不等同藏南地区，阿鲁纳恰尔邦包括藏南地区及其它部分。藏南地区参见https://www.openstreetmap.org/relation/3202329",
+              "ref": "AR",
+              "ref:LGD:state": "12",
+              "type": "boundary",
+              "wikidata": "Q1162",
+              "wikipedia": "en:Arunachal Pradesh",
+              "wikipedia:ur": "اروناچل پردیش"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AR)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "fetched_at": "2026-12-18T09:21:30.287513+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-18T09:20:36Z",
+          "timestamp_areas_base": "2026-12-18T03:35:33Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027346,
+            "tags": {
+              "ISO3166-2": "IN-AR",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "claimed_by": "IN",
+              "controlled_by": "IN",
+              "disputed_by": "CN",
+              "name": "Arunachal Pradesh",
+              "name:ar": "أروناجل برديش",
+              "name:as": "অৰুণাচল প্ৰদেশ",
+              "name:az-Arab": "آروناچال پرادش",
+              "name:azb": "آروناچال پرادش",
+              "name:be": "Аруначал-Прадэш",
+              "name:be-tarask": "Аруначал-Прадэш",
+              "name:cs": "Arunáčalpradéš",
+              "name:de": "Arunachal Pradesh",
+              "name:el": "Αρουνάτσαλ Πραντές",
+              "name:en": "Arunachal Pradesh",
+              "name:es": "Arunachal Pradesh",
+              "name:fr": "Arunachal Pradesh",
+              "name:hi": "अरुणाचल प्रदेश",
+              "name:ja": "アルナーチャル・プラデーシュ州",
+              "name:kn": "ಅರುಣಾಚಲ ಪ್ರದೇಶ",
+              "name:ko": "아루나찰프라데시주",
+              "name:ks": "ارُناچَل پرَدیش",
+              "name:ku": "Arunachal Pradeş",
+              "name:pa": "ਅਰੁਣਾਚਲ ਪ੍ਰਦੇਸ਼",
+              "name:ru": "Аруначал-Прадеш",
+              "name:sk": "Arunáčalpradéš",
+              "name:sr": "Аруначал Прадеш",
+              "name:ta": "அருணாசலப் பிரதேசம்",
+              "name:uk": "Аруначал-Прадеш",
+              "name:ur": "اروناچل پردیش",
+              "name:vi": "Arunachal Pradesh",
+              "name:zh": "阿鲁纳恰尔邦",
+              "name:zh-Hans": "阿鲁纳恰尔邦",
+              "name:zh-Hant": "阿魯納查邦",
+              "note": "Control by India but claim by China. Arunachal Pradesh is not equivalent to South Tibet. Arunachal Pradesh includes South Tibet and other parts. See https://www.openstreetmap.org/relation/3202329",
+              "note:zh": "中国与印度对该地区存在着领土纠纷。阿鲁纳恰尔邦不等同藏南地区，阿鲁纳恰尔邦包括藏南地区及其它部分。藏南地区参见https://www.openstreetmap.org/relation/3202329",
+              "ref": "AR",
+              "ref:LGD:state": "12",
+              "type": "boundary",
+              "wikidata": "Q1162",
+              "wikipedia": "en:Arunachal Pradesh",
+              "wikipedia:ur": "اروناچل پردیش"
+            }
+          },
+          {
+            "type": "node",
+            "id": 10967689166,
+            "lat": 27.101798,
+            "lon": 93.6294852,
+            "timestamp": "2023-08-12T09:17:47Z",
+            "version": 2,
+            "changeset": 139779135,
+            "user": "Elian D",
+            "uid": 15316457,
+            "tags": {
+              "alt_name": "Kentucky Fried Chicken",
+              "alt_name:en": "Kentucky Fried Chicken",
+              "alt_name:hi": "केंटुकी फ्राइड चिकन",
+              "alt_name:pa": "ਕੈਂਟੁਕੀ ਫ੍ਰਾਈਡ ਚਿਕਨ",
+              "alt_name:pnb": "کینٹکی فرائیڈ چکن",
+              "alt_name:ur": "کینٹکی فرائیڈ چکن",
+              "amenity": "fast_food",
+              "brand": "KFC",
+              "brand:en": "KFC",
+              "brand:hi": "केएफसी",
+              "brand:pa": "ਕੇਐਫਸੀ",
+              "brand:pnb": "کے ایف سی",
+              "brand:ur": "کے ایف سی",
+              "brand:wikidata": "Q524757",
+              "cuisine": "chicken",
+              "name": "KFC",
+              "name:en": "KFC",
+              "name:hi": "केएफसी",
+              "name:pa": "ਕੇਐਫਸੀ",
+              "name:pnb": "کے ایف سی",
+              "name:ur": "کے ایف سی",
+              "opening_hours": "Mo-Su 11:00-21:00; PH closed",
+              "takeaway": "yes"
+            }
+          },
+          {
+            "type": "node",
+            "id": 14496972970,
+            "lat": 27.6342342,
+            "lon": 91.7218006,
+            "timestamp": "2026-12-16T17:20:01Z",
+            "version": 1,
+            "changeset": 193388122,
+            "user": "Alex202210",
+            "uid": 9345234,
+            "tags": {
+              "amenity": "cafe",
+              "name": "Border Brew Cafe",
+              "opening_hours": "10:00-22:00"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AR)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "fetched_at": "2026-12-18T09:26:19.354439+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-18T09:24:44Z",
+          "timestamp_areas_base": "2026-12-18T03:35:33Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027346,
+            "tags": {
+              "ISO3166-2": "IN-AR",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "claimed_by": "IN",
+              "controlled_by": "IN",
+              "disputed_by": "CN",
+              "name": "Arunachal Pradesh",
+              "name:ar": "أروناجل برديش",
+              "name:as": "অৰুণাচল প্ৰদেশ",
+              "name:az-Arab": "آروناچال پرادش",
+              "name:azb": "آروناچال پرادش",
+              "name:be": "Аруначал-Прадэш",
+              "name:be-tarask": "Аруначал-Прадэш",
+              "name:cs": "Arunáčalpradéš",
+              "name:de": "Arunachal Pradesh",
+              "name:el": "Αρουνάτσαλ Πραντές",
+              "name:en": "Arunachal Pradesh",
+              "name:es": "Arunachal Pradesh",
+              "name:fr": "Arunachal Pradesh",
+              "name:hi": "अरुणाचल प्रदेश",
+              "name:ja": "アルナーチャル・プラデーシュ州",
+              "name:kn": "ಅರುಣಾಚಲ ಪ್ರದೇಶ",
+              "name:ko": "아루나찰프라데시주",
+              "name:ks": "ارُناچَل پرَدیش",
+              "name:ku": "Arunachal Pradeş",
+              "name:pa": "ਅਰੁਣਾਚਲ ਪ੍ਰਦੇਸ਼",
+              "name:ru": "Аруначал-Прадеш",
+              "name:sk": "Arunáčalpradéš",
+              "name:sr": "Аруначал Прадеш",
+              "name:ta": "அருணாசலப் பிரதேசம்",
+              "name:uk": "Аруначал-Прадеш",
+              "name:ur": "اروناچل پردیش",
+              "name:vi": "Arunachal Pradesh",
+              "name:zh": "阿鲁纳恰尔邦",
+              "name:zh-Hans": "阿鲁纳恰尔邦",
+              "name:zh-Hant": "阿魯納查邦",
+              "note": "Control by India but claim by China. Arunachal Pradesh is not equivalent to South Tibet. Arunachal Pradesh includes South Tibet and other parts. See https://www.openstreetmap.org/relation/3202329",
+              "note:zh": "中国与印度对该地区存在着领土纠纷。阿鲁纳恰尔邦不等同藏南地区，阿鲁纳恰尔邦包括藏南地区及其它部分。藏南地区参见https://www.openstreetmap.org/relation/3202329",
+              "ref": "AR",
+              "ref:LGD:state": "12",
+              "type": "boundary",
+              "wikidata": "Q1162",
+              "wikipedia": "en:Arunachal Pradesh",
+              "wikipedia:ur": "اروناچل پردیش"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-AR)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:29:28.638345+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027346,
+            "tags": {
+              "ISO3166-2": "IN-AR",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "claimed_by": "IN",
+              "controlled_by": "IN",
+              "disputed_by": "CN",
+              "name": "Arunachal Pradesh",
+              "name:ar": "أروناجل برديش",
+              "name:as": "অৰুণাচল প্ৰদেশ",
+              "name:az-Arab": "آروناچال پرادش",
+              "name:azb": "آروناچال پرادش",
+              "name:be": "Аруначал-Прадэш",
+              "name:be-tarask": "Аруначал-Прадэш",
+              "name:cs": "Arunáčalpradéš",
+              "name:de": "Arunachal Pradesh",
+              "name:el": "Αρουνάτσαλ Πραντές",
+              "name:en": "Arunachal Pradesh",
+              "name:es": "Arunachal Pradesh",
+              "name:fr": "Arunachal Pradesh",
+              "name:hi": "अरुणाचल प्रदेश",
+              "name:ja": "アルナーチャル・プラデーシュ州",
+              "name:kn": "ಅರುಣಾಚಲ ಪ್ರದೇಶ",
+              "name:ko": "아루나찰프라데시주",
+              "name:ks": "ارُناچَل پرَدیش",
+              "name:ku": "Arunachal Pradeş",
+              "name:pa": "ਅਰੁਣਾਚਲ ਪ੍ਰਦੇਸ਼",
+              "name:ru": "Аруначал-Прадеш",
+              "name:sk": "Arunáčalpradéš",
+              "name:sr": "Аруначал Прадеш",
+              "name:ta": "அருணாசலப் பிரதேசம்",
+              "name:uk": "Аруначал-Прадеш",
+              "name:ur": "اروناچل پردیش",
+              "name:vi": "Arunachal Pradesh",
+              "name:zh": "阿鲁纳恰尔邦",
+              "name:zh-Hans": "阿鲁纳恰尔邦",
+              "name:zh-Hant": "阿魯納查邦",
+              "note": "Control by India but claim by China. Arunachal Pradesh is not equivalent to South Tibet. Arunachal Pradesh includes South Tibet and other parts. See https://www.openstreetmap.org/relation/3202329",
+              "note:zh": "中国与印度对该地区存在着领土纠纷。阿鲁纳恰尔邦不等同藏南地区，阿鲁纳恰尔邦包括藏南地区及其它部分。藏南地区参见https://www.openstreetmap.org/relation/3202329",
+              "ref": "AR",
+              "ref:LGD:state": "12",
+              "type": "boundary",
+              "wikidata": "Q1162",
+              "wikipedia": "en:Arunachal Pradesh",
+              "wikipedia:ur": "اروناچل پردیش"
+            }
+          },
+          {
+            "type": "node",
+            "id": 4476670095,
+            "lat": 28.6308373,
+            "lon": 94.0377674,
+            "timestamp": "2018-01-11T16:06:49Z",
+            "version": 6,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "place": "village",
+              "religion": "sikh"
+            }
+          },
+          {
+            "type": "node",
+            "id": 5329818199,
+            "lat": 28.6277408,
+            "lon": 94.0330393,
+            "timestamp": "2018-01-09T18:26:04Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "place_of_worship",
+              "name": "Taposthan shri guru nanak devji",
+              "religion": "sikh"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

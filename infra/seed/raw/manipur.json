@@ -1,0 +1,312 @@
+{
+  "state": "Manipur",
+  "queries": {
+    "fuel": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"fuel\"][\"opening_hours\"=\"24/7\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:23.502650+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027869,
+            "tags": {
+              "ISO3166-2": "IN-MN",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Manipur",
+              "name:as": "মণিপুৰ",
+              "name:bn": "মণিপুর",
+              "name:cs": "Manípur",
+              "name:en": "Manipur",
+              "name:eo": "Manipuro",
+              "name:hi": "मणिपुर",
+              "name:ja": "マニプル州",
+              "name:kn": "ಮಣಿಪುರ",
+              "name:ko": "마니푸르주",
+              "name:ku": "Manîpur",
+              "name:pa": "ਮਣੀਪੁਰ",
+              "name:ru": "Манипур",
+              "name:ta": "மணிப்பூர்",
+              "name:uk": "Маніпур",
+              "name:zh": "曼尼普尔邦",
+              "ref": "MN",
+              "ref:LGD:state": "14",
+              "type": "boundary",
+              "wikidata": "Q1193",
+              "wikipedia": "en:Manipur"
+            }
+          }
+        ]
+      }
+    },
+    "food": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"~\"^(restaurant|cafe|fast_food)$\"][\"opening_hours\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:26.925835+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027869,
+            "tags": {
+              "ISO3166-2": "IN-MN",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Manipur",
+              "name:as": "মণিপুৰ",
+              "name:bn": "মণিপুর",
+              "name:cs": "Manípur",
+              "name:en": "Manipur",
+              "name:eo": "Manipuro",
+              "name:hi": "मणिपुर",
+              "name:ja": "マニプル州",
+              "name:kn": "ಮಣಿಪುರ",
+              "name:ko": "마니푸르주",
+              "name:ku": "Manîpur",
+              "name:pa": "ਮਣੀਪੁਰ",
+              "name:ru": "Манипур",
+              "name:ta": "மணிப்பூர்",
+              "name:uk": "Маніпур",
+              "name:zh": "曼尼普尔邦",
+              "ref": "MN",
+              "ref:LGD:state": "14",
+              "type": "boundary",
+              "wikidata": "Q1193",
+              "wikipedia": "en:Manipur"
+            }
+          },
+          {
+            "type": "node",
+            "id": 6556689885,
+            "lat": 24.7954792,
+            "lon": 93.9398273,
+            "timestamp": "2019-06-19T04:57:45Z",
+            "version": 1,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "amenity": "cafe",
+              "name": "Sid Espresso",
+              "opening_hours": "Mo-Su 10:00-19:30",
+              "phone": "+918729814240"
+            }
+          },
+          {
+            "type": "node",
+            "id": 8186191011,
+            "lat": 24.7206229,
+            "lon": 93.8408794,
+            "timestamp": "2023-08-20T12:07:53Z",
+            "version": 4,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Nambol",
+              "addr:district": "Bishnupur",
+              "addr:housenumber": "4",
+              "addr:postcode": "795134",
+              "addr:street": "Khoriphaba Road Nambol",
+              "air_conditioning": "yes",
+              "amenity": "restaurant",
+              "cuisine": "pizza;burger;coffee_shop;chicken;ice_cream",
+              "delivery": "yes",
+              "diet:non-vegetarian": "yes",
+              "diet:vegetarian": "yes",
+              "email": "guntay2008@gmail.com",
+              "internet_access": "wlan",
+              "name": "Laziz Pizza Nambol",
+              "opening_hours": "Mo-Su 10:00-22:00",
+              "phone": "+918660783107",
+              "takeaway": "yes",
+              "website": "https://lazizpizza.com"
+            }
+          },
+          {
+            "type": "node",
+            "id": 8186245354,
+            "lat": 24.7191326,
+            "lon": 93.8392886,
+            "timestamp": "2023-08-20T12:07:54Z",
+            "version": 2,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Nambol",
+              "addr:postcode": "795134",
+              "addr:street": "Tedim Rd",
+              "amenity": "fast_food",
+              "cuisine": "regional;chinese",
+              "delivery": "yes",
+              "drive_through": "yes",
+              "name": "Shirui Food",
+              "opening_hours": "Mo-Su 09:00-21:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": 8186249933,
+            "lat": 24.7177196,
+            "lon": 93.8375146,
+            "timestamp": "2023-08-20T12:07:55Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Nambol",
+              "addr:district": "Bishnupur",
+              "addr:postcode": "795134",
+              "addr:street": "NH2",
+              "amenity": "fast_food",
+              "cuisine": "coffee_shop;regional;chinese;chicken;indian",
+              "drive_through": "yes",
+              "name": "Food Zilla",
+              "opening_hours": "Mo-Su 09:00-21:00",
+              "operator": "Yaibirel Khongkham"
+            }
+          },
+          {
+            "type": "node",
+            "id": 8186331040,
+            "lat": 24.6297238,
+            "lon": 93.7628952,
+            "timestamp": "2023-08-20T12:07:56Z",
+            "version": 3,
+            "changeset": 0,
+            "user": "",
+            "uid": 0,
+            "tags": {
+              "addr:city": "Bishnupur",
+              "addr:district": "Bishnupur",
+              "addr:postcode": "795126",
+              "addr:street": "Bishnupur Bazar",
+              "air_conditioning": "yes",
+              "amenity": "fast_food",
+              "cuisine": "pizza;chinese;chicken;asian;fish_and_chips",
+              "delivery": "yes",
+              "drive_through": "yes",
+              "name": "Joinibhash Cafe",
+              "opening_hours": "Mo-Su 09:00-21:00",
+              "operator": "Subhash",
+              "takeaway": "yes"
+            }
+          }
+        ]
+      }
+    },
+    "gurudwara": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;node(area.state)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:29.740903+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027869,
+            "tags": {
+              "ISO3166-2": "IN-MN",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Manipur",
+              "name:as": "মণিপুৰ",
+              "name:bn": "মণিপুর",
+              "name:cs": "Manípur",
+              "name:en": "Manipur",
+              "name:eo": "Manipuro",
+              "name:hi": "मणिपुर",
+              "name:ja": "マニプル州",
+              "name:kn": "ಮಣಿಪುರ",
+              "name:ko": "마니푸르주",
+              "name:ku": "Manîpur",
+              "name:pa": "ਮਣੀਪੁਰ",
+              "name:ru": "Манипур",
+              "name:ta": "மணிப்பூர்",
+              "name:uk": "Маніпур",
+              "name:zh": "曼尼普尔邦",
+              "ref": "MN",
+              "ref:LGD:state": "14",
+              "type": "boundary",
+              "wikidata": "Q1193",
+              "wikipedia": "en:Manipur"
+            }
+          }
+        ]
+      }
+    },
+    "railway": {
+      "query": "[out:json][timeout:180];area[\"ISO3166-2\"~\"^(IN-MN)$\"][\"admin_level\"=\"4\"]->.state;.state out tags;(node(area.state)[\"railway\"=\"station\"][\"shelter\"=\"yes\"];node(area.state)[\"railway\"=\"station\"][\"covered\"=\"yes\"]; );out meta;",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "fetched_at": "2026-12-18T09:33:32.882778+00:00",
+      "response": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-17T21:20:51Z",
+          "timestamp_areas_base": "2026-12-17T21:20:51Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": [
+          {
+            "type": "area",
+            "id": 3602027869,
+            "tags": {
+              "ISO3166-2": "IN-MN",
+              "admin_level": "4",
+              "boundary": "administrative",
+              "is_in:country_code": "IN",
+              "name": "Manipur",
+              "name:as": "মণিপুৰ",
+              "name:bn": "মণিপুর",
+              "name:cs": "Manípur",
+              "name:en": "Manipur",
+              "name:eo": "Manipuro",
+              "name:hi": "मणिपुर",
+              "name:ja": "マニプル州",
+              "name:kn": "ಮಣಿಪುರ",
+              "name:ko": "마니푸르주",
+              "name:ku": "Manîpur",
+              "name:pa": "ਮਣੀਪੁਰ",
+              "name:ru": "Манипур",
+              "name:ta": "மணிப்பூர்",
+              "name:uk": "Маніпур",
+              "name:zh": "曼尼普尔邦",
+              "ref": "MN",
+              "ref:LGD:state": "14",
+              "type": "boundary",
+              "wikidata": "Q1193",
+              "wikipedia": "en:Manipur"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
