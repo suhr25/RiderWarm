@@ -182,6 +182,16 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
     [preview, setPreview] = useState(''),
     [spotType, setSpotType] = useState<string>('tea_stall');
   const [detailFailure, setDetailFailure] = useState<string | null>(null);
+  const [photoUploads, setPhotoUploads] = useState<boolean | null>(API ? null : false);
+  const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number } | null>(null);
+  const [queryOrigin, setQueryOrigin] = useState<{ lat: number; lng: number } | null>(null);
+  const [searchSource, setSearchSource] = useState<'device' | 'map'>('device');
+  useEffect(() => {
+    if (API)
+      request<{ photo_uploads: boolean }>('/status')
+        .then((status) => setPhotoUploads(status.photo_uploads))
+        .catch(() => setPhotoUploads(false));
+  }, []);
   const dialog = useRef<HTMLDialogElement>(null),
     form = useRef<HTMLFormElement>(null),
     results = useRef<HTMLDivElement>(null);
@@ -268,11 +278,12 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
     map?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     map?.focus({ preventScroll: true });
   }
-  async function loadNearby(p: Position, category: string) {
+  async function loadNearby(p: { lat: number; lng: number }, category: string) {
     setBusy(true);
     setError(false);
     setSearched(true);
     setFilter(category);
+    setQueryOrigin(p);
     try {
       const data = await request<{ shelters: Shelter[] }>(
         `/shelters/nearby?lat=${p.lat}&lng=${p.lng}&limit=3&category=${category}`,
@@ -291,7 +302,16 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
       return;
     }
     const p = await locate();
-    if (p) await loadNearby(p, 'all');
+    if (p) {
+      setSearchSource('device');
+      await loadNearby(p, 'all');
+    } else setToast(t('denied'));
+  }
+  async function searchMapArea() {
+    if (mapCenter) {
+      setSearchSource('map');
+      await loadNearby(mapCenter, filter);
+    }
   }
   const openDetail = useCallback((s: Shelter) => {
     setSelected(s);
@@ -505,11 +525,13 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                 <span>
                   {gpsBusy
                     ? t('locating')
-                    : gpsError
-                      ? t('denied')
-                      : position
-                        ? t('savedLocation')
-                        : t('locationNeeded')}
+                    : searchSource === 'map' && searched
+                      ? t('mapArea')
+                      : gpsError
+                        ? t('denied')
+                        : position
+                          ? t('savedLocation')
+                          : t('locationNeeded')}
                 </span>
               </div>
             </div>
@@ -533,8 +555,8 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                 {(['all', 'tea', 'fuel', 'worship', 'shelter'] as const).map((f) => (
                   <button
                     key={f}
-                    onClick={() => position && void loadNearby(position, f)}
-                    disabled={!API || !searched || !position || busy}
+                    onClick={() => queryOrigin && void loadNearby(queryOrigin, f)}
+                    disabled={!API || !searched || !queryOrigin || busy}
                     aria-pressed={filter === f}
                     className={filter === f ? 'selected' : ''}
                   >
@@ -556,6 +578,9 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
               <p className="filter-guidance" id="filter-guidance">
                 {!API ? t('filterUnavailable') : !searched ? t('filterReady') : t('searchReady')}
               </p>
+              {searched && searchSource === 'map' && (
+                <p className="small-note">{t('mapEstimate')}</p>
+              )}
               <div aria-live="polite" aria-busy={busy}>
                 {busy ? (
                   <div className="skeletons" aria-label={t('loading')}>
@@ -576,7 +601,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                   />
                 ) : !API ? (
                   <NearbySetup onExplore={exploreMap} onAbout={() => setScreen('about')} />
-                ) : gpsError && !position ? (
+                ) : gpsError && !queryOrigin ? (
                   <Empty
                     icon={<LocateFixed />}
                     title={t('locationNeeded')}
@@ -668,7 +693,23 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
             role="region"
             aria-label={t('map')}
           >
-            <MapView position={position} spots={spots} onSelect={openDetail} locale={locale} />
+            <MapView
+              position={position}
+              spots={spots}
+              onSelect={openDetail}
+              locale={locale}
+              onCenterChange={setMapCenter}
+            />
+            {API && (
+              <button
+                className="button primary map-search-button"
+                onClick={searchMapArea}
+                disabled={busy || !mapCenter}
+              >
+                {busy ? <LoaderCircle className="spin" size={17} /> : <MapPin size={17} />}{' '}
+                {busy ? t('finding') : t('searchArea')}
+              </button>
+            )}
             <div className="map-label">
               <span className="live-dot" />
               {t('warmth')}
@@ -882,6 +923,11 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
               <span className="eyebrow">RIDERWARM / {t('add')}</span>
               <h2>{t('addTitle')}</h2>
               <p className="panel-intro">{t('addIntro')}</p>
+              {API && photoUploads !== true && (
+                <p className="notice" role="status">
+                  {t(photoUploads === null ? 'photoChecking' : 'photoUnavailable')}
+                </p>
+              )}
               <form ref={form} onSubmit={addSpot}>
                 <div className="mini-map">
                   <MapView position={position} spots={[]} onSelect={() => {}} locale={locale} />
@@ -982,7 +1028,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                 <button
                   type="submit"
                   className="button primary full"
-                  disabled={!photo || !position || saving || gpsBusy}
+                  disabled={!photo || !position || saving || gpsBusy || photoUploads !== true}
                 >
                   {saving ? <LoaderCircle className="spin" size={18} /> : <Plus size={18} />}{' '}
                   {saving ? t('saving') : t('submitSpot')}

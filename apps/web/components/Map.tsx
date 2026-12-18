@@ -10,12 +10,14 @@ export default function Map({
   onSelect,
   locale,
   overview = false,
+  onCenterChange,
 }: {
   position: Position | null;
   spots: Shelter[];
   onSelect: (spot: Shelter) => void;
   locale: string;
   overview?: boolean;
+  onCenterChange?: (center: { lat: number; lng: number }) => void;
 }) {
   const t = useTranslations();
   const host = useRef<HTMLDivElement>(null),
@@ -32,6 +34,12 @@ export default function Map({
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m);
     map.current = m;
+    const reportCenter = () => {
+      const c = m.getCenter();
+      onCenterChange?.({ lat: c.lat, lng: c.lng });
+    };
+    m.on('moveend', reportCenter);
+    reportCenter();
     markers.current = L.layerGroup().addTo(m);
     const observer = new ResizeObserver(() => m.invalidateSize());
     observer.observe(host.current);
@@ -40,7 +48,7 @@ export default function Map({
       m.remove();
       map.current = null;
     };
-  }, [overview]);
+  }, [overview, onCenterChange]);
   useEffect(() => {
     if (position) map.current?.setView([position.lat, position.lng], 14);
   }, [position]);

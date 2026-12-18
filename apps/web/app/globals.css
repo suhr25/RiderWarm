@@ -1,6 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+.map-search-button {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  white-space: nowrap;
+  min-height: 48px;
+  box-shadow: 0 5px 25px #0006;
+  font-size: 12px;
+  padding: 0 16px;
+}
+.map-search-button:hover {
+  transform: translateX(-50%);
+}
 .nearby-subtitle {
   color: #b9b8b2;
   font-size: 13px;

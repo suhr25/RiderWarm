@@ -17,6 +17,7 @@ export default defineConfig({
     },
   ],
   webServer: {
+    env: { NEXT_PUBLIC_API_URL: '' },
     command: 'npm run dev -w @riderwarm/web -- --port 3107',
     url: 'http://localhost:3107',
     reuseExistingServer: false,

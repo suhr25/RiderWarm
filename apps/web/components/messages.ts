@@ -1,4 +1,10 @@
 export const en = {
+  searchArea: 'Search this area',
+  mapArea: 'Searching the selected map area',
+  mapEstimate: 'Distances are measured from the selected map area.',
+  photoUnavailable:
+    'Photo contributions are temporarily unavailable. You can still find and navigate to existing places.',
+  photoChecking: 'Checking photo upload availability…',
   setupEyebrow: 'A warmer stop starts here',
   sourceExplainer: 'Where our places come from',
   setupFootnote: 'Live search is still being set up',
@@ -145,6 +151,12 @@ export const en = {
   zoomOut: 'Zoom out',
 };
 export const hi: Record<keyof typeof en, string> = {
+  searchArea: 'इस क्षेत्र में ढूँढ़ें',
+  mapArea: 'नक्शे पर चुने क्षेत्र में खोज रहे हैं',
+  mapEstimate: 'दूरियाँ नक्शे पर चुने क्षेत्र से मापी गई हैं।',
+  photoUnavailable:
+    'फ़ोटो के साथ नई जगह जोड़ना अभी उपलब्ध नहीं है। मौजूद जगहें ढूँढ़ने और रास्ता देखने की सुविधा चालू है।',
+  photoChecking: 'फ़ोटो अपलोड की उपलब्धता जाँच रहे हैं…',
   setupEyebrow: 'गर्माहट भरा अगला पड़ाव',
   sourceExplainer: 'जगहों की जानकारी कहाँ से आती है',
   setupFootnote: 'लाइव खोज अभी तैयार हो रही है',
