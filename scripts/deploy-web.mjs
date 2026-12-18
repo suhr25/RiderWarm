@@ -20,15 +20,18 @@ const windows = process.platform === 'win32';
 const npmCli =
   process.env.npm_execpath ||
   join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
-const build = spawnSync(
-  windows ? process.execPath : 'npm',
-  windows ? [npmCli, 'run', 'build'] : ['run', 'build'],
-  {
-    stdio: 'inherit',
-    env: { ...process.env, NEXT_PUBLIC_API_URL: outputs.ApiUrl },
-  },
-);
-if (build.status !== 0) process.exit(build.status || 1);
+if (!process.argv.includes('--skip-build')) {
+  const build = spawnSync(
+    windows ? process.execPath : 'npm',
+    windows ? [npmCli, 'run', 'build'] : ['run', 'build'],
+    {
+      stdio: 'inherit',
+      env: { ...process.env, NEXT_PUBLIC_API_URL: outputs.ApiUrl },
+    },
+  );
+  if (build.status !== 0) process.exit(build.status || 1);
+} else if (!existsSync('apps/web/out/index.html'))
+  throw new Error('Build the web artifact before reusing it');
 const python =
   process.env.PYTHON ||
   (existsSync('.tools/python/python.exe') ? '.tools/python/python.exe' : 'python3');
@@ -49,12 +52,25 @@ const deployment = aws([
   '--branch-name',
   'main',
 ]);
-const upload = await fetch(deployment.zipUploadUrl, {
-  method: 'PUT',
-  headers: { 'Content-Type': 'application/zip' },
-  body: readFileSync('riderwarm-web.zip'),
-});
-if (!upload.ok) throw new Error('Amplify artifact upload failed: ' + upload.status);
+let uploaded = false;
+for (let attempt = 0; attempt < 4; attempt++) {
+  try {
+    const upload = await fetch(deployment.zipUploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/zip' },
+      body: readFileSync('riderwarm-web.zip'),
+      signal: AbortSignal.timeout(120000),
+    });
+    if (!upload.ok) throw new Error('Amplify artifact upload failed: ' + upload.status);
+    uploaded = true;
+    break;
+  } catch (error) {
+    if (attempt === 3) throw error;
+    console.log('Artifact upload interrupted; retrying safely.');
+    await new Promise((resolve) => setTimeout(resolve, 2000 * (attempt + 1)));
+  }
+}
+if (!uploaded) throw new Error('Amplify artifact upload did not complete');
 const started = aws([
   'amplify',
   'start-deployment',
