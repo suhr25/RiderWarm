@@ -1,4 +1,5 @@
 export const en = {
+  clusterPlaces: 'Zoom into {count} loaded places',
   morePlaces: 'Show more places',
   loadingMore: 'Loading more places…',
   resultSummary: 'Showing {shown} of {total} mapped places nearby',
@@ -159,6 +160,7 @@ export const en = {
   zoomOut: 'Zoom out',
 };
 export const hi: Record<keyof typeof en, string> = {
+  clusterPlaces: 'लोड की गई {count} जगहों को पास से देखें',
   morePlaces: 'और जगहें दिखाएँ',
   loadingMore: 'और जगहें लोड हो रही हैं…',
   resultSummary: 'आसपास की {total} दर्ज जगहों में से {shown} दिख रही हैं',

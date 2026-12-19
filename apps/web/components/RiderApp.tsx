@@ -472,7 +472,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
     ? `https://www.google.com/maps/dir/?api=1&destination=${selected.lat},${selected.lng}&travelmode=driving`
     : '';
   return (
-    <div className="app-shell">
+    <div className={`app-shell${searched && spots.length ? ' has-results' : ''}`}>
       <header className="header">
         <a className="brand" href="/" aria-label="RiderWarm">
           <span className="brand-mark">

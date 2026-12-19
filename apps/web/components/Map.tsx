@@ -2,6 +2,8 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import 'leaflet.markercluster';
+import 'leaflet.markercluster/dist/MarkerCluster.css';
 import type { Shelter, Position } from './api';
 import { useTranslations } from 'next-intl';
 export default function Map({
@@ -22,7 +24,8 @@ export default function Map({
   const t = useTranslations();
   const host = useRef<HTMLDivElement>(null),
     map = useRef<L.Map | null>(null),
-    markers = useRef<L.LayerGroup | null>(null);
+    markers = useRef<L.MarkerClusterGroup | null>(null),
+    rider = useRef<L.LayerGroup | null>(null);
   useEffect(() => {
     if (!host.current) return;
     const m = L.map(host.current, { zoomControl: false, attributionControl: true }).setView(
@@ -40,7 +43,20 @@ export default function Map({
     };
     m.on('moveend', reportCenter);
     reportCenter();
-    markers.current = L.layerGroup().addTo(m);
+    rider.current = L.layerGroup().addTo(m);
+    markers.current = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 50,
+      spiderfyDistanceMultiplier: 1.3,
+      spiderfyOnMaxZoom: true,
+      spiderLegPolylineOptions: { color: '#ffb77e', weight: 1.5, opacity: 0.8 },
+      iconCreateFunction: (cluster) =>
+        L.divIcon({
+          className: 'warm-cluster',
+          html: `<span>${cluster.getChildCount()}</span>`,
+          iconSize: [48, 48],
+        }),
+    }).addTo(m);
     const observer = new ResizeObserver(() => m.invalidateSize());
     observer.observe(host.current);
     return () => {
@@ -56,6 +72,17 @@ export default function Map({
     const group = markers.current;
     if (!group) return;
     group.clearLayers();
+    (group.options as L.MarkerClusterGroupOptions).iconCreateFunction = (
+      cluster: L.MarkerCluster,
+    ) => {
+      const count = cluster.getChildCount();
+      const label = document.createElement('span');
+      label.textContent = count.toLocaleString(locale === 'hi' ? 'hi-IN' : 'en-IN');
+      label.setAttribute('role', 'img');
+      label.setAttribute('aria-label', t('clusterPlaces', { count }));
+      return L.divIcon({ className: 'warm-cluster', html: label, iconSize: [48, 48] });
+    };
+    rider.current?.clearLayers();
     const labelled: { marker: L.Marker; name: string }[] = [];
     if (position) {
       L.circle([position.lat, position.lng], {
@@ -63,14 +90,14 @@ export default function Map({
         color: '#73b9ff',
         fillOpacity: 0.1,
         weight: 1,
-      }).addTo(group);
+      }).addTo(rider.current!);
       L.circleMarker([position.lat, position.lng], {
         radius: 8,
         fillColor: '#80c4ff',
         color: '#fff',
         weight: 3,
         fillOpacity: 1,
-      }).addTo(group);
+      }).addTo(rider.current!);
     }
     spots.forEach((s) => {
       const icon = L.divIcon({
@@ -83,8 +110,8 @@ export default function Map({
               : ['railway', 'rest_point', 'other'].includes(s.type)
                 ? '<span>⌂</span>'
                 : '<span>☕</span>',
-        iconSize: [42, 42],
-        iconAnchor: [21, 42],
+        iconSize: [48, 48],
+        iconAnchor: [24, 24],
       });
       const marker = L.marker([s.lat, s.lng], { icon }).addTo(group);
       const name = locale === 'hi' ? s.name_hi || s.name_en : s.name_en;
@@ -113,6 +140,7 @@ export default function Map({
           h: 24,
         };
         const visible =
+          Boolean(marker.getElement()) &&
           m.getZoom() >= 14 &&
           m.getBounds().contains(marker.getLatLng()) &&
           boxes.length < 20 &&
@@ -137,8 +165,10 @@ export default function Map({
       });
     refreshLabels();
     m?.on('zoomend moveend', refreshLabels);
+    group.on('animationend spiderfied unspiderfied', refreshLabels);
     return () => {
       m?.off('zoomend moveend', refreshLabels);
+      group.off('animationend spiderfied unspiderfied', refreshLabels);
     };
   }, [spots, position, onSelect, locale, overview, t]);
   return (

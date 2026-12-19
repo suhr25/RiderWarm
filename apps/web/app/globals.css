@@ -1,6 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+.map-frame .leaflet-container,
+.mini-map .leaflet-container,
+.coverage-map .leaflet-container {
+  background: #152535;
+}
+.warm-cluster {
+  border: 2px solid #ffc391;
+  background: #ff7a1a;
+  color: #0e1a2b;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #ff7a1a22,
+    0 4px 14px #0005;
+  display: grid;
+  place-items: center;
+  font:
+    700 13px/1 Arial,
+    sans-serif;
+}
+.warm-cluster span {
+  display: block;
+}
+@media (max-width: 760px) {
+  .has-results .find-button {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: 22px 0 0;
+    box-shadow: none;
+  }
+}
 .result-summary {
   font-size: 12px;
   color: #d1c6b5;
@@ -699,18 +730,21 @@ h2 {
   color: var(--orange);
 }
 .warm-marker {
-  background: var(--orange);
-  border: 3px solid var(--cream);
-  border-radius: 50% 50% 50% 4px;
-  transform: rotate(-45deg);
-  box-shadow: 0 4px 18px #0006;
+  background: transparent;
+  border: 0;
+  display: grid;
+  place-items: center;
 }
 .warm-marker span {
   display: grid;
   place-items: center;
-  height: 36px;
-  font-size: 20px;
-  transform: rotate(45deg);
+  width: 32px;
+  height: 32px;
+  background: var(--orange);
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #0005;
+  font-size: 15px;
 }
 .values {
   display: grid;
