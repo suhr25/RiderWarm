@@ -683,21 +683,29 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                           <TypeIcon type={s.type} />
                         </span>
                         <span className="spot-copy">
-                          <strong>{name(s)}</strong>
-                          <span>
-                            {typeName(s.type)}
+                          <strong className="spot-title">{name(s)}</strong>
+                          <span className="spot-meta">
+                            <span>{typeName(s.type)}</span>
                             <span className="source-badge">
                               {s.source === 'osm' ? 'OSM' : t('communitySource')}
                             </span>
                           </span>
-                          <small>
-                            {s.distance_m !== undefined
-                              ? t('distance', { value: s.distance_m })
-                              : t('gps')}
-                            {s.walking_seconds !== undefined
-                              ? ` · ${t('minutes', { value: Math.max(1, Math.ceil(s.walking_seconds / 60)) })}`
-                              : ''}
-                          </small>
+                          <span className="spot-travel">
+                            <span className="spot-distance">
+                              <MapPin size={13} aria-hidden="true" />
+                              {s.distance_m !== undefined
+                                ? t('distance', { value: s.distance_m })
+                                : t('gps')}
+                            </span>
+                            {s.walking_seconds !== undefined ? (
+                              <span className="spot-walk">
+                                <Clock size={13} aria-hidden="true" />
+                                {t('minutes', {
+                                  value: Math.max(1, Math.ceil(s.walking_seconds / 60)),
+                                })}
+                              </span>
+                            ) : null}
+                          </span>
                           {s.rating_count > 0 && (
                             <small className="rating-inline">
                               <Star size={12} />
@@ -705,7 +713,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                             </small>
                           )}
                           {s.source === 'osm' && !s.opening_hours && (
-                            <small className="hours-unknown">
+                            <small className="spot-status hours-unknown">
                               <Clock size={12} />
                               {t('hoursUnknown')}
                             </small>

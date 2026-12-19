@@ -804,43 +804,60 @@ footer {
   gap: 8px;
 }
 .spot-card {
+  flex: 0 0 auto;
+  min-height: 132px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  display: flex;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 18px;
   text-align: left;
-  padding: 13px 12px;
+  padding: 18px 15px;
   gap: 12px;
-  align-items: center;
-  background: #ffffff02;
-  transition: border-color 0.2s;
+  align-items: start;
+  background: linear-gradient(130deg, #17273a88, #12203355);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.spot-card > svg {
+  align-self: center;
+  margin-top: 0;
+  color: #a89b86;
+}
+.spot-card:active {
+  background: #ff7a1a0b;
 }
 .spot-card:hover {
   border-color: #ff7a1a66;
 }
 .spot-icon {
   border-radius: 8px;
-  min-width: 40px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
   color: var(--orange);
   background: #ff7a1a0d;
 }
 .spot-copy {
-  flex: 1;
+  display: grid;
+  gap: 8px;
   min-width: 0;
 }
 .spot-copy strong {
   display: block;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #f5f1ea;
+  font-weight: 650;
 }
-.spot-copy > span {
+.spot-meta {
   display: flex;
   gap: 7px;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--sand);
   flex-wrap: wrap;
 }
@@ -851,11 +868,43 @@ footer {
   border-radius: 4px;
   padding: 3px 5px;
 }
+.spot-travel {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  line-height: 1.5;
+}
+.spot-distance,
+.spot-walk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.spot-distance {
+  color: #ffb77e;
+  font-weight: 600;
+}
+.spot-walk {
+  color: #c4c5c2;
+}
+.spot-status {
+  color: #bdb29e !important;
+  font-size: 11px !important;
+  margin: 0 !important;
+  line-height: 1.5;
+}
+.spot-list > .spot-card {
+  min-width: 0;
+  width: 100%;
+}
 .spot-copy small {
   display: block;
   font-size: 10px;
   color: #c5beb2;
-  margin-top: 7px;
+  margin-top: 0;
 }
 .rating-inline {
   display: flex !important;
@@ -1628,12 +1677,15 @@ blockquote p {
   }
   .spot-card {
     padding: 16px 12px;
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    gap: 11px;
+  }
+  .spot-card .spot-icon {
+    width: 40px;
+    height: 44px;
   }
   .spot-copy strong {
-    font-size: 14px;
-  }
-  .spot-copy > span {
-    font-size: 11px;
+    font-size: 15px;
   }
   .dialog .mini-map {
     height: 160px;
