@@ -4,7 +4,7 @@ A little warmth. A longer way.
 
 A free, platform-agnostic PWA to help delivery riders in India find real places to pause during winter: tea and food stops, 24-hour petrol pumps, gurudwaras, tagged railway shelters, and rider-contributed rest points.
 
-**Live on AWS Amplify with a Lambda/API Gateway backend and 4,655 verified OSM records in DynamoDB.** Photo contributions are temporarily disabled because AWS requires account verification before the photo CloudFront distribution can be created. A real-phone demo and independent Hindi review remain pending.
+**Live on AWS Amplify with a Lambda/API Gateway backend and 7,673 sourced OSM records in DynamoDB.** Discovery includes unverified mapped candidates, with unknown hours kept explicit. Photo contributions are temporarily disabled because AWS requires account verification before the photo CloudFront distribution can be created. A real-phone demo and independent Hindi review remain pending.
 
 - Repository: https://github.com/suhr25/RiderWarm
 - Live Amplify URL: https://main.d2d7anductdaye.amplifyapp.com
@@ -56,6 +56,8 @@ The editable diagram is [architecture.drawio](docs/architecture.drawio). Infrast
 Seed data is sourced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the ODbL. Every seed entry retains its node ID, state, coordinates, source tags, and available OSM version/timestamp. Each OSM detail screen links to its original node. All **4,655 real seed nodes** were loaded into DynamoDB. All **36 states/UTs** were queried; **31** have qualifying records in this snapshot. The live coverage screen queries DynamoDB rather than displaying documentation snapshot counts. Raw responses and the ingestion report are included for auditing, with no fabricated fallback dataset or padding.
 
 Coverage totals are computed by a live paginated DynamoDB scan. Ratings are computed from saved rating sums and counts. Test fixtures are explicitly isolated in test files and never served to riders or loaded into the database.
+
+The owner approved broader local discovery around Brookefield, Bengaluru: real OSM nodes, ways and relations, including unknown-hours candidates. This added 3,018 records without overwriting the existing seed or ratings. The live 3 km query around Brookefield's mapped center increased from 70 to 597 matches. Search now returns 20 places per page with Load More, rather than three. See [verification and limitations](docs/BROOKEFIELD_COVERAGE.md). Area centers are labeled and always link to the correct OSM element type.
 
 ## Hackathon work
 

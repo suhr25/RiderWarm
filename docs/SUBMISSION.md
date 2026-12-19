@@ -4,6 +4,8 @@
 
 ## Project
 
+Coverage update: the owner approved typed OSM ways/relations and unknown-hours candidates around Brookefield. The database now has 7,673 source records. Unknown hours and rider access remain explicit; this is not a claim of 7,673 verified warm rest points. The original verbatim statement below says “per node”; revise it to “per OSM element” before final submission to accurately cover the approved enrichment.
+
 RiderWarm: a little warmth, a longer way.
 
 Delivery riders need practical places to pause between orders in winter. RiderWarm is a free, platform-agnostic Progressive Web App for finding real openly mapped rest points and contributing new ones from the road. It supports English and Hindi, large touch targets, source attribution, navigation, visits, and rider ratings.

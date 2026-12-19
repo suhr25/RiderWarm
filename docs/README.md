@@ -4,7 +4,7 @@ Live app: https://main.d2d7anductdaye.amplifyapp.com
 
 Live API: https://o4ocw49wne.execute-api.ap-south-1.amazonaws.com
 
-Regional services run in ap-south-1. RiderWarmBackend is the deployed recovery stack, reusing the populated riderwarm table retained from the initial full-stack attempt. All 4,655 verified seed records have been loaded. Live coverage currently has qualifying records in 31 of the 36 queried states/UTs.
+Regional services run in ap-south-1. RiderWarmBackend is the deployed recovery stack, reusing the populated riderwarm table retained from the initial full-stack attempt. The original 4,655 seed records and 3,018 additional sourced Brookefield-region records are loaded, totaling 7,673 at verification. Local enrichment includes unknown-hours candidates and mapped areas, with clear source/access caveats. See BROOKEFIELD_COVERAGE.md for before/after checks.
 
 The first RiderWarm stack rolled back when AWS required account verification before creating the photo CloudFront distribution. Retained data resources were preserved. Do not delete or recreate the populated table. AWS_VERIFICATION.md contains the exact error and prepared Support request. The owner asked to leave that request prepared rather than send it.
 

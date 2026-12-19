@@ -2,6 +2,8 @@
 
 Core AWS deployment completed. Live app: https://main.d2d7anductdaye.amplifyapp.com. Live API: https://o4ocw49wne.execute-api.ap-south-1.amazonaws.com. Photo delivery remains blocked by AWS CloudFront account verification.
 
+December 19 coverage update: the original 4,655 records were retained and 3,018 real Brookefield-region candidates were added, bringing live database coverage to 7,673 records. The verified 3 km Brookefield query increased from 70 to 597 matches. The client now pages through results instead of showing only three. The owner approved OSM ways/relations and unknown-hours places with explicit uncertainty labels. See [coverage verification](BROOKEFIELD_COVERAGE.md).
+
 ## Completed GitHub phase
 
 - English/Hindi PWA with Leaflet/OSM map, geolocation handling, nearby listings, detail/source screen, photo contribution form, visit/rating flow, and live-query coverage UI.
@@ -16,8 +18,8 @@ Core AWS deployment completed. Live app: https://main.d2d7anductdaye.amplifyapp.
 
 - Production Next.js build passed locally.
 - Workspace TypeScript checks passed.
-- Ten API/domain tests passed, including unavailable-photo safeguards, proximity/cell logic, category filtering, rating transactions, pagination and browser-compatible photo signing.
-- Three Python ingestion tests passed. The real dataset loader's dry run validates source records without needing AWS credentials.
+- Twelve API/domain tests passed, including nearby pagination without a three-result cap and correct area source links in GSI projections.
+- Six Python ingestion tests passed, including unknown-hours preservation, distinct area IDs and rejection of explicitly restricted or unlocated features. The loader's dry run validates real source records without AWS credentials.
 - Six browser checks passed across desktop and mobile viewports: map initialization, honest disconnected states, attribution, no horizontal overflow, persistent Hindi, contribution photo gating, modal behavior, and no fabricated coverage totals.
 - Dependency installation/audit reported zero vulnerabilities after the approved framework upgrades.
 - GitHub verification succeeded on the app/test commit and subsequent OIDC-infrastructure commit. New commits trigger the same checks; consult the [Actions page](https://github.com/suhr25/RiderWarm/actions) for their actual status.
