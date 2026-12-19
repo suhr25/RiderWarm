@@ -1,0 +1,14 @@
+{
+  "query": "[out:json][timeout:180];nwr(around:12000,12.9652094,77.717936)[\"railway\"=\"station\"][\"covered\"=\"yes\"];out center meta;",
+  "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+  "fetched_at": "2026-12-19T09:16:14.376326+00:00",
+  "response": {
+    "version": 0.6,
+    "generator": "Overpass API 0.7.62.11 87bfad18",
+    "osm3s": {
+      "timestamp_osm_base": "2026-12-18T21:21:19Z",
+      "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "elements": []
+  }
+}

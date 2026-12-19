@@ -24,13 +24,18 @@ def main():
     for node in nodes:
         if node.get('source') != 'osm' or not isinstance(node.get('osm_id'), int) or len(node.get('geohash', '')) != 7:
             raise ValueError('Invalid source, node ID, or geohash')
-        if node['osm_id'] in seen:
+        osm_type=node.get('osm_type','node')
+        if osm_type not in ('node','way','relation'):
+            raise ValueError('Invalid OSM element type')
+        source_key=(osm_type,node['osm_id'])
+        if source_key in seen:
             continue
-        seen.add(node['osm_id'])
+        seen.add(source_key)
         item = {k: v for k, v in node.items() if v is not None and k not in ('id', 'geohash')}
-        item.update(PK=f'SHELTER#osm-{node["osm_id"]}', SK='META', GSI1PK=node['geohash'][:5], GSI1SK=node['geohash'], rating_sum=0, rating_avg=0, rating_count=0, created_at=now)
+        source_id=f'osm-{node["osm_id"]}' if osm_type=='node' else f'osm-{osm_type}-{node["osm_id"]}'
+        item.update(PK=f'SHELTER#{source_id}', SK='META', GSI1PK=node['geohash'][:5], GSI1SK=node['geohash'], rating_sum=0, rating_avg=0, rating_count=0, created_at=now)
         items.append(item)
-    print(f'Validated {len(items)} genuine OSM nodes.')
+    print(f'Validated {len(items)} genuine OSM records.')
     if args.dry_run:
         return
     import boto3
@@ -66,8 +71,8 @@ def main():
         if pending:
             raise RuntimeError('DynamoDB still has unprocessed writes. Rerun the loader to resume.')
         written += count
-        print(f'Loaded {written} new nodes', flush=True)
-    print(f'Finished. {written} new nodes written; existing records retained. Run one loader at a time.')
+        print(f'Loaded {written} new records', flush=True)
+    print(f'Finished. {written} new records written; existing records retained. Run one loader at a time.')
 
 if __name__ == '__main__':
     main()

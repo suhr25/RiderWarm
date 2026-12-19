@@ -1,0 +1,16 @@
+{
+  "anchor_osm_node": 378717492,
+  "anchor_name": "Brookefield",
+  "lat": 12.9652094,
+  "lng": 77.717936,
+  "radius_m": 12000,
+  "count": 3286,
+  "osm_types": {
+    "node": 2948,
+    "way": 336,
+    "relation": 2
+  },
+  "generated_at": "2026-12-19T09:16:16.493929+00:00",
+  "access_verified": false,
+  "hours_inferred": false
+}

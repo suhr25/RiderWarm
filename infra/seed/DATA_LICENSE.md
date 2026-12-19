@@ -1,5 +1,7 @@
 # Geographic data provenance and license
 
+The original national seed contains OSM nodes. Owner-approved local enrichment also contains ways and relations, retaining the source element type and ID. Area coordinates are OSM-provided centers, not inferred entrances. Source links must use the retained type rather than assuming every ID is a node.
+
 Geographic seed records and raw Overpass responses are sourced from OpenStreetMap, © OpenStreetMap contributors.
 
 OpenStreetMap data is available under the [Open Data Commons Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [OpenStreetMap's copyright and attribution page](https://www.openstreetmap.org/copyright). The derived geographic seed database is provided under ODbL 1.0. Preserve attribution and comply with the applicable database sharing requirements when redistributing it.

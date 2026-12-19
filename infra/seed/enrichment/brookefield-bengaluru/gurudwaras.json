@@ -1,0 +1,76 @@
+{
+  "query": "[out:json][timeout:180];nwr(around:12000,12.9652094,77.717936)[\"amenity\"=\"place_of_worship\"][\"religion\"=\"sikh\"];out center meta;",
+  "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+  "fetched_at": "2026-12-19T09:16:08.578833+00:00",
+  "response": {
+    "version": 0.6,
+    "generator": "Overpass API 0.7.62.11 87bfad18",
+    "osm3s": {
+      "timestamp_osm_base": "2026-12-18T21:21:19Z",
+      "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "elements": [
+      {
+        "type": "way",
+        "id": 164042298,
+        "timestamp": "2016-01-03T08:37:48Z",
+        "version": 5,
+        "changeset": 0,
+        "user": "",
+        "uid": 0,
+        "center": {
+          "lat": 12.9760923,
+          "lon": 77.6207155
+        },
+        "nodes": [
+          1757024875,
+          3924981254,
+          1757024880,
+          3309339523,
+          3309339524,
+          1757024879,
+          1757024878,
+          1757024876,
+          1757024875
+        ],
+        "tags": {
+          "amenity": "place_of_worship",
+          "name": "Gurudwara",
+          "name:kn": "ಗುರುದ್ವಾರ",
+          "religion": "sikh"
+        }
+      },
+      {
+        "type": "way",
+        "id": 389341678,
+        "timestamp": "2026-08-23T18:56:48Z",
+        "version": 5,
+        "changeset": 0,
+        "user": "",
+        "uid": 0,
+        "center": {
+          "lat": 12.9762462,
+          "lon": 77.6206136
+        },
+        "nodes": [
+          3924981255,
+          3924981260,
+          3924981262,
+          3924981263,
+          3924981258,
+          3924981257,
+          3924981255
+        ],
+        "tags": {
+          "amenity": "place_of_worship",
+          "building": "gurdwara",
+          "check_date": "2025-09-21",
+          "name": "Sri Gurdwara Singh Sabha",
+          "name:en": "Sri Gurdwara Singh Sabha",
+          "name:kn": "ಶ್ರೀ ಗುರುದ್ವಾರ ಸಿಂಗ್ ಸಭ",
+          "religion": "sikh"
+        }
+      }
+    ]
+  }
+}
