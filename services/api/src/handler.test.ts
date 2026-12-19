@@ -93,6 +93,66 @@ function event(
 }
 const parsed = (r: any) => JSON.parse(r.body);
 afterEach(() => mock.restoreAll());
+test('nearby pages expose all real query matches rather than capping the map at three', async () => {
+  const items = Array.from({ length: 35 }, (_, i) => ({
+    PK: `SHELTER#test-page-${i}`,
+    SK: 'META',
+    lat: 28.6139 + i / 100000,
+    lng: 77.209,
+    rating_count: 0,
+  }));
+  mock.method(DynamoDBDocumentClient.prototype, 'send', async () => ({ Items: items }));
+  const first = parsed(
+    await handler(event('GET', '/shelters/nearby', undefined, { lat: '28.6139', lng: '77.209' })),
+  );
+  const second = parsed(
+    await handler(
+      event('GET', '/shelters/nearby', undefined, {
+        lat: '28.6139',
+        lng: '77.209',
+        offset: String(first.next_offset),
+      }),
+    ),
+  );
+  assert.equal(first.shelters.length, 20);
+  assert.equal(first.total, 35);
+  assert.equal(first.next_offset, 20);
+  assert.equal(second.shelters.length, 15);
+  assert.equal(second.next_offset, null);
+  assert.equal(new Set([...first.shelters, ...second.shelters].map((s) => s.id)).size, 35);
+  assert.equal(
+    (
+      await handler(
+        event('GET', '/shelters/nearby', undefined, {
+          lat: '28.6139',
+          lng: '77.209',
+          offset: '-1',
+        }),
+      )
+    ).statusCode,
+    400,
+  );
+});
+test('area features retain their source type even in sparse GSI projections', async () => {
+  mock.method(DynamoDBDocumentClient.prototype, 'send', async () => ({
+    Items: [
+      {
+        PK: 'SHELTER#osm-way-123',
+        SK: 'META',
+        source: 'osm',
+        osm_id: 123,
+        lat: 28.6139,
+        lng: 77.209,
+        rating_count: 0,
+      },
+    ],
+  }));
+  const result = parsed(
+    await handler(event('GET', '/shelters/nearby', undefined, { lat: '28.6139', lng: '77.209' })),
+  ).shelters[0];
+  assert.equal(result.osm_url, 'https://www.openstreetmap.org/way/123');
+  assert.equal(result.coordinate_kind, 'osm_center');
+});
 test('category search finds matching places beyond the first unfiltered results', async () => {
   mock.method(DynamoDBDocumentClient.prototype, 'send', async () => ({
     Items: [

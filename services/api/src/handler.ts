@@ -27,8 +27,22 @@ const TableName = process.env.TABLE_NAME!,
 type Item = Record<string, any>;
 function publicSpot(item: Item) {
   const { PK, SK, GSI1PK, GSI1SK, token, photo_key, location_stamp, rating_sum, ...rest } = item;
+  const osmType =
+    item.osm_type ||
+    (PK.startsWith('SHELTER#osm-way-')
+      ? 'way'
+      : PK.startsWith('SHELTER#osm-relation-')
+        ? 'relation'
+        : 'node');
   return {
     ...rest,
+    ...(item.source === 'osm'
+      ? {
+          osm_type: osmType,
+          coordinate_kind: osmType === 'node' ? 'osm_node' : 'osm_center',
+          osm_url: `https://www.openstreetmap.org/${osmType}/${item.osm_id}`,
+        }
+      : {}),
     id: PK.replace('SHELTER#', ''),
     rating_avg: item.rating_count ? item.rating_sum / item.rating_count : 0,
   };
@@ -66,8 +80,10 @@ async function nearby(event: APIGatewayProxyEventV2) {
   const q = event.queryStringParameters || {};
   assert(q.lat !== undefined && q.lng !== undefined, 'Latitude and longitude are required');
   const p = coordinates(Number(q.lat), Number(q.lng));
-  const limit = Number(q.limit || 3);
-  assert(Number.isInteger(limit) && limit >= 1 && limit <= 20, 'limit must be between 1 and 20');
+  const limit = Number(q.limit || 20);
+  const offset = Number(q.offset || 0);
+  assert(Number.isInteger(limit) && limit >= 1 && limit <= 50, 'limit must be between 1 and 50');
+  assert(Number.isInteger(offset) && offset >= 0 && offset <= 10000, 'Invalid result offset');
   const categories: Record<string, string[]> = {
     tea: ['tea_stall', 'dhaba', 'restaurant', 'cafe', 'fast_food'],
     fuel: ['petrol_pump'],
@@ -97,19 +113,23 @@ async function nearby(event: APIGatewayProxyEventV2) {
     }),
   );
   const unique = new Map(groups.flat().map((item) => [item.PK, item]));
-  const shelters = [...unique.values()]
+  const matches = [...unique.values()]
     .map((item) => ({ item, distance: haversine(p, { lat: item.lat, lng: item.lng }) }))
     .filter((s) => s.distance <= 3000)
     .filter((s) => category === 'all' || categories[category].includes(s.item.type))
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, limit)
-    .map(({ item, distance }) => ({
-      ...publicSpot(item),
-      distance_m: Math.round(distance),
-      walking_seconds: Math.ceil(distance / 1.4),
-      navigation_url: `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}&travelmode=driving`,
-    }));
-  return { shelters };
+    .sort((a, b) => a.distance - b.distance || String(a.item.PK).localeCompare(String(b.item.PK)));
+  const shelters = matches.slice(offset, offset + limit).map(({ item, distance }) => ({
+    ...publicSpot(item),
+    distance_m: Math.round(distance),
+    walking_seconds: Math.ceil(distance / 1.4),
+    navigation_url: `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}&travelmode=driving`,
+  }));
+  return {
+    shelters,
+    total: matches.length,
+    next_offset: offset + limit < matches.length ? offset + limit : null,
+    radius_m: 3000,
+  };
 }
 async function coverage() {
   const counts = new Map<string, number>();
