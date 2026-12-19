@@ -56,6 +56,7 @@ export default function Map({
     const group = markers.current;
     if (!group) return;
     group.clearLayers();
+    const labelled: { marker: L.Marker; name: string }[] = [];
     if (position) {
       L.circle([position.lat, position.lng], {
         radius: Math.min(position.accuracy, 300),
@@ -74,7 +75,14 @@ export default function Map({
     spots.forEach((s) => {
       const icon = L.divIcon({
         className: 'warm-marker',
-        html: '<span>☕</span>',
+        html:
+          s.type === 'petrol_pump'
+            ? '<span>⛽</span>'
+            : s.type === 'gurudwara'
+              ? '<span>☬</span>'
+              : ['railway', 'rest_point', 'other'].includes(s.type)
+                ? '<span>⌂</span>'
+                : '<span>☕</span>',
         iconSize: [42, 42],
         iconAnchor: [21, 42],
       });
@@ -82,9 +90,56 @@ export default function Map({
       const name = locale === 'hi' ? s.name_hi || s.name_en : s.name_en;
       const tooltip = document.createElement('span');
       tooltip.textContent = name || t('other');
-      marker.bindTooltip(tooltip);
+      marker.bindTooltip(tooltip, {
+        direction: 'right',
+        offset: [17, -19],
+        className: 'place-label',
+      });
+      labelled.push({ marker, name: tooltip.textContent });
       marker.on('click', () => onSelect(s));
     });
+    const refreshLabels = () => {
+      const m = map.current;
+      if (!m) return;
+      const boxes: { x: number; y: number; w: number; h: number }[] = [];
+      labelled.forEach(({ marker, name }) => {
+        const tooltip = marker.getTooltip();
+        if (!tooltip) return;
+        const point = m.latLngToContainerPoint(marker.getLatLng());
+        const box = {
+          x: point.x + 20,
+          y: point.y - 31,
+          w: Math.min(180, Math.max(70, name.length * 6 + 18)),
+          h: 24,
+        };
+        const visible =
+          m.getZoom() >= 14 &&
+          m.getBounds().contains(marker.getLatLng()) &&
+          boxes.length < 20 &&
+          !boxes.some(
+            (b) =>
+              box.x < b.x + b.w + 6 &&
+              box.x + box.w + 6 > b.x &&
+              box.y < b.y + b.h + 4 &&
+              box.y + box.h + 4 > b.y,
+          );
+        tooltip.options.permanent = visible;
+        if (visible) {
+          boxes.push(box);
+          marker.openTooltip();
+        } else marker.closeTooltip();
+      });
+    };
+    const m = map.current;
+    if (m && spots.length && m.getZoom() < 13)
+      m.fitBounds(L.latLngBounds(spots.map((s) => [s.lat, s.lng] as [number, number])).pad(0.25), {
+        maxZoom: 16,
+      });
+    refreshLabels();
+    m?.on('zoomend moveend', refreshLabels);
+    return () => {
+      m?.off('zoomend moveend', refreshLabels);
+    };
   }, [spots, position, onSelect, locale, overview, t]);
   return (
     <>

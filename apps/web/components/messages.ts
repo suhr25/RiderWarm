@@ -1,4 +1,12 @@
 export const en = {
+  morePlaces: 'Show more places',
+  loadingMore: 'Loading more places…',
+  resultSummary: 'Showing {shown} of {total} mapped places nearby',
+  mappedCandidateNote: 'Mapped candidates only. Check opening hours and ask before resting.',
+  hoursUnknown: 'Hours unknown',
+  areaLocationNote:
+    'This marker is the mapped area’s center. It may not be the entrance. Check access locally.',
+  riderAccess: 'Rider access unverified',
   searchArea: 'Search this area',
   mapArea: 'Searching the selected map area',
   mapEstimate: 'Distances are measured from the selected map area.',
@@ -28,7 +36,7 @@ export const en = {
   intro: 'Find a place to warm up, take a breath, and get back on the road.',
   map: 'Explore the map',
   nearby: 'Warmth, close by',
-  nearbyIntro: 'Real places. A small detour. A welcome pause.',
+  nearbyIntro: 'Mapped places to check for a rest stop.',
   all: 'All places',
   tea: 'Tea & food',
   fuel: 'Petrol pumps',
@@ -151,6 +159,14 @@ export const en = {
   zoomOut: 'Zoom out',
 };
 export const hi: Record<keyof typeof en, string> = {
+  morePlaces: 'और जगहें दिखाएँ',
+  loadingMore: 'और जगहें लोड हो रही हैं…',
+  resultSummary: 'आसपास की {total} दर्ज जगहों में से {shown} दिख रही हैं',
+  mappedCandidateNote: 'ये नक्शे में दर्ज संभावित जगहें हैं। समय जाँचें और आराम करने से पहले अनुमति पूछें।',
+  hoursUnknown: 'समय पता नहीं है',
+  areaLocationNote:
+    'यह निशान नक्शे में दर्ज क्षेत्र का बीच का बिंदु है। प्रवेश द्वार अलग हो सकता है। प्रवेश की जानकारी स्थानीय तौर पर जाँचें।',
+  riderAccess: 'राइडरों के प्रवेश की पुष्टि नहीं है',
   searchArea: 'इस क्षेत्र में ढूँढ़ें',
   mapArea: 'नक्शे पर चुने क्षेत्र में खोज रहे हैं',
   mapEstimate: 'दूरियाँ नक्शे पर चुने क्षेत्र से मापी गई हैं।',
@@ -179,7 +195,7 @@ export const hi: Record<keyof typeof en, string> = {
   intro: 'गर्माहट पाने, थोड़ा रुकने और फिर सफ़र पर निकलने की जगह ढूँढ़ें।',
   map: 'नक्शा देखें',
   nearby: 'गर्माहट, आपके पास',
-  nearbyIntro: 'असली जगहें। छोटा पड़ाव। थोड़ा आराम।',
+  nearbyIntro: 'आराम के लिए जाँचने योग्य, नक्शे में दर्ज जगहें।',
   all: 'सभी जगहें',
   tea: 'चाय और खाना',
   fuel: 'पेट्रोल पंप',

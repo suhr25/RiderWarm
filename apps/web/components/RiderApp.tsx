@@ -33,7 +33,7 @@ import {
 } from 'lucide-react';
 import { en, hi } from './messages';
 import NearbySetup from './NearbySetup';
-import { API, ApiError, request, Shelter, Position, types } from './api';
+import { API, ApiError, request, Shelter, Position, types, NearbyResponse } from './api';
 const MapView = dynamic(() => import('./Map'), {
   ssr: false,
   loading: () => (
@@ -182,6 +182,9 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
     [preview, setPreview] = useState(''),
     [spotType, setSpotType] = useState<string>('tea_stall');
   const [detailFailure, setDetailFailure] = useState<string | null>(null);
+  const [totalMatches, setTotalMatches] = useState<number | null>(null);
+  const [nextOffset, setNextOffset] = useState<number | null>(null);
+  const [moreBusy, setMoreBusy] = useState(false);
   const [photoUploads, setPhotoUploads] = useState<boolean | null>(API ? null : false);
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number } | null>(null);
   const [queryOrigin, setQueryOrigin] = useState<{ lat: number; lng: number } | null>(null);
@@ -284,16 +287,39 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
     setSearched(true);
     setFilter(category);
     setQueryOrigin(p);
+    setNextOffset(null);
+    setSpots([]);
+    setTotalMatches(null);
     try {
-      const data = await request<{ shelters: Shelter[] }>(
-        `/shelters/nearby?lat=${p.lat}&lng=${p.lng}&limit=3&category=${category}`,
+      const data = await request<NearbyResponse>(
+        `/shelters/nearby?lat=${p.lat}&lng=${p.lng}&limit=20&category=${category}`,
       );
       setSpots(data.shelters);
+      setTotalMatches(data.total);
+      setNextOffset(data.next_offset);
     } catch {
       setError(true);
     } finally {
       setBusy(false);
       results.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  async function loadMore() {
+    if (!queryOrigin || nextOffset === null || moreBusy) return;
+    setMoreBusy(true);
+    try {
+      const data = await request<NearbyResponse>(
+        `/shelters/nearby?lat=${queryOrigin.lat}&lng=${queryOrigin.lng}&limit=20&offset=${nextOffset}&category=${filter}`,
+      );
+      setSpots((previous) => [
+        ...new Map([...previous, ...data.shelters].map((s) => [s.id, s])).values(),
+      ]);
+      setTotalMatches(data.total);
+      setNextOffset(data.next_offset);
+    } catch {
+      setToast(t('error'));
+    } finally {
+      setMoreBusy(false);
     }
   }
   async function find() {
@@ -368,11 +394,13 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
       await request(`/shelters/${selected.id}/ratings`, { rating, comment });
       setScreen(null);
       setToast(t('thanks'));
-      if (position && API) {
-        const data = await request<{ shelters: Shelter[] }>(
-          `/shelters/nearby?lat=${position.lat}&lng=${position.lng}&limit=3&category=${filter}`,
+      if (queryOrigin && API) {
+        const data = await request<NearbyResponse>(
+          `/shelters/nearby?lat=${queryOrigin.lat}&lng=${queryOrigin.lng}&limit=20&category=${filter}`,
         );
         setSpots(data.shelters);
+        setTotalMatches(data.total);
+        setNextOffset(data.next_offset);
       }
     } catch (error) {
       setFormError(t(error instanceof ApiError && error.status === 409 ? 'alreadyRated' : 'error'));
@@ -421,7 +449,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
         type: spotType,
         photo_key: upload.photo_key,
       });
-      setSpots((prev) => [spot, ...prev].slice(0, 3));
+      setSpots((prev) => [spot, ...prev].slice(0, 20));
       setSearched(true);
       setScreen(null);
       setToast(t('added'));
@@ -507,7 +535,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
               <p>{t('intro')}</p>
               <button
                 className="button primary find-button"
-                disabled={busy || (!!API && gpsBusy)}
+                disabled={busy || moreBusy || (!!API && gpsBusy)}
                 onClick={find}
               >
                 {busy ? (
@@ -556,7 +584,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                   <button
                     key={f}
                     onClick={() => queryOrigin && void loadNearby(queryOrigin, f)}
-                    disabled={!API || !searched || !queryOrigin || busy}
+                    disabled={!API || !searched || !queryOrigin || busy || moreBusy}
                     aria-pressed={filter === f}
                     className={filter === f ? 'selected' : ''}
                   >
@@ -578,6 +606,14 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
               <p className="filter-guidance" id="filter-guidance">
                 {!API ? t('filterUnavailable') : !searched ? t('filterReady') : t('searchReady')}
               </p>
+              {!busy && !error && totalMatches !== null && (
+                <>
+                  <p className="result-summary" role="status">
+                    {t('resultSummary', { shown: spots.length, total: totalMatches })}
+                  </p>
+                  {spots.length > 0 && <p className="small-note">{t('mappedCandidateNote')}</p>}
+                </>
+              )}
               {searched && searchSource === 'map' && (
                 <p className="small-note">{t('mapEstimate')}</p>
               )}
@@ -631,7 +667,10 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                     icon={<MapPin />}
                     title={t('noResultsFilter')}
                     action={
-                      <button className="text-button" onClick={() => setFilter('all')}>
+                      <button
+                        className="text-button"
+                        onClick={() => queryOrigin && void loadNearby(queryOrigin, 'all')}
+                      >
                         {t('clearFilter')}
                       </button>
                     }
@@ -665,11 +704,23 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                               {s.rating_avg.toFixed(1)} · {t('ratings', { count: s.rating_count })}
                             </small>
                           )}
+                          {s.source === 'osm' && !s.opening_hours && (
+                            <small className="hours-unknown">
+                              <Clock size={12} />
+                              {t('hoursUnknown')}
+                            </small>
+                          )}
                         </span>
                         <ChevronRight size={18} />
                       </button>
                     ))}
                   </div>
+                )}
+                {!busy && !error && nextOffset !== null && (
+                  <button className="button secondary full" onClick={loadMore} disabled={moreBusy}>
+                    {moreBusy ? <LoaderCircle size={17} className="spin" /> : <Plus size={17} />}{' '}
+                    {t(moreBusy ? 'loadingMore' : 'morePlaces')}
+                  </button>
                 )}
               </div>
             </div>
@@ -704,7 +755,7 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
               <button
                 className="button primary map-search-button"
                 onClick={searchMapArea}
-                disabled={busy || !mapCenter}
+                disabled={busy || moreBusy || !mapCenter}
               >
                 {busy ? <LoaderCircle className="spin" size={17} /> : <MapPin size={17} />}{' '}
                 {busy ? t('finding') : t('searchArea')}
@@ -872,10 +923,17 @@ function App({ locale, toggle }: { locale: string; toggle: () => void }) {
                 </div>
                 {selected.description && <p className="description">{selected.description}</p>}
                 <p className="notice">{t('openNowNote')}</p>
+                {selected.coordinate_kind === 'osm_center' && (
+                  <p className="notice">{t('areaLocationNote')}</p>
+                )}
+                {selected.source === 'osm' && <p className="small-note">{t('riderAccess')}</p>}
                 {selected.source === 'osm' ? (
                   <a
                     className="attribution"
-                    href={`https://www.openstreetmap.org/node/${selected.osm_id}`}
+                    href={
+                      selected.osm_url ||
+                      `https://www.openstreetmap.org/${selected.osm_type || 'node'}/${selected.osm_id}`
+                    }
                     target="_blank"
                     rel="noreferrer"
                   >

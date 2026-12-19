@@ -8,6 +8,9 @@ export type Shelter = {
   type: string;
   source: 'osm' | 'community';
   osm_id?: number;
+  osm_type?: 'node' | 'way' | 'relation';
+  osm_url?: string;
+  coordinate_kind?: 'osm_node' | 'osm_center';
   opening_hours?: string;
   address?: string;
   description?: string;
@@ -18,6 +21,12 @@ export type Shelter = {
   walking_seconds?: number;
   navigation_url?: string;
   comments?: { rating: string; comment: string; created_at: string }[];
+};
+export type NearbyResponse = {
+  shelters: Shelter[];
+  total: number;
+  next_offset: number | null;
+  radius_m: number;
 };
 export const API = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
 export class ApiError extends Error {
